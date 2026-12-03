@@ -6,21 +6,29 @@
 
 | Item | Value |
 |------|-------|
-| Initial SHA | `e180dd884f0f71b82e6ad05c25ae3d6293b2ae3e` |
-| Final SHA | `2cd5470806922bf931f9a27a689d2c2b20e123a0` (= `origin/main`) |
-| Issue | `api/__init__.py` imported `ontology_dashboard.router` but module was empty → container `ImportError`, unhealthy |
-| Fix | SOFTWARE ontology stats API + health build meta + docs + Stripe B-8 idempotency |
+| Prior baseline | `2d927621610fa0047e624c050c0b86527bc41e46` |
+| Focus | Execution reliability + ontology execution slice + B-8 test hardening |
 | Astryx | `NOT_APPLICABLE` — see `docs/ASTRYX-APPLICABILITY.md` |
-| Empty `.github/*` stubs | **Left untracked** (`CI_DEFERRED`) — do not publish zero-byte workflows |
+| Empty `.github/*` stubs | **Left untracked** (`CI_DEFERRED`) |
+| Shared-libraries | Compatible with successor of `b1b945c` (runtime mount); isolated import smoke at `b1b945c` |
 
 ## Verify locally
 
 ```bash
-docker compose -f ../docker-compose.dev.yml up -d autonogada-api
+docker compose -f ../docker-compose.dev.yml up -d autonogada-api code-sandbox
 curl -s http://localhost:8002/health
 curl -s http://localhost:8002/api/v1/ontology/stats
-docker exec autonogada-api-dev pytest tests/test_ontology_dashboard.py -q
+docker exec -w /app autonogada-api-dev pytest \
+  tests/test_ontology_dashboard.py \
+  tests/test_stripe_b8.py \
+  tests/test_execution_reliability.py \
+  tests/test_migration_adk009.py -q
 ```
+
+## Parent gitlink note
+
+Publish verified ADK SHA to parent owner for optional submodule pointer alignment.
+Do **not** edit parent `.gitmodules` / gitlink from this repo session.
 
 ## Boundaries
 
@@ -30,5 +38,4 @@ docker exec autonogada-api-dev pytest tests/test_ontology_dashboard.py -q
 
 ## Next implementation task
 
-After B-8 lands: **ontology stats hardening** — optional `adk_code_executions` daily slice
-when embedding writes are reliable; keep Stripe live keys gated (`STRIPE_ENABLED=0`).
+**Evidence packaging** — queryable audit of pipeline `quality_report` summaries without fabricating execution statistics.

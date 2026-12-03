@@ -19,9 +19,11 @@ Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 
 - Pipeline generate / review / fix with SOFTWARE ontology gates
 - Monitor + JSON dashboard (`/api/v1/dashboard`)
-- Ontology daily stats (`GET /api/v1/ontology/stats`)
-- Billing / Stripe (feature-flagged; `STRIPE_ENABLED` default off)
+- Ontology daily stats (`GET /api/v1/ontology/stats`) — CodeTask primary + optional `software_executions` slice (`adk_code_executions`); contract: `docs/API-CONTRACT-ONTOLOGY-STATS.md`
+- Billing / Stripe (feature-flagged; `STRIPE_ENABLED` default off) with B-8 webhook event ledger
 - Health with build meta: `version`, `commit_sha`, `build_timestamp`
+- Polyglot validation via optional `code-sandbox` (fail-closed when unreachable)
+- Git snippet commits bounded to in-repo relative paths under `generated/snippets/`
 
 ## Independence rules
 
