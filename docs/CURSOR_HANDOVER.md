@@ -1,15 +1,15 @@
-﻿# AutoNoGaDa-ADK ??Cursor Handover
+﻿# AutoNoGaDa-ADK — Cursor Handover
 
-> Updated: 2026-12-03 쨌 Host: MEDIIOT-SKLEE 쨌 Branch: `main`
+> Updated: 2026-12-03 · Host: MEDIIOT-SKLEE · Branch: `main`
 
 ## Checkpoint
 
 | Item | Value |
 |------|-------|
-| Prior baseline | `2d927621610fa0047e624c050c0b86527bc41e46`
-| Final SHA | `044ffb069a2e5e984a9bff62fb543e4ddc5cb16d` (= `origin/main`) |
+| Prior baseline | `2d927621610fa0047e624c050c0b86527bc41e46` |
+| Final SHA | `9a86d0c87e38b78b0126766890de98f4336955ff` (= `origin/main` after docs SHA note) |
 | Focus | Execution reliability + ontology execution slice + B-8 test hardening |
-| Astryx | `NOT_APPLICABLE` ??see `docs/ASTRYX-APPLICABILITY.md` |
+| Astryx | `NOT_APPLICABLE` — see `docs/ASTRYX-APPLICABILITY.md` |
 | Empty `.github/*` stubs | **Left untracked** (`CI_DEFERRED`) |
 | Shared-libraries | Compatible with successor of `b1b945c` (runtime mount); isolated import smoke at `b1b945c` |
 
@@ -28,7 +28,7 @@ docker exec -w /app autonogada-api-dev pytest \
 
 ## Parent gitlink note
 
-Publish verified ADK SHA to parent owner for optional submodule pointer alignment.
+Provide verified ADK commit `9a86d0c87e38b78b0126766890de98f4336955ff` to the parent-platform owner for optional submodule pointer alignment.
 Do **not** edit parent `.gitmodules` / gitlink from this repo session.
 
 ## Boundaries
@@ -39,4 +39,4 @@ Do **not** edit parent `.gitmodules` / gitlink from this repo session.
 
 ## Next implementation task
 
-**Evidence packaging** ??queryable audit of pipeline `quality_report` summaries without fabricating execution statistics.
+**Evidence packaging** — queryable audit of pipeline `quality_report` summaries without fabricating execution statistics.
