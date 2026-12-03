@@ -44,8 +44,8 @@ from saas.stripe_service import (
 from services.billing import adk_stripe
 from services.stripe_webhook_idempotency import (
     build_sidecar_reconciliation,
-    find_processed_event,
-    record_processed_event,
+    claim_event_for_processing,
+    finalize_event,
 )
 
 log = logging.getLogger("api.stripe")
@@ -121,11 +121,21 @@ async def stripe_webhook(
         raise HTTPException(
             status.HTTP_400_BAD_REQUEST, detail=str(e)
         ) from e
+    except ModuleNotFoundError as e:
+        # Signature verification path needs optional `stripe` package.
+        log.error("Stripe SDK unavailable for signature verification: %s", e)
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="stripe package unavailable for signature verification",
+        ) from e
 
     event_id = str(event.get("id") or "").strip()
     etype = str(event.get("type") or "")
     if event_id:
-        prior = await find_processed_event(db, event_id)
+        # Claim-before-handle: concurrent/retry deliveries see duplicate.
+        prior = await claim_event_for_processing(
+            db, event_id=event_id, event_type=etype,
+        )
         if prior is not None:
             return StripeWebhookResponse(
                 received=True,
@@ -135,7 +145,7 @@ async def stripe_webhook(
 
     result = await adk_stripe.handle_event(db, event)
     if event_id:
-        await record_processed_event(
+        await finalize_event(
             db,
             event_id=event_id,
             event_type=etype,

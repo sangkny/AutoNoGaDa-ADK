@@ -64,6 +64,17 @@ class GitService:
             raise GitOperationError(f"git 저장소 아님: {root}")
         return root
 
+    def _resolve_under_repo(self, root: Path, rel: str | Path) -> Path:
+        """Reject path traversal outside the repository filesystem boundary."""
+        candidate = (root / Path(rel)).resolve()
+        try:
+            candidate.relative_to(root)
+        except ValueError as e:
+            raise GitOperationError(
+                f"filesystem boundary violation: {rel!s} escapes {root}",
+            ) from e
+        return candidate
+
     def _git_env(self) -> dict[str, str]:
         env                 = dict(os.environ)
         name                = self._s.git_author_name.strip()
@@ -97,8 +108,13 @@ class GitService:
         ext = (language or "python").lower().split(".")[-1]
         if ext not in ("py", "ts", "js", "tsx", "jsx", "md", "json"):
             ext = "py"
-        rel = Path(self._s.git_generated_prefix) / f"autonogada_{slug}.{ext}"
-        abs_path = root / rel
+        prefix = Path(self._s.git_generated_prefix)
+        if prefix.is_absolute() or ".." in prefix.parts:
+            raise GitOperationError(
+                f"git_generated_prefix must be a relative in-repo path: {prefix}",
+            )
+        rel = prefix / f"autonogada_{slug}.{ext}"
+        abs_path = self._resolve_under_repo(root, rel)
         return abs_path, rel.as_posix()
 
     async def write_generated_snippet(
@@ -123,6 +139,11 @@ class GitService:
         root = self._repo_root(repo_path)
         msg  = message.strip() or "chore: autonogada codegen"
         for f in files:
+            # Authorize only in-repo relative paths (no absolute / traversal).
+            p = Path(f)
+            if p.is_absolute() or ".." in p.parts:
+                raise GitOperationError(f"unauthorized git path: {f}")
+            self._resolve_under_repo(root, f)
             code, _, err = await self._run_git(root, "add", "--", f)
             if code != 0:
                 raise GitOperationError(f"git add 실패 [{f}]: {err}")

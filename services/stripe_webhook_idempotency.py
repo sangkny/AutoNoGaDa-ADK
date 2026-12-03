@@ -20,6 +20,65 @@ async def find_processed_event(
     return await db.get(StripeWebhookEvent, event_id)
 
 
+async def claim_event_for_processing(
+    db: AsyncSession,
+    *,
+    event_id: str,
+    event_type: str,
+) -> StripeWebhookEvent | None:
+    """Insert processing marker. Returns existing row if already claimed (duplicate).
+
+    Concurrent deliveries: first flush wins; losers see IntegrityError → duplicate.
+    """
+    if not event_id:
+        return None
+    existing = await db.get(StripeWebhookEvent, event_id)
+    if existing is not None:
+        return existing
+    row = StripeWebhookEvent(
+        id=event_id,
+        event_type=event_type or "",
+        action="processing",
+        detail=None,
+        received_at=datetime.now(timezone.utc),
+    )
+    try:
+        async with db.begin_nested():
+            db.add(row)
+            await db.flush()
+    except IntegrityError:
+        again = await db.get(StripeWebhookEvent, event_id)
+        return again
+    return None
+
+
+async def finalize_event(
+    db: AsyncSession,
+    *,
+    event_id: str,
+    event_type: str,
+    action: str,
+    detail: str | None = None,
+) -> StripeWebhookEvent:
+    row = await db.get(StripeWebhookEvent, event_id)
+    if row is None:
+        row = StripeWebhookEvent(
+            id=event_id,
+            event_type=event_type or "",
+            action=action or "received",
+            detail=detail,
+            received_at=datetime.now(timezone.utc),
+        )
+        db.add(row)
+    else:
+        row.event_type = event_type or row.event_type
+        row.action = action or row.action
+        if detail is not None:
+            row.detail = detail
+    await db.flush()
+    return row
+
+
 async def record_processed_event(
     db: AsyncSession,
     *,
@@ -28,24 +87,14 @@ async def record_processed_event(
     action: str,
     detail: str | None = None,
 ) -> StripeWebhookEvent:
-    """Persist event id after successful handling. Uses a savepoint on conflict."""
-    row = StripeWebhookEvent(
-        id=event_id,
-        event_type=event_type or "",
-        action=action or "received",
+    """Backward-compatible helper used by older call sites / tests."""
+    return await finalize_event(
+        db,
+        event_id=event_id,
+        event_type=event_type,
+        action=action,
         detail=detail,
-        received_at=datetime.now(timezone.utc),
     )
-    try:
-        async with db.begin_nested():
-            db.add(row)
-            await db.flush()
-    except IntegrityError:
-        existing = await db.get(StripeWebhookEvent, event_id)
-        if existing is not None:
-            return existing
-        raise
-    return row
 
 
 async def build_sidecar_reconciliation(
@@ -77,8 +126,6 @@ async def build_sidecar_reconciliation(
                 },
             )
             continue
-        # Soft check: canceled sidecar should not stay on a paid active plan forever —
-        # report when stripe says canceled but billing still active non-free.
         if (side.stripe_status or "").lower() in {"canceled", "cancelled"}:
             plan = await db.get(BillingPlan, billing.plan_id)
             plan_code = plan.code if plan is not None else None
@@ -97,6 +144,16 @@ async def build_sidecar_reconciliation(
                     },
                 )
                 continue
+        if not side.stripe_customer_id or not side.stripe_subscription_id:
+            mismatches.append(
+                {
+                    "subscription_id": side.subscription_id,
+                    "stripe_subscription_id": side.stripe_subscription_id,
+                    "issue": "incomplete_sidecar_ids",
+                    "stripe_status": side.stripe_status,
+                },
+            )
+            continue
         ok += 1
 
     recent_events = (
