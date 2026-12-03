@@ -43,3 +43,26 @@ class OntologyStatsResponse(BaseModel):
         ge=0,
         description="adk_code_executions rows in window (labeled fixtures OK)",
     )
+
+
+class OntologyEvidenceItem(BaseModel):
+    """Single DB-backed evidence row — never synthesized metrics."""
+
+    source: str = Field(description="code_task | code_execution")
+    id: str
+    ontology_passed: bool | None = None
+    success: bool | None = None
+    language: str | None = None
+    summary: str = ""
+    created_at: str = ""
+
+
+class OntologyEvidenceResponse(BaseModel):
+    service: str = Field(default="autonogada-adk")
+    limit: int = Field(ge=1, le=100)
+    count: int = Field(ge=0)
+    items: list[OntologyEvidenceItem]
+    generated_at: str = ""
+    note: str = Field(
+        default="Rows are read from software_code_tasks / adk_code_executions only.",
+    )
