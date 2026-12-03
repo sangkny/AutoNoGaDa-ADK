@@ -7,7 +7,8 @@
 | Item | Value |
 |------|-------|
 | Prior baseline | `2d927621610fa0047e624c050c0b86527bc41e46` |
-| Final SHA | `8b3f6632cb788dc8e6e83e0d87379796d9922087` (= `origin/main`) |
+| Verified package | `044ffb069a2e5e984a9bff62fb543e4ddc5cb16d` (ontology slice + reliability + docs sync) |
+| Origin tip | Confirm with `git rev-parse origin/main` (may include later handover-only notes) |
 | Focus | Execution reliability + ontology execution slice + B-8 test hardening |
 | Astryx | `NOT_APPLICABLE` — see `docs/ASTRYX-APPLICABILITY.md` |
 | Empty `.github/*` stubs | **Left untracked** (`CI_DEFERRED`) |
@@ -28,7 +29,8 @@ docker exec -w /app autonogada-api-dev pytest \
 
 ## Parent gitlink note
 
-Provide verified ADK commit `8b3f6632cb788dc8e6e83e0d87379796d9922087` to the parent-platform owner for optional submodule pointer alignment.
+Provide verified ADK tip from `origin/main` to the parent-platform owner for optional submodule pointer alignment.
+Recommended minimum: `044ffb069a2e5e984a9bff62fb543e4ddc5cb16d` or newer `origin/main`.
 Do **not** edit parent `.gitmodules` / gitlink from this repo session.
 
 ## Boundaries
