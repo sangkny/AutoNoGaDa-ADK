@@ -29,5 +29,5 @@ docker exec autonogada-api-dev pytest tests/test_ontology_dashboard.py -q
 
 ## Next implementation task
 
-Stripe **B-8** local hardening: webhook event idempotency check + admin reconciliation smoke tests
-(still `STRIPE_ENABLED=0` by default; no live-key CI).
+After B-8 lands: **ontology stats hardening** — optional `adk_code_executions` daily slice
+when embedding writes are reliable; keep Stripe live keys gated (`STRIPE_ENABLED=0`).

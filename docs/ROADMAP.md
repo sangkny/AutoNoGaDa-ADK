@@ -18,8 +18,8 @@
 
 ## Next approved product work (ordered)
 
-1. **Ontology stats hardening** — optional execution-table slice (`adk_code_executions`) when embedding writes are reliable in env
-2. **Stripe B-8 / ops** — webhook idempotency + admin reconciliation smoke (local only; Stripe live keys remain gated)
+1. **Stripe B-8** — webhook event ledger + admin reconcile smoke (**in this checkpoint follow-on**)
+2. **Ontology stats hardening** — optional execution-table slice (`adk_code_executions`) when embedding writes are reliable in env
 3. **CI workflow** — non-empty GitHub Actions only when secrets + local gate policy ready (`CI_DEFERRED` until then)
 4. **Greenfield ops UI (optional)** — if a future SPA is approved, evaluate Astryx / `@mediiot/design-system` as optional packages without forcing migration of JSON monitor APIs
 

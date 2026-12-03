@@ -1,4 +1,4 @@
-"""ADK Stripe 결제 게이트웨이 라우트 (B-7, 2026-05-12).
+"""ADK Stripe 결제 게이트웨이 라우트 (B-7 / B-8).
 
 엔드포인트 (모두 ``/api/v1/billing/stripe/...``):
     - GET  /status              — env 토글 + supported events 진단
@@ -6,15 +6,18 @@
     - POST /webhook             — Stripe 가 호출 (raw body + Stripe-Signature)
     - POST /admin/plan-mapping  — admin 이 plan ↔ stripe_price_id 매핑 등록
     - GET  /admin/plan-mapping/{plan_code} — admin 이 매핑 조회
+    - GET  /admin/reconcile     — B-8 sidecar vs billing smoke (admin)
 
 설계 결정:
     - ``STRIPE_ENABLED=0`` (기본) 일 때 checkout / webhook 은 503 반환.
     - Webhook 은 raw body 가 필요해 ``Request.body()`` 직접 사용.
     - Webhook 실패 (서명/JSON) 는 400, Stripe 에 재시도 위임.
+    - B-8: event ``id`` 가 있으면 ``stripe_webhook_events`` 로 멱등 처리.
 """
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from auth.dependencies import current_user_strict, require_role
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -39,6 +42,11 @@ from saas.stripe_service import (
     StripeSignatureError,
 )
 from services.billing import adk_stripe
+from services.stripe_webhook_idempotency import (
+    build_sidecar_reconciliation,
+    find_processed_event,
+    record_processed_event,
+)
 
 log = logging.getLogger("api.stripe")
 router = APIRouter()
@@ -114,7 +122,25 @@ async def stripe_webhook(
             status.HTTP_400_BAD_REQUEST, detail=str(e)
         ) from e
 
+    event_id = str(event.get("id") or "").strip()
+    etype = str(event.get("type") or "")
+    if event_id:
+        prior = await find_processed_event(db, event_id)
+        if prior is not None:
+            return StripeWebhookResponse(
+                received=True,
+                type=etype or prior.event_type,
+                action="duplicate",
+            )
+
     result = await adk_stripe.handle_event(db, event)
+    if event_id:
+        await record_processed_event(
+            db,
+            event_id=event_id,
+            event_type=etype,
+            action=str(result.get("action") or "received"),
+        )
     return StripeWebhookResponse(**result)
 
 
@@ -210,3 +236,14 @@ async def admin_get_plan_mapping(
     return StripePlanMappingOut(
         plan_code=plan_code, stripe_price_id=mapping.stripe_price_id
     )
+
+
+@router.get(
+    "/admin/reconcile",
+    summary="Stripe sidecar reconciliation smoke (admin, B-8)",
+)
+async def admin_reconcile(
+    db: AsyncSession = Depends(get_db),
+    _admin: dict = Depends(require_role("admin")),
+) -> dict[str, Any]:
+    return await build_sidecar_reconciliation(db)

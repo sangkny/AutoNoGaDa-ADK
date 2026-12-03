@@ -21,6 +21,7 @@ from .billing import (
     StripePlanMapping,
     StripeSubscription,
 )
+from .stripe_webhook import StripeWebhookEvent
 
 __all__ = [
     "CodeTask",
@@ -42,4 +43,6 @@ __all__ = [
     # Stripe sidecar (B-7)
     "StripePlanMapping",
     "StripeSubscription",
+    # Stripe webhook ledger (B-8)
+    "StripeWebhookEvent",
 ]
