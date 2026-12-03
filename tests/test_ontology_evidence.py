@@ -9,7 +9,7 @@ from httpx import AsyncClient
 
 from database import async_session_maker
 from models.adk_kb import EMBED_DIM, AdkCodeExecution
-from models.software import CodeTask
+from models.software import CodeTask, TaskReview
 
 
 @pytest.mark.asyncio
@@ -59,3 +59,46 @@ async def test_ontology_evidence_includes_fixture_rows(client: AsyncClient) -> N
     assert eid in ids
     sources = {i["source"] for i in body["items"] if i["id"] in {tid, eid}}
     assert sources == {"code_task", "code_execution"}
+
+
+@pytest.mark.asyncio
+async def test_ontology_evidence_attaches_latest_review_feedback(
+    client: AsyncClient,
+) -> None:
+    tid = str(uuid.uuid4())
+    marker = f"SW-SEM-001 enrich-{tid[:8]}"
+    async with async_session_maker() as db:
+        db.add(
+            CodeTask(
+                id=tid,
+                title=f"enrich-{tid[:8]}",
+                description="review feedback enrichment",
+                language="python",
+                ontology_passed=False,
+                created_at=datetime.now(timezone.utc),
+            ),
+        )
+        db.add(
+            TaskReview(
+                task_id=tid,
+                passed=False,
+                feedback=f"older feedback {tid[:6]}",
+                created_at=datetime(2020, 1, 1, tzinfo=timezone.utc),
+            ),
+        )
+        db.add(
+            TaskReview(
+                task_id=tid,
+                passed=False,
+                feedback=marker,
+                created_at=datetime.now(timezone.utc),
+            ),
+        )
+        await db.commit()
+
+    r = await client.get("/api/v1/ontology/evidence?limit=50")
+    assert r.status_code == 200
+    row = next(i for i in r.json()["items"] if i["id"] == tid)
+    assert row["source"] == "code_task"
+    assert row["review_feedback"] == marker
+    assert row["review_passed"] is False

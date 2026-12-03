@@ -6,10 +6,10 @@
 
 | Item | Value |
 |------|-------|
-| Prior tip | `8300f5bbbfa369a3d9d8af9a1a2840c0fc5af67d` |
-| Portfolio revision | `PORTFOLIO-ARCH-2026-12-03.1` |
+| Prior tip | `97d74a887150f79c6f5ac07d08cebe234b0b3ca6` |
+| Portfolio revision | `PORTFOLIO-ARCH-2026-12-03.1` (DoD already met @ `8260e1f`/`97d74a8`) |
 | Parent published SHA | `297920876882772beb6f08ce8f3e76b28566b489` |
-| Focus | Portfolio architecture alignment + ontology evidence packaging |
+| Focus | Evidence enrichment (`review_feedback` on `/ontology/evidence`) |
 | Astryx | `NOT_APPLICABLE` |
 | Agent rules | `AGENTS.md` (XPN-001) |
 | Empty `.github/*` | untracked (`CI_DEFERRED`) |
@@ -31,4 +31,4 @@ docker exec -w /app autonogada-api-dev pytest \
 
 ## Next implementation task
 
-**Evidence enrichment** — attach latest TaskReview feedback summaries to `code_task` evidence items without inventing metrics.
+**CI workflow** — author a non-empty local-first GitHub Actions workflow only when secrets policy is ready; until then keep `CI_DEFERRED` and empty `.github/` untracked.

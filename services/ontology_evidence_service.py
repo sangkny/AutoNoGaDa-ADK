@@ -7,8 +7,32 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.adk_kb import AdkCodeExecution
-from models.software import CodeTask
+from models.software import CodeTask, TaskReview
 from schemas.ontology_dashboard import OntologyEvidenceItem, OntologyEvidenceResponse
+
+
+async def _latest_reviews_by_task(
+    db: AsyncSession, task_ids: list[str],
+) -> dict[str, TaskReview]:
+    """Map task_id -> newest TaskReview (DB order). Missing tasks omitted."""
+    if not task_ids:
+        return {}
+    rows = (
+        (
+            await db.execute(
+                select(TaskReview)
+                .where(TaskReview.task_id.in_(task_ids))
+                .order_by(TaskReview.created_at.desc()),
+            )
+        )
+        .scalars()
+        .all()
+    )
+    out: dict[str, TaskReview] = {}
+    for r in rows:
+        if r.task_id not in out:
+            out[r.task_id] = r
+    return out
 
 
 async def list_ontology_evidence(
@@ -17,7 +41,6 @@ async def list_ontology_evidence(
     limit: int = 20,
 ) -> OntologyEvidenceResponse:
     lim = max(1, min(int(limit), 100))
-    # Interleave by fetching recent from each source then merge-sort by created_at.
     tasks = (
         (
             await db.execute(
@@ -42,8 +65,12 @@ async def list_ontology_evidence(
         .all()
     )
 
+    reviews = await _latest_reviews_by_task(db, [t.id for t in tasks])
+
     items: list[OntologyEvidenceItem] = []
     for t in tasks:
+        rev = reviews.get(t.id)
+        feedback = ((rev.feedback if rev else None) or "").strip()
         items.append(
             OntologyEvidenceItem(
                 source="code_task",
@@ -53,6 +80,8 @@ async def list_ontology_evidence(
                 language=t.language,
                 summary=(t.title or "")[:200],
                 created_at=t.created_at.isoformat() if t.created_at else "",
+                review_feedback=feedback[:500],
+                review_passed=(rev.passed if rev is not None else None),
             ),
         )
     for e in execs:

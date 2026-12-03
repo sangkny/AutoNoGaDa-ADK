@@ -12,13 +12,14 @@
 | Checkpoint 2026-12-03 | Ontology dashboard restore + health build meta + B-8 | `2d92762` |
 | Reliability 2026-12-03 | Execution stats slice + sandbox/git boundaries + B-8 tests | |
 | Portfolio align 2026-12-03 | `PORTFOLIO-ARCH-2026-12-03.1` local docs + XPN-001 AGENTS | |
-| Evidence packaging | `GET /api/v1/ontology/evidence` DB-backed list | this checkpoint |
+| Evidence packaging | `GET /api/v1/ontology/evidence` DB-backed list | |
+| Evidence enrichment | latest `TaskReview` on `code_task` evidence items | this checkpoint |
 
 ## Next approved product work (ordered)
 
-1. **Evidence enrichment** — optional join of latest `TaskReview.feedback` onto code_task evidence items (still no fabricated metrics)
-2. **CI workflow** — non-empty GitHub Actions only when secrets + local gate policy ready (`CI_DEFERRED` until then)
-3. **Greenfield ops UI (optional)** — if approved, evaluate Astryx / Design System as optional packages only
+1. **CI workflow** — non-empty GitHub Actions only when secrets + local gate policy ready (`CI_DEFERRED` until then)
+2. **Greenfield ops UI (optional)** — if approved, evaluate Astryx / Design System as optional packages only
+3. **Parent gitlink** — owner-only after smoke (≥ `2d92762`); ADK agents never auto-update
 
 ## Explicit non-goals
 

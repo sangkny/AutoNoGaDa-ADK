@@ -55,6 +55,9 @@ class OntologyEvidenceItem(BaseModel):
     language: str | None = None
     summary: str = ""
     created_at: str = ""
+    # Additive — latest TaskReview.feedback for code_task rows (empty if none)
+    review_feedback: str = ""
+    review_passed: bool | None = None
 
 
 class OntologyEvidenceResponse(BaseModel):
@@ -64,5 +67,8 @@ class OntologyEvidenceResponse(BaseModel):
     items: list[OntologyEvidenceItem]
     generated_at: str = ""
     note: str = Field(
-        default="Rows are read from software_code_tasks / adk_code_executions only.",
+        default=(
+            "Rows are read from software_code_tasks / adk_code_executions; "
+            "optional review_feedback from software_task_reviews."
+        ),
     )

@@ -14,5 +14,12 @@ Additive ontology surface for evidence packaging (parent Dashboard may ignore).
 Item fields: `source` (`code_task` \| `code_execution`), `id`, `ontology_passed`,
 `success` (executions only), `language`, `summary`, `created_at`.
 
+Additive enrichment (older clients may ignore):
+
+| Field | Type | Meaning |
+|-------|------|---------|
+| `review_feedback` | string | Latest `TaskReview.feedback` for `code_task` (else `""`) |
+| `review_passed` | bool\|null | Latest review `passed`; null if no review / execution row |
+
 **Non-goals:** inventing pass rates, backfilling missing embeddings, or claiming
 pipeline runs that are not stored.
