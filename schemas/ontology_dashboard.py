@@ -1,4 +1,9 @@
-"""SOFTWARE Ontology 대시보드 통계 응답."""
+"""SOFTWARE Ontology 대시보드 통계 응답.
+
+Parent Dashboard 호환: 기존 필드 유지. ``domains_detail`` 에 실행 슬라이스를
+추가해도 top-level ``domain`` / ``today_validations`` / ``pass_rate`` 계약은
+CodeTask 기반 값을 유지한다.
+"""
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
@@ -26,5 +31,15 @@ class OntologyStatsResponse(BaseModel):
     service: str = Field(default="autonogada-adk")
     domains_detail: list[OntologyDomainSlice] = Field(
         default_factory=list,
-        description="도메인별 슬라이스 (SOFTWARE / 실행 이력)",
+        description="도메인별 슬라이스 (software CodeTask + software_executions)",
+    )
+    # Additive metadata — optional for older Dashboard clients
+    window_start_utc: str = Field(
+        default="",
+        description="UTC day floor used for today_* aggregation",
+    )
+    execution_rows_today: int = Field(
+        default=0,
+        ge=0,
+        description="adk_code_executions rows in window (labeled fixtures OK)",
     )

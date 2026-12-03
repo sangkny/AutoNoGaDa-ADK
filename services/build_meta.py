@@ -4,7 +4,6 @@ from __future__ import annotations
 import os
 import subprocess
 from datetime import datetime, timezone
-from functools import lru_cache
 from pathlib import Path
 
 from config import get_settings
@@ -43,7 +42,6 @@ def _build_timestamp() -> str:
                 return env
         return env
     try:
-        # Prefer committer date of HEAD when available
         out = subprocess.check_output(
             ["git", "-C", str(_ROOT), "show", "-s", "--format=%cI", "HEAD"],
             stderr=subprocess.DEVNULL,
@@ -57,8 +55,8 @@ def _build_timestamp() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
-@lru_cache
 def get_build_meta() -> dict[str, str]:
+    """Fresh git SHA each call — avoids stale lru_cache after commits under --reload."""
     settings = get_settings()
     return {
         "version": settings.version,
