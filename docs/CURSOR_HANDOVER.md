@@ -7,8 +7,9 @@
 | Item | Value |
 |------|-------|
 | Initial SHA | `e180dd884f0f71b82e6ad05c25ae3d6293b2ae3e` |
+| Final SHA | `2cd5470806922bf931f9a27a689d2c2b20e123a0` (= `origin/main`) |
 | Issue | `api/__init__.py` imported `ontology_dashboard.router` but module was empty → container `ImportError`, unhealthy |
-| Fix | SOFTWARE ontology stats API + health build meta + docs |
+| Fix | SOFTWARE ontology stats API + health build meta + docs + Stripe B-8 idempotency |
 | Astryx | `NOT_APPLICABLE` — see `docs/ASTRYX-APPLICABILITY.md` |
 | Empty `.github/*` stubs | **Left untracked** (`CI_DEFERRED`) — do not publish zero-byte workflows |
 
