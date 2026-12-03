@@ -19,6 +19,7 @@ curl http://localhost:8002/docs
 |--------|------|------|
 | GET | `/health` | DB 연결 + `version` / `commit_sha` / `build_timestamp` |
 | GET | `/api/v1/ontology/stats` | SOFTWARE Ontology 일간 통계 |
+| GET | `/api/v1/ontology/evidence` | DB-backed ontology evidence list |
 | POST | `/api/v1/tasks/` | 코드 작업 등록 |
 | GET | `/api/v1/tasks/{id}` | 작업 조회 |
 | GET | `/api/v1/tasks/` | 최근 작업 목록 |
@@ -62,6 +63,11 @@ curl -s -X POST "http://localhost:8002/api/v1/pipeline/generate?auto_commit=true
 
 이 저장소는 FastAPI API 서비스이며 자체 웹 UI가 없습니다. Meta Astryx 및
 `@mediiot/design-system` 채택은 **해당 없음** — 상세는 `docs/ASTRYX-APPLICABILITY.md`.
+
+## Portfolio
+
+Aligned to parent revision `PORTFOLIO-ARCH-2026-12-03.1` (`2979208…`).  
+See `docs/PARENT-PLATFORM-REFERENCE.md` · agent rules `AGENTS.md` (XPN-001).
 
 ## 문서
 

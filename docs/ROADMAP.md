@@ -10,13 +10,15 @@
 | Phase 2 M3 | Chunking + Prometheus metrics | |
 | Biz Track B-0–B-7 | SaaS billing + Stripe Checkout/Portal/Webhook | R3 aligned |
 | Checkpoint 2026-12-03 | Ontology dashboard restore + health build meta + B-8 | `2d92762` |
-| Reliability 2026-12-03 | Execution stats slice + sandbox/git boundaries + B-8 tests | this checkpoint |
+| Reliability 2026-12-03 | Execution stats slice + sandbox/git boundaries + B-8 tests | |
+| Portfolio align 2026-12-03 | `PORTFOLIO-ARCH-2026-12-03.1` local docs + XPN-001 AGENTS | |
+| Evidence packaging | `GET /api/v1/ontology/evidence` DB-backed list | this checkpoint |
 
 ## Next approved product work (ordered)
 
-1. **Evidence packaging** — persist pipeline quality_report summaries into a queryable audit view (no fabricated metrics)
+1. **Evidence enrichment** — optional join of latest `TaskReview.feedback` onto code_task evidence items (still no fabricated metrics)
 2. **CI workflow** — non-empty GitHub Actions only when secrets + local gate policy ready (`CI_DEFERRED` until then)
-3. **Greenfield ops UI (optional)** — if a future SPA is approved, evaluate Astryx / `@mediiot/design-system` as optional packages without forcing migration of JSON monitor APIs
+3. **Greenfield ops UI (optional)** — if approved, evaluate Astryx / Design System as optional packages only
 
 ## Explicit non-goals
 
@@ -24,3 +26,4 @@
 - Peer repository cloning for design tokens
 - Equating GitHub push with production release approval
 - Live Stripe charges (`STRIPE_ENABLED=0` remains default)
+- Automatic parent gitlink updates

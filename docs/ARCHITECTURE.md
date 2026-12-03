@@ -1,17 +1,59 @@
 # AutoNoGaDa-ADK Architecture
 
-Independent FastAPI service exposing `shared-libraries` Orchestrator (`PIPELINE`) and
-`OntologyValidator(SOFTWARE)`. No mandatory peer-product UI or design-system coupling.
+Independent FastAPI **code API** submodule in the MEDI-IoT parent COMPOSITION.
+Exposes `shared-libraries` Orchestrator (`PIPELINE`) and `OntologyValidator(SOFTWARE)`.
+No mandatory peer-product UI, Astryx, or Design System coupling.
+
+**Portfolio alignment:** revision `PORTFOLIO-ARCH-2026-12-03.1` · parent SHA
+`297920876882772beb6f08ce8f3e76b28566b489` · details in
+[`PARENT-PLATFORM-REFERENCE.md`](PARENT-PLATFORM-REFERENCE.md).
+
+## Portfolio role (confirmed)
+
+| Field | Value |
+|-------|-------|
+| Ownership | `code-platform` |
+| Role | `code_api_submodule` |
+| COMPOSITION consumer | parent `projects` (git submodule) |
+| RUNTIME_DEPENDENCY | `shared-libraries` via parent compose `PYTHONPATH` mount |
+| Gateway consumer | parent nginx `/api/code/` → `autonogada-api:8000` |
+| Published alignment floor | `2d92762` (tip may advance independently) |
+
+## Relationship diagram
+
+```mermaid
+flowchart TB
+  subgraph PARENT["projects COMPOSITION"]
+    GW["api-gateway :8090"]
+    HA[health-aggregator]
+    CS[code-sandbox]
+  end
+  SL[shared-libraries]
+  ADK[AutoNoGaDa-ADK]
+
+  PARENT -->|COMPOSITION gitlink| ADK
+  SL -->|RUNTIME_DEPENDENCY PYTHONPATH| ADK
+  GW -->|"/api/code/*"| ADK
+  HA -->|BACKEND_CODE_URL /health| ADK
+  ADK -.->|optional validate| CS
+
+  EC[MEDI-IOT-EyeCare]
+  CO[CoOps-Platform]
+  LS[LookScan]
+  ADK -.->|no mandatory edge| EC
+  ADK -.->|no mandatory edge| CO
+  ADK -.->|no mandatory edge| LS
+```
 
 ## Runtime shape
 
 | Layer | Responsibility |
 |-------|----------------|
-| `main.py` | FastAPI app, observability install, Redis platform events |
-| `api/*` | Auth, tasks, pipeline, SVG, architecture, billing/Stripe, monitor, ontology stats |
-| `services/*` | Pipeline runner, Git, knowledge/cost, quota, ontology stats, build meta |
-| `models/*` | `software_*`, ADK KB, SVG, billing/Stripe sidecar ORM |
-| `alembic` | Schema via `alembic_version_autonogada` |
+| `main.py` | FastAPI app, observability, Redis platform events |
+| `api/*` | Auth, tasks, pipeline, SVG, architecture, billing/Stripe, monitor, ontology |
+| `services/*` | Pipeline, Git bounds, knowledge/cost, quota, ontology stats, build meta |
+| `models/*` | `software_*`, ADK KB, SVG, billing/Stripe sidecar |
+| `alembic` | `alembic_version_autonogada` |
 
 Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 
@@ -19,15 +61,16 @@ Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 
 - Pipeline generate / review / fix with SOFTWARE ontology gates
 - Monitor + JSON dashboard (`/api/v1/dashboard`)
-- Ontology daily stats (`GET /api/v1/ontology/stats`) — CodeTask primary + optional `software_executions` slice (`adk_code_executions`); contract: `docs/API-CONTRACT-ONTOLOGY-STATS.md`
-- Billing / Stripe (feature-flagged; `STRIPE_ENABLED` default off) with B-8 webhook event ledger
-- Health with build meta: `version`, `commit_sha`, `build_timestamp`
-- Polyglot validation via optional `code-sandbox` (fail-closed when unreachable)
-- Git snippet commits bounded to in-repo relative paths under `generated/snippets/`
+- Ontology daily stats (`GET /api/v1/ontology/stats`) — contract: `API-CONTRACT-ONTOLOGY-STATS.md`
+- Ontology evidence list (`GET /api/v1/ontology/evidence`) — DB-backed rows only
+- Billing / Stripe (`STRIPE_ENABLED` default off) with B-8 webhook ledger
+- Health build meta: `version`, `commit_sha`, `build_timestamp`
+- Polyglot validation via optional `code-sandbox` (fail-closed)
+- Git snippets under in-repo `generated/snippets/` only
 
 ## Independence rules
 
-- Own release authority and GitHub remote (`sangkny/AutoNoGaDa-ADK`)
-- Optional consumption of `shared-libraries` only as a library path / installable package
-- No required clone of EyeCare / CoOps / LookScan for builds or CI
-- Astryx / `@mediiot/design-system` are **not** runtime dependencies (see `ASTRYX-APPLICABILITY.md`)
+- Own release authority: `sangkny/AutoNoGaDa-ADK`
+- No required clone of EyeCare / CoOps / LookScan / SVG-Analyzer
+- Astryx / `@mediiot/design-system` = **NOT_APPLICABLE** (`ASTRYX-APPLICABILITY.md`)
+- Parent gitlink updates are owner-authorized only (XPN-001; never auto)
