@@ -17,7 +17,8 @@ curl http://localhost:8002/docs
 
 | 메서드 | 경로 | 설명 |
 |--------|------|------|
-| GET | `/health` | DB 연결 포함 헬스 |
+| GET | `/health` | DB 연결 + `version` / `commit_sha` / `build_timestamp` |
+| GET | `/api/v1/ontology/stats` | SOFTWARE Ontology 일간 통계 |
 | POST | `/api/v1/tasks/` | 코드 작업 등록 |
 | GET | `/api/v1/tasks/{id}` | 작업 조회 |
 | GET | `/api/v1/tasks/` | 최근 작업 목록 |
@@ -56,3 +57,13 @@ curl -s -X POST "http://localhost:8002/api/v1/pipeline/generate?auto_commit=true
 
 - 독립 저장소: `git@github.com:sangkny/AutoNoGaDa-ADK.git` (브랜치 `main`, 초기 커밋 `c074b36` 기준 동기화됨)
 - 상위 `projects` 레포에도 동일 소스 디렉터리가 포함되어 있습니다(`docker-compose` 빌드 컨텍스트). Git submodule 전환은 선택 사항입니다.
+
+## UI / Astryx
+
+이 저장소는 FastAPI API 서비스이며 자체 웹 UI가 없습니다. Meta Astryx 및
+`@mediiot/design-system` 채택은 **해당 없음** — 상세는 `docs/ASTRYX-APPLICABILITY.md`.
+
+## 문서
+
+- `docs/ARCHITECTURE.md` · `docs/ROADMAP.md` · `docs/CURSOR_HANDOVER.md`
+- `docs/releases/CHECKPOINT-2026-12-03.md`
