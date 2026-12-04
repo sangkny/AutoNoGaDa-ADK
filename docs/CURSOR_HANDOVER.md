@@ -1,34 +1,33 @@
 ﻿# AutoNoGaDa-ADK — Cursor Handover
 
-> Updated: 2026-12-03 · Host: MEDIIOT-SKLEE · Branch: `main`
+> Updated: 2026-12-04 · Host: MEDIIOT-SKLEE · Branch: `main`
 
 ## Checkpoint
 
 | Item | Value |
 |------|-------|
-| Prior tip | `97d74a887150f79c6f5ac07d08cebe234b0b3ca6` |
-| Portfolio revision | `PORTFOLIO-ARCH-2026-12-03.1` (DoD already met @ `8260e1f`/`97d74a8`) |
-| Parent published SHA | `297920876882772beb6f08ce8f3e76b28566b489` |
-| Focus | Evidence enrichment (`review_feedback` on `/ontology/evidence`) |
+| Prior tip | `7f63a17768e7781405d8eeed1b58be331f598703` |
+| Portfolio revision | `PORTFOLIO-ARCH-2026-12-03.2` |
+| Parent published SHA | `2570cce5aafe860b4ec399323185b29a21d3ceb3` |
+| Focus | Evidence-driven automation (SHA provenance, stale/conflict, bounded cycle) |
 | Astryx | `NOT_APPLICABLE` |
 | Agent rules | `AGENTS.md` (XPN-001) |
-| Empty `.github/*` | untracked (`CI_DEFERRED`) |
+| CI | `CI_DEFERRED` + local `scripts/ci_local.sh` (no empty workflow stubs) |
 
 ## Parent owner report
 
-Discrepancies (gitlink lag `e180dd8` vs tip ≥ floor `2d92762`):  
-`docs/reports/PARENT-OWNER-DISCREPANCY-2026-12-03.md` — XPN-001 notify only.
+Gitlink lag still open: `docs/reports/PARENT-OWNER-DISCREPANCY-2026-12-03.md` (XPN-001).
 
 ## Verify locally
 
 ```bash
-curl -s http://localhost:8090/api/code/health
-curl -s http://localhost:8002/api/v1/ontology/stats
-curl -s http://localhost:8002/api/v1/ontology/evidence?limit=5
-docker exec -w /app autonogada-api-dev pytest \
-  tests/test_ontology_evidence.py tests/test_ontology_dashboard.py -q
+docker exec -w /app autonogada-api-dev alembic upgrade head
+docker exec -w /app autonogada-api-dev pytest tests/test_evidence_automation.py -q
+curl -s http://localhost:8002/api/v1/pipeline/evidence/evaluate \
+  -H 'Content-Type: application/json' \
+  -d '{"code":"def add(a,b):\n    return a+b\n","language":"python"}'
 ```
 
 ## Next implementation task
 
-**CI workflow** — author a non-empty local-first GitHub Actions workflow only when secrets policy is ready; until then keep `CI_DEFERRED` and empty `.github/` untracked.
+**Golden-label review accuracy** — add an optional offline labeled fixture pack to measure `review_accuracy` without inventing scores when labels are absent.

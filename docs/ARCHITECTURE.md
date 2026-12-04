@@ -4,8 +4,8 @@ Independent FastAPI **code API** submodule in the MEDI-IoT parent COMPOSITION.
 Exposes `shared-libraries` Orchestrator (`PIPELINE`) and `OntologyValidator(SOFTWARE)`.
 No mandatory peer-product UI, Astryx, or Design System coupling.
 
-**Portfolio alignment:** revision `PORTFOLIO-ARCH-2026-12-03.1` · parent SHA
-`297920876882772beb6f08ce8f3e76b28566b489` · details in
+**Portfolio alignment:** revision `PORTFOLIO-ARCH-2026-12-03.2` · parent SHA
+`2570cce5aafe860b4ec399323185b29a21d3ceb3` · details in
 [`PARENT-PLATFORM-REFERENCE.md`](PARENT-PLATFORM-REFERENCE.md).
 
 ## Portfolio role (confirmed)
@@ -63,6 +63,7 @@ Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 - Monitor + JSON dashboard (`/api/v1/dashboard`)
 - Ontology daily stats (`GET /api/v1/ontology/stats`) — contract: `API-CONTRACT-ONTOLOGY-STATS.md`
 - Ontology evidence list (`GET /api/v1/ontology/evidence`) — DB-backed rows only
+- Evidence automation (`/pipeline/evidence/evaluate|stale-check|cycle`) — SHA-bound local review/fix/verify
 - Billing / Stripe (`STRIPE_ENABLED` default off) with B-8 webhook ledger
 - Health build meta: `version`, `commit_sha`, `build_timestamp`
 - Polyglot validation via optional `code-sandbox` (fail-closed)

@@ -8,8 +8,8 @@
 
 ## Canonical portfolio reference
 
-- Revision: `PORTFOLIO-ARCH-2026-12-03.1`
-- Parent published SHA: `297920876882772beb6f08ce8f3e76b28566b489`
+- Revision: `PORTFOLIO-ARCH-2026-12-03.2` (completes `…03.1`)
+- Parent published SHA: `2570cce5aafe860b4ec399323185b29a21d3ceb3`
 - Read locally via parent tree: `projects/docs/PORTFOLIO-ARCHITECTURE.md`, `PROJECT-RELATIONSHIPS.yaml`
 - Local summary: `docs/PARENT-PLATFORM-REFERENCE.md` (do not fork the portfolio SSOT)
 

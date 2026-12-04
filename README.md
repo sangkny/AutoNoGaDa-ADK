@@ -66,7 +66,7 @@ curl -s -X POST "http://localhost:8002/api/v1/pipeline/generate?auto_commit=true
 
 ## Portfolio
 
-Aligned to parent revision `PORTFOLIO-ARCH-2026-12-03.1` (`2979208…`).  
+Aligned to parent revision `PORTFOLIO-ARCH-2026-12-03.2` (`2570cce…`).  
 See `docs/PARENT-PLATFORM-REFERENCE.md` · agent rules `AGENTS.md` (XPN-001).
 
 ## 문서

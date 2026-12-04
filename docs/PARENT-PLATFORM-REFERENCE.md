@@ -4,44 +4,34 @@ Canonical portfolio SSOT lives in parent repo `sangkny/projects` — **do not du
 
 | Field | Value |
 |-------|-------|
-| Architecture revision | `PORTFOLIO-ARCH-2026-12-03.1` |
-| Published parent SHA | `297920876882772beb6f08ce8f3e76b28566b489` |
+| Architecture revision | `PORTFOLIO-ARCH-2026-12-03.2` (completes `…03.1`) |
+| Published parent SHA | `2570cce5aafe860b4ec399323185b29a21d3ceb3` |
 | Narrative | `docs/PORTFOLIO-ARCHITECTURE.md` |
 | Registry | `docs/PROJECT-RELATIONSHIPS.yaml` |
 | Parent runtime | `docs/PLATFORM-ARCHITECTURE.md` |
 | Integration | `docs/CROSS-PROJECT-INTEGRATION.md` |
 | Ports | `PORT-ALLOCATION.md` (host collision only; ≠ app deps) |
 
-## Local verification vs registry (2026-12-03)
+## Local verification vs registry
 
-| Relationship | Registry status | Implementation check | Runtime integration |
-|--------------|-----------------|----------------------|---------------------|
-| COMPOSITION (parent←ADK) | CONFIRMED | Independent git remote; nested under `projects/AutoNoGaDa-ADK` | Parent gitlink still `e180dd8` while tip ≥ `8300f5b` — **gitlink lag** (owner decision) |
-| RUNTIME shared-libraries | CONFIRMED | `PYTHONPATH` mount in compose; `import ontology,saas,auth` OK | Verified in `autonogada-api-dev` |
-| Gateway `/api/code` | CONFIRMED (parent infra) | `nginx.conf` rewrite to `autonogada-api:8000` | `GET http://localhost:8090/api/code/health` → 200 |
-| Health aggregator | DOCUMENTED parent | `BACKEND_CODE_URL` → ADK `/health` | Depends on compose stack |
-| Design System / Astryx | n/a for ADK | Not installed | NOT_APPLICABLE |
-| EyeCare / LookScan / SVG-Analyzer | no edge | No imports / compose deps | Confirmed absent |
+| Relationship | Registry | Implementation | Runtime |
+|--------------|----------|----------------|---------|
+| COMPOSITION | CONFIRMED | Independent remote under parent tree | Parent gitlink may lag tip (owner-only update) |
+| RUNTIME shared-libraries | CONFIRMED | compose `PYTHONPATH` mount | Verified import smoke |
+| Gateway `/api/code` | CONFIRMED | nginx rewrite | `/api/code/health` when stack up |
+| Design System / Astryx | n/a | Not installed | NOT_APPLICABLE |
+| SVG-Analyzer | none | No dependency | Confirmed absent |
 
-Published registry checkpoint floor: **`2d92762`**. Local tip may be newer; floor is satisfied.
+Published checkpoint floor remains **`2d92762`**. Tips advance independently.
 
 ## Interface contracts (ADK-owned)
 
 | Interface | Doc |
 |-----------|-----|
-| Ontology stats Dashboard fields | `API-CONTRACT-ONTOLOGY-STATS.md` |
-| Ontology evidence list | `API-CONTRACT-ONTOLOGY-EVIDENCE.md` |
-| Stripe live billing | gated `STRIPE_ENABLED=0` |
+| Ontology stats | `API-CONTRACT-ONTOLOGY-STATS.md` |
+| Ontology evidence | `API-CONTRACT-ONTOLOGY-EVIDENCE.md` |
+| Evidence automation | `API-CONTRACT-EVIDENCE-AUTOMATION.md` |
 
-## Dependency versions (local)
+## Discrepancies
 
-| Dep | Constraint | Notes |
-|-----|------------|-------|
-| shared-libraries | compose mount tip; compat smoke vs `b1b945c` | No mandatory Design System |
-| code-sandbox | optional `CODE_SANDBOX_URL` | Fail-closed for TS/Rust |
-| PostgreSQL / Redis | parent compose | Shared `mediiot` DB schemas via alembic_autonogada |
-
-## Discrepancies for parent architecture owner
-
-See [`reports/PARENT-OWNER-DISCREPANCY-2026-12-03.md`](reports/PARENT-OWNER-DISCREPANCY-2026-12-03.md).
-**No parent gitlink or peer edits performed from this repo.**
+See `reports/PARENT-OWNER-DISCREPANCY-2026-12-03.md` (gitlink lag). XPN-001 notify only — no auto gitlink.

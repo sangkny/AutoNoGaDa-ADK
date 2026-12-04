@@ -1,8 +1,8 @@
 # Report to parent architecture owner — AutoNoGaDa-ADK
 
 **From:** code-platform (AutoNoGaDa-ADK)  
-**Re:** Portfolio revision `PORTFOLIO-ARCH-2026-12-03.1` / parent SHA `297920876882772beb6f08ce8f3e76b28566b489`  
-**Date:** 2026-12-03  
+**Re:** Portfolio revision `PORTFOLIO-ARCH-2026-12-03.2` / parent SHA `2570cce5aafe860b4ec399323185b29a21d3ceb3`  
+**Date:** 2026-12-03 (updated 2026-12-04 for `.2` adoption)  
 **XPN-001:** notification only — no auto gitlink, no peer edits
 
 ## Discrepancies
