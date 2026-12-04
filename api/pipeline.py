@@ -6,7 +6,13 @@ from auth.dependencies import require_role, optional_user
 from auth.policy import policy_require
 from auth.audit import log_with_ontology
 from database import get_db
+from config import get_settings
 from schemas.software import (
+    PipelineEvidenceCycleRequest,
+    PipelineEvidenceCycleResponse,
+    PipelineEvidenceEvaluateRequest,
+    PipelineEvidenceEvaluateResponse,
+    PipelineEvidenceStaleRequest,
     PipelineFixRequest,
     PipelineFixResponse,
     PipelineGenerateRequest,
@@ -19,6 +25,7 @@ from schemas.software import (
     PipelineValidateRequest,
     PipelineValidateResponse,
 )
+from services.evidence_automation import EvidenceAutomationService
 from services.pipeline_runner import PipelineRunner
 from services.polyglot_executor import (
     PolyglotExecutor,
@@ -30,6 +37,11 @@ from services.quota import QuotaContext, enforce_quota
 
 router = APIRouter()
 _runner = PipelineRunner()
+
+
+def _evidence_svc() -> EvidenceAutomationService:
+    settings = get_settings()
+    return EvidenceAutomationService(sandbox_url=settings.code_sandbox_url or None)
 
 
 # ── WEEK4 4-3-2: generate / review / fix ───────────────────────────
@@ -90,8 +102,6 @@ async def pipeline_validate(
     req: PipelineValidateRequest,
     user: dict | None = Depends(optional_user),
 ) -> PipelineValidateResponse:
-    from config import get_settings
-
     settings = get_settings()
     pe = PolyglotExecutor(settings.code_sandbox_url or None)
     norm = normalize_language(req.language)
@@ -174,6 +184,75 @@ async def pipeline_fix(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=str(e)[:500],
         ) from e
+
+
+# ── Evidence-driven local automation ───────────────────────────────
+
+@router.post(
+    "/evidence/evaluate",
+    response_model=PipelineEvidenceEvaluateResponse,
+    summary="Bind local review/execution checks to code SHA (no fabricated LLM)",
+)
+async def pipeline_evidence_evaluate(
+    req: PipelineEvidenceEvaluateRequest,
+    db: AsyncSession = Depends(get_db),
+) -> PipelineEvidenceEvaluateResponse:
+    svc = _evidence_svc()
+    outcome = await svc.evaluate_local(req.code, req.language)
+    evidence_id = None
+    if req.persist:
+        row = await svc.persist(
+            db,
+            stage="review",
+            outcome=outcome,
+            task_id=req.task_id,
+        )
+        evidence_id = row.id
+    return PipelineEvidenceEvaluateResponse(
+        evidence_id=evidence_id,
+        code_sha256=outcome.code_sha256,
+        passed=outcome.passed,
+        syntax_valid=outcome.syntax_valid,
+        ontology_passed=outcome.ontology_passed,
+        feedback=outcome.feedback,
+        summary=outcome.summary,
+        flags=outcome.flags,
+        latency_ms=outcome.latency_ms,
+        tokens_estimated=outcome.tokens_estimated,
+        evaluator="local_fixture",
+    )
+
+
+@router.post(
+    "/evidence/stale-check",
+    summary="Detect stale or missing review evidence vs current code",
+)
+async def pipeline_evidence_stale(
+    req: PipelineEvidenceStaleRequest,
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    return await _evidence_svc().check_stale(
+        db, evidence_id=req.evidence_id, current_code=req.code,
+    )
+
+
+@router.post(
+    "/evidence/cycle",
+    response_model=PipelineEvidenceCycleResponse,
+    summary="Bounded local correction + re-verification cycle",
+)
+async def pipeline_evidence_cycle(
+    req: PipelineEvidenceCycleRequest,
+    db: AsyncSession = Depends(get_db),
+) -> PipelineEvidenceCycleResponse:
+    out = await _evidence_svc().bounded_cycle(
+        db,
+        code=req.code,
+        language=req.language,
+        max_iterations=req.max_iterations,
+        task_id=req.task_id,
+    )
+    return PipelineEvidenceCycleResponse(**out)
 
 
 # ── 기존 실행 경로 ─────────────────────────────────────────────────

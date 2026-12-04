@@ -112,6 +112,51 @@ class PipelineFixResponse(BaseModel):
     error: str | None = None
 
 
+class PipelineEvidenceEvaluateRequest(BaseModel):
+    code: str = Field(min_length=1)
+    language: str = Field(default="python", max_length=32)
+    task_id: str | None = None
+    persist: bool = Field(default=True, description="Store row in adk_automation_evidence")
+
+
+class PipelineEvidenceEvaluateResponse(BaseModel):
+    evidence_id: str | None = None
+    code_sha256: str
+    passed: bool
+    syntax_valid: bool
+    ontology_passed: bool
+    feedback: str = ""
+    summary: str = ""
+    flags: list[str] = Field(default_factory=list)
+    latency_ms: int = 0
+    tokens_estimated: int = 0
+    evaluator: str = "local_fixture"
+
+
+class PipelineEvidenceStaleRequest(BaseModel):
+    evidence_id: str = Field(min_length=1)
+    code: str = Field(min_length=1)
+
+
+class PipelineEvidenceCycleRequest(BaseModel):
+    code: str = Field(min_length=1)
+    language: str = Field(default="python", max_length=32)
+    max_iterations: int = Field(default=2, ge=1, le=3)
+    task_id: str | None = None
+
+
+class PipelineEvidenceCycleResponse(BaseModel):
+    success: bool
+    final_code: str
+    final_code_sha256: str
+    iterations: int
+    corrections: int
+    history: list[dict[str, Any]] = Field(default_factory=list)
+    execution_evidence_id: str | None = None
+    conflict_flags: list[str] = Field(default_factory=list)
+    metrics: dict[str, Any] = Field(default_factory=dict)
+
+
 class ArchitectureDecideRequest(BaseModel):
     """POST /architecture/decide — DEBATE 로 아키텍처 선택."""
 

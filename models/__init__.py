@@ -22,6 +22,7 @@ from .billing import (
     StripeSubscription,
 )
 from .stripe_webhook import StripeWebhookEvent
+from .automation_evidence import AutomationEvidence
 
 __all__ = [
     "CodeTask",
@@ -45,4 +46,6 @@ __all__ = [
     "StripeSubscription",
     # Stripe webhook ledger (B-8)
     "StripeWebhookEvent",
+    # Evidence-driven automation
+    "AutomationEvidence",
 ]
