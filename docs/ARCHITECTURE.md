@@ -63,7 +63,7 @@ Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 - Monitor + JSON dashboard (`/api/v1/dashboard`)
 - Ontology daily stats (`GET /api/v1/ontology/stats`) — contract: `API-CONTRACT-ONTOLOGY-STATS.md`
 - Ontology evidence list (`GET /api/v1/ontology/evidence`) — DB-backed rows only
-- Evidence automation (`/pipeline/evidence/evaluate|stale-check|cycle`) — SHA-bound local review/fix/verify
+- Evidence automation (`/pipeline/evidence/evaluate|stale-check|cycle|accuracy`) — SHA-bound local review/fix/verify + golden-label accuracy
 - Billing / Stripe (`STRIPE_ENABLED` default off) with B-8 webhook ledger
 - Health build meta: `version`, `commit_sha`, `build_timestamp`
 - Polyglot validation via optional `code-sandbox` (fail-closed)

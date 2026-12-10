@@ -12,6 +12,7 @@ alembic current
 echo "== focused pytest =="
 pytest \
   tests/test_evidence_automation.py \
+  tests/test_golden_review_accuracy.py \
   tests/test_ontology_evidence.py \
   tests/test_ontology_dashboard.py \
   tests/test_execution_reliability.py \

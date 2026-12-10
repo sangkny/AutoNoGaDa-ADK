@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "pack_id": "golden_review_labels_v1",
+  "description": "Offline labeled cases for local_fixture review_accuracy. Labels are human-authored; never invent scores without this pack.",
+  "cases": [
+    {
+      "id": "py_add_ok",
+      "language": "python",
+      "code": "from typing import Any\n\ndef add(a: int, b: int) -> Any:\n    \"\"\"Add two integers.\"\"\"\n    return a + b\n",
+      "expect_passed": true,
+      "expect_flags_any": [],
+      "expect_flags_none": ["local_policy_deny", "syntax_fail"]
+    },
+    {
+      "id": "py_syntax_fail",
+      "language": "python",
+      "code": "def broken(\n",
+      "expect_passed": false,
+      "expect_flags_any": ["syntax_fail"],
+      "expect_flags_none": []
+    },
+    {
+      "id": "py_eval_deny",
+      "language": "python",
+      "code": "def bad(x):\n    return eval(x)\n",
+      "expect_passed": false,
+      "expect_flags_any": ["local_policy_deny"],
+      "expect_flags_none": []
+    },
+    {
+      "id": "py_exec_deny",
+      "language": "python",
+      "code": "def run(src):\n    exec(src)\n    return 1\n",
+      "expect_passed": false,
+      "expect_flags_any": ["local_policy_deny"],
+      "expect_flags_none": []
+    },
+    {
+      "id": "ts_sandbox_required",
+      "language": "typescript",
+      "code": "export function ping(): string { return 'ok'; }\n",
+      "expect_passed": false,
+      "expect_flags_any": ["syntax_fail"],
+      "expect_flags_none": [],
+      "notes": "Without CODE_SANDBOX_URL, TypeScript must fail-closed."
+    }
+  ]
+}

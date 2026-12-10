@@ -8,6 +8,7 @@ from auth.audit import log_with_ontology
 from database import get_db
 from config import get_settings
 from schemas.software import (
+    PipelineEvidenceAccuracyResponse,
     PipelineEvidenceCycleRequest,
     PipelineEvidenceCycleResponse,
     PipelineEvidenceEvaluateRequest,
@@ -26,6 +27,7 @@ from schemas.software import (
     PipelineValidateResponse,
 )
 from services.evidence_automation import EvidenceAutomationService
+from services.golden_review_accuracy import measure_review_accuracy
 from services.pipeline_runner import PipelineRunner
 from services.polyglot_executor import (
     PolyglotExecutor,
@@ -253,6 +255,30 @@ async def pipeline_evidence_cycle(
         task_id=req.task_id,
     )
     return PipelineEvidenceCycleResponse(**out)
+
+
+@router.get(
+    "/evidence/accuracy",
+    response_model=PipelineEvidenceAccuracyResponse,
+    summary="Measure review_accuracy against offline golden labels (null if pack missing)",
+)
+async def pipeline_evidence_accuracy() -> PipelineEvidenceAccuracyResponse:
+    settings = get_settings()
+    svc = _evidence_svc()
+    sandbox_available = bool((settings.code_sandbox_url or "").strip())
+    out = await measure_review_accuracy(
+        svc,
+        sandbox_available=sandbox_available,
+    )
+    return PipelineEvidenceAccuracyResponse(
+        review_accuracy=out["review_accuracy"],
+        labeled_cases=out["labeled_cases"],
+        correct_cases=out["correct_cases"],
+        pack_id=out["pack_id"],
+        pack_missing=out["pack_missing"],
+        cases=out["cases"],
+        evaluator="local_fixture",
+    )
 
 
 # ── 기존 실행 경로 ─────────────────────────────────────────────────

@@ -7,13 +7,14 @@
 | Phase 1–2 + Biz B-0–B-8 | Pipeline, ontology, billing | |
 | Portfolio align | `PORTFOLIO-ARCH-2026-12-03.1` then `.2` | parent `2570cce` |
 | Evidence packaging + enrichment | `/ontology/evidence` + TaskReview | |
-| Evidence-driven automation | SHA-bound evaluate/stale/cycle + `adk010` | this checkpoint |
+| Evidence-driven automation | SHA-bound evaluate/stale/cycle + `adk010` | |
+| Golden-label review accuracy | `fixtures/golden_review_labels_v1.json` + `/evidence/accuracy` | this checkpoint |
 
 ## Next approved product work (ordered)
 
-1. **Golden-label review accuracy** — optional offline fixture set to populate `review_accuracy` (never invent)  
-2. **CI workflow** — publish non-empty Actions only with secrets policy; until then `scripts/ci_local.sh` + `CI_DEFERRED`  
-3. **Parent gitlink** — owner-only ≥ `2d92762` after smoke  
+1. **CI workflow** — publish non-empty Actions only with secrets policy; until then `scripts/ci_local.sh` + `CI_DEFERRED`  
+2. **Parent gitlink** — owner-only ≥ `2d92762` after smoke  
+3. **Expand golden pack** — more languages/policy cases once sandbox matrix is stable  
 
 ## Explicit non-goals
 

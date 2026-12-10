@@ -15,7 +15,6 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.automation_evidence import AutomationEvidence
 from services.code_analyzer import CodeAnalyzer
 from services.polyglot_executor import PolyglotExecutor, normalize_language
 
@@ -123,7 +122,9 @@ class EvidenceAutomationService:
         related_code_sha256: str | None = None,
         extra_flags: list[str] | None = None,
         evaluator: str = "local_fixture",
-    ) -> AutomationEvidence:
+    ):
+        from models.automation_evidence import AutomationEvidence
+
         flags = list(outcome.flags)
         if extra_flags:
             flags.extend(extra_flags)
@@ -153,7 +154,9 @@ class EvidenceAutomationService:
         code_digest: str,
         *,
         stage: str | None = None,
-    ) -> AutomationEvidence | None:
+    ):
+        from models.automation_evidence import AutomationEvidence
+
         stmt = select(AutomationEvidence).where(
             AutomationEvidence.code_sha256 == code_digest,
         )
@@ -169,6 +172,8 @@ class EvidenceAutomationService:
         evidence_id: str,
         current_code: str,
     ) -> dict[str, Any]:
+        from models.automation_evidence import AutomationEvidence
+
         row = await db.get(AutomationEvidence, evidence_id)
         if row is None:
             return {

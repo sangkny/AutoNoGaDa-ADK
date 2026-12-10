@@ -157,6 +157,16 @@ class PipelineEvidenceCycleResponse(BaseModel):
     metrics: dict[str, Any] = Field(default_factory=dict)
 
 
+class PipelineEvidenceAccuracyResponse(BaseModel):
+    review_accuracy: float | None = None
+    labeled_cases: int = 0
+    correct_cases: int = 0
+    pack_id: str | None = None
+    pack_missing: bool = False
+    cases: list[dict[str, Any]] = Field(default_factory=list)
+    evaluator: str = "local_fixture"
+
+
 class ArchitectureDecideRequest(BaseModel):
     """POST /architecture/decide — DEBATE 로 아키텍처 선택."""
 
