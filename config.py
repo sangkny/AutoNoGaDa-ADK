@@ -63,6 +63,37 @@ class Settings(BaseSettings):
         description="Cost 요약·경고용 월간 예산(USD)",
     )
 
+    # Track B review — read-only; never mutate os.environ from review_code.
+    # Operators set these in compose / .env.local. Empty review_model = use
+    # provider HEAVY as configured (LOCAL_HEAVY_MODEL); do not force 26b.
+    review_response_max_tokens: int = Field(
+        default=1024,
+        ge=64,
+        validation_alias=AliasChoices(
+            "REVIEWER_RESPONSE_MAX_TOKENS",
+            "ADK_REVIEW_MAX_TOKENS",
+            "review_response_max_tokens",
+        ),
+        description=(
+            "Max tokens for POST /pipeline/review LLM completions. "
+            "Applied via LLMClient.chat wrapper (no os.environ writes). "
+            "Also the env name ReviewerAgent reads if set by the operator."
+        ),
+    )
+    review_model: str = Field(
+        default="",
+        validation_alias=AliasChoices(
+            "ADK_REVIEW_MODEL",
+            "REVIEW_MODEL",
+            "review_model",
+        ),
+        description=(
+            "Optional exact LM Studio model id for /pipeline/review only. "
+            "Empty = provider HEAVY (LOCAL_HEAVY_MODEL). Never overrides "
+            "other agents' roles."
+        ),
+    )
+
     @property
     def is_development(self) -> bool:
         return self.environment.lower() in ("dev", "development", "local")

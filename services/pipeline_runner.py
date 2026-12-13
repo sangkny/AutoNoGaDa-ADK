@@ -41,6 +41,32 @@ class PipelineRunner:
     def __init__(self) -> None:
         self._analyzer = CodeAnalyzer()
 
+    @staticmethod
+    def _install_review_llm_budget(reviewer: Any, settings: Any) -> None:
+        """Apply Settings max_tokens / optional model_id to this agent only.
+
+        Wraps ``reviewer.llm.chat`` — does not write ``os.environ``.
+        """
+        llm = getattr(reviewer, "llm", None)
+        if llm is None or not callable(getattr(llm, "chat", None)):
+            return
+        if getattr(llm, "_adk_review_budget_wrapped", False):
+            return
+        orig_chat = llm.chat
+        max_tokens = int(settings.review_response_max_tokens)
+        model_override = (settings.review_model or "").strip() or None
+
+        async def _chat_with_review_budget(*args: Any, **kwargs: Any) -> Any:
+            kwargs = dict(kwargs)
+            kwargs["max_tokens"] = max_tokens
+            if model_override:
+                # LocalProvider reads request.metadata["model_id"] via LLMClient kwargs
+                kwargs["model_id"] = model_override
+            return await orig_chat(*args, **kwargs)
+
+        llm.chat = _chat_with_review_budget  # type: ignore[method-assign]
+        llm._adk_review_budget_wrapped = True
+
     async def run_inline(
         self,
         db: AsyncSession,
@@ -451,27 +477,29 @@ class PipelineRunner:
         ``passed = static_ok AND llm_verdict == PASS``. Ontology is informational
         only. LLM missing/error/empty/no-VERDICT → ``passed=false`` with
         ``feedback`` starting ``LLM_UNAVAILABLE:`` (HTTP 200).
-        """
-        import os
 
+        Does not write ``os.environ``. Review max_tokens / optional model come
+        from ``Settings`` (``REVIEWER_RESPONSE_MAX_TOKENS``, ``ADK_REVIEW_MODEL``).
+        """
         from llm.base import ModelRole
 
-        from services.review_static import parse_llm_verdict, static_check
+        from config import get_settings
+        from services.review_static import (
+            REVIEW_FINAL_LINE_INSTRUCTION,
+            assess_llm_completion,
+            static_check,
+        )
 
-        # Gemma 4 reasoning burns max_tokens on reasoning_content; leave room
-        # for a VERDICT line in ``content`` (LocalProvider also falls back).
-        os.environ.setdefault("REVIEWER_RESPONSE_MAX_TOKENS", "1024")
-        # Compose may map HEAVY→e4b for resource savings; prefer LM Studio 26B id.
-        heavy = os.getenv("LOCAL_HEAVY_MODEL", "")
-        if not heavy or heavy.rstrip("/").endswith("gemma-4-e4b"):
-            os.environ["LOCAL_HEAVY_MODEL"] = "google/gemma-4-26b-a4b"
-
+        settings = get_settings()
         t0 = time.perf_counter()
         success = False
         tokens_est = 0
         try:
             static = static_check(code, language)
-            hint = context or "제공된 코드의 품질·보안·파이썬 관례를 검토하세요."
+            base_hint = context or (
+                "제공된 코드의 품질·보안·파이썬 관례를 검토하세요."
+            )
+            hint = f"{base_hint}\n\n{REVIEW_FINAL_LINE_INSTRUCTION}"
             tokens_est = len(code or "") // 4 + len(hint or "") // 4
 
             vr_meta = await self._analyzer.validate_snippet(code, language)
@@ -503,19 +531,28 @@ class PipelineRunner:
             reviewer = reviewer_agent or ReviewerAgent(
                 domain=OntologyDomain.SOFTWARE
             )
+            # Apply Settings to this review call only — wrap chat, no env writes.
+            self._install_review_llm_budget(reviewer, settings)
+
             model_id: str | None = None
-            try:
-                llm = getattr(reviewer, "llm", None)
-                provider = getattr(llm, "_provider", None) if llm is not None else None
-                raw_model = None
-                if provider is not None and hasattr(provider, "get_model"):
-                    raw_model = provider.get_model(ModelRole.HEAVY)
-                elif llm is not None and hasattr(llm, "get_model"):
-                    raw_model = llm.get_model(ModelRole.HEAVY)
-                if isinstance(raw_model, str) and raw_model.strip():
-                    model_id = raw_model.strip()
-            except Exception:
-                model_id = None
+            configured = (settings.review_model or "").strip()
+            if configured:
+                model_id = configured
+            else:
+                try:
+                    llm = getattr(reviewer, "llm", None)
+                    provider = (
+                        getattr(llm, "_provider", None) if llm is not None else None
+                    )
+                    raw_model = None
+                    if provider is not None and hasattr(provider, "get_model"):
+                        raw_model = provider.get_model(ModelRole.HEAVY)
+                    elif llm is not None and hasattr(llm, "get_model"):
+                        raw_model = llm.get_model(ModelRole.HEAVY)
+                    if isinstance(raw_model, str) and raw_model.strip():
+                        model_id = raw_model.strip()
+                except Exception:
+                    model_id = None
             out["model"] = model_id
 
             try:
@@ -539,29 +576,36 @@ class PipelineRunner:
                     out["feedback"] += "; " + "; ".join(feedback_notes)
                 return out
 
-            review_out: ReviewResult = res.output
+            review_out = res.output
             llm_review = getattr(review_out, "llm_review", None) or ""
             agent_feedback = getattr(review_out, "feedback", None) or ""
             out["llm_review"] = llm_review
 
-            if not str(llm_review).strip():
-                out["feedback"] = (
-                    "LLM_UNAVAILABLE: empty llm_review "
-                    "(no completion or failed call treated as empty)"
-                )
-                if feedback_notes:
-                    out["feedback"] += "; " + "; ".join(feedback_notes)
-                return out
+            used_model = getattr(res, "model_used", None) or model_id
+            if isinstance(used_model, str) and used_model.strip():
+                out["model"] = used_model.strip()
 
-            out["llm_used"] = True
-            verdict = parse_llm_verdict(llm_review)
-            if verdict is None:
-                out["feedback"] = (
-                    "LLM_UNAVAILABLE: no parsable VERDICT:PASS|FAIL in llm_review"
-                )
+            finish_reason = getattr(review_out, "finish_reason", None) or getattr(
+                res, "finish_reason", None
+            )
+            from_reasoning_only = bool(
+                getattr(review_out, "from_reasoning_only", False)
+                or getattr(res, "from_reasoning_only", False)
+            )
+
+            if str(llm_review).strip():
+                out["llm_used"] = True
+
+            verdict, unavailable = assess_llm_completion(
+                llm_review,
+                finish_reason=finish_reason,
+                from_reasoning_only=from_reasoning_only,
+            )
+            if unavailable:
+                out["feedback"] = unavailable
                 if feedback_notes:
                     out["feedback"] += "; " + "; ".join(feedback_notes)
-                if agent_feedback:
+                if agent_feedback and "LLM_UNAVAILABLE" in unavailable:
                     out["feedback"] += f"; agent_feedback={agent_feedback}"
                 return out
 
