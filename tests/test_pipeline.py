@@ -1,7 +1,7 @@
 """WEEK4 4-3-2: /pipeline/generate · /review · /fix (Orchestrator·Agent 는 mock)."""
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from httpx import AsyncClient
@@ -66,11 +66,15 @@ async def test_pipeline_review_mocked(client: AsyncClient) -> None:
         output=ReviewResult(
             passed=True,
             feedback="타입 힌트 추가 권장",
-            llm_review="docstring 권장",
+            llm_review="VERDICT: PASS\nFEEDBACK: docstring 권장\n",
         ),
+        model_used="google/gemma-4-26b-a4b",
     )
     with patch("services.pipeline_runner.ReviewerAgent") as mock_rev:
-        mock_rev.return_value.run = AsyncMock(return_value=ar)
+        inst = mock_rev.return_value
+        inst.run = AsyncMock(return_value=ar)
+        inst.llm = MagicMock()
+        inst.llm.get_model = MagicMock(return_value="google/gemma-4-26b-a4b")
         r = await client.post(
             "/api/v1/pipeline/review",
             json={"code": ADD_SNIPPET, "language": "python"},
@@ -79,6 +83,8 @@ async def test_pipeline_review_mocked(client: AsyncClient) -> None:
     assert r.status_code == 200, r.text
     j = r.json()
     assert j.get("passed") is True
+    assert j.get("verdict") == "PASS"
+    assert j.get("llm_used") is True
     assert "feedback" in j
 
 
