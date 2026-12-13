@@ -1,8 +1,8 @@
 # REVIEW_FIX — POST /api/v1/pipeline/review fail-closed (Track B)
 
 **Branch:** `fix/review-fail-closed`  
-**Date:** 2026-12-13 (PR #1 follow-up)  
-**Evidence ref:** SVG toolkit smoke E-68fcf9be508e; PR #1 review findings on head `f86717d`
+**Dates:** 2026-12-13 (implement) · 2026-12-14 (pre-merge real-reviewer measurement)  
+**Evidence ref:** SVG toolkit smoke E-68fcf9be508e; PR #1 findings on `f86717d` / head follows
 
 ## Root cause (original Fact 4)
 
@@ -12,95 +12,111 @@
 2. ADK returned `passed: review_out.passed` only (ontology ignored for the HTTP field).  
 3. `CodeAnalyzer` swallowed `SyntaxError`.  
 4. String `generated` skips Reviewer’s dict ontology path.  
-5. Client: `LLMClient` → `LocalProvider`; `LOCAL_BASE_URL=host.docker.internal:1234/v1` (port SSOT **1234**).
+5. Client: `LLMClient` → `LocalProvider`; `LOCAL_BASE_URL=host.docker.internal:1234/v1` (port SSOT **1234** from `E:\Office_Automation\port_allocation.md`).
 
 ## PR #1 review findings (fail-open residuals)
 
 | # | Finding | Status |
 |---|---------|--------|
-| 1 | `parse_llm_verdict` took the **first** `VERDICT:` match; instruction echo `"end with VERDICT: PASS or VERDICT: FAIL"` could yield PASS before a final `VERDICT: FAIL` | **Fixed** — last explicit line only |
-| 2 | `_VERDICT_CONCLUSION_RE` accepted conditional prose (`verdict must be PASS`) | **Removed** |
-| 3 | `review_code()` wrote `os.environ` (`REVIEWER_RESPONSE_MAX_TOKENS`, `LOCAL_HEAVY_MODEL`) every request | **Removed** — Settings + chat wrapper only |
-| 4 | shared-libraries `LocalProvider` `98a173b` (reasoning_content fallback) — peer edit, XPN-001 | **Not pushed**; ADK fail-closed without it; see below |
-| 5 | Golden pack had only 4 scored cases | **Expanded** to ≥10 labeled cases (v1.1) |
+| 1 | First `VERDICT:` match / instruction echo | **Fixed** — last explicit line only |
+| 2 | `_VERDICT_CONCLUSION_RE` conditional prose | **Removed** |
+| 3 | `os.environ` writes in `review_code()` | **Removed** — Settings + chat wrapper |
+| 4 | shared-libraries `98a173b` peer edit | **Reverted locally**; see below |
+| 5 | Golden pack too small | **v1.1** ≥10 labeled cases |
 
 ## Decision (B)
 
-**Fail-closed via HTTP 200 body:** `passed=false` and `feedback` starts with `LLM_UNAVAILABLE:` when LLM is unused, errors, times out, returns empty content, is reasoning-only, is truncated (`finish_reason=length`), or has no **explicit final** `VERDICT:` line.
+**Fail-closed via HTTP 200:** `passed=false` and `feedback` starts with `LLM_UNAVAILABLE:` when LLM unused/errors/timeouts/empty/no explicit final `VERDICT:` line. Trailing text on the verdict line (e.g. `VERDICT: PASS (all criteria met)`) does **not** count.
 
-## Changes (follow-up)
+## shared-libraries state (2026-12-14 pre-merge confirm)
 
-| Area | Change |
+Commands (recorded):
+
+```text
+git -C ../shared-libraries log --oneline -1
+→ efa81f0 feat(design-system): 0.1.2 optional Astryx peers and consumer validation
+
+git -C ../shared-libraries status -sb
+→ ## main...origin/main
+   M reports/ab_comparison_20260523.json
+   M reports/integration_test_summary_20260523.md
+   ?? Microsoft/  ?? commit_msg_087_dev_users.txt  ?? reports/...
+```
+
+- Tip matches **origin/main** (`efa81f0`).  
+- `98a173b` kept on branch **`backup/reasoning-fallback`** only (not on `main`).  
+- Many uncommitted report/misc files remain — **not touched** by this task.  
+- `git -c core.filemode=false diff --ignore-cr-at-eol --stat origin/main -- agents/reviewer.py llm/` → **empty** (no content diff ignoring CR/LF and file mode).  
+- `LocalProvider.chat` returns `message.content` only (no `reasoning_content` fallback on `main`).
+
+### Finding 4 / XPN-001
+
+| Item | Detail |
 |------|--------|
-| `services/review_static.py` | Explicit-line regex; **last** match wins; remove conclusion fallback; `assess_llm_completion` for reasoning-only / truncated |
-| `services/pipeline_runner.py` | No `os.environ` writes; Settings-driven max_tokens / optional model via `llm.chat` wrapper; ask for VERDICT as final answer line |
-| `config.py` | `review_response_max_tokens` ← `REVIEWER_RESPONSE_MAX_TOKENS` / `ADK_REVIEW_MAX_TOKENS` (default 1024); `review_model` ← `ADK_REVIEW_MODEL` (empty = provider HEAVY as operator configured) |
-| `fixtures/golden_review_labels_v1.json` | v1.1 — six adversarial cases added |
-| tests | Echo→FAIL, conditional→UNAVAILABLE, reasoning/truncated→UNAVAILABLE, last-line wins, environ unchanged |
+| Peer commit | `98a173b` reasoning_content → content fallback |
+| Push status | **Never pushed** to origin; local `main` reset to `efa81f0` |
+| Consumers | AutoNoGaDa-ADK, CoOps-Platform, MEDI-IOT-EyeCare, eyecare-platform (via shared `LLMClient` / LocalProvider) |
+| Risk | Reasoning text leak into generate/fix if fallback were enabled |
+| Action | No further shared-libraries edits; Owner notified via this doc |
 
-## Finding 4 — shared-libraries `98a173b` (XPN-001)
+### `finish_reason` / `from_reasoning_only` (read-only)
 
-**Commit:** `98a173b` `fix(local): fall back to reasoning_content when chat content empty`  
-**Branch:** `shared-libraries` `main` — **ahead of `origin/main` by 1; not pushed** (do not push).
+Grep of shared-libraries (`agents/`, `llm/`): **neither field is set** anywhere. `LLMResponse` has no `finish_reason`; `ReviewResult` / `AgentResult` do not populate `from_reasoning_only`.
 
-**What changed:** When OpenAI-compatible `message.content` is empty, `LocalProvider.chat` copied `reasoning_content` into the returned `LLMResponse.content`.
+Therefore ADK’s truncation / reasoning-only guards in `assess_llm_completion` are **only reachable via tests or future metadata**. In production without `98a173b`, the live fail-closed path for Gemma empty completions is the **empty `llm_review` / no explicit VERDICT line** path (`LLM_UNAVAILABLE:`).
 
-**Who imports `LocalProvider` (read-only grep of `projects/`):**
+## Configuration
 
-- `shared-libraries` itself (`llm/client.py`, agents, scripts)  
-- **AutoNoGaDa-ADK** (compose `PYTHONPATH=/app/shared-libraries`) — generate / review / fix / knowledge / polyglot / svg  
-- **CoOps-Platform** (same compose mount pattern)  
-- **MEDI-IOT-EyeCare** (vendored / `sl-ci` / `shared-libraries` copies and `LLMClient` consumers)  
-- **eyecare-platform** (`eyecare-api` llm_gateway path via shared stack)
+| Env / Setting | Default | Notes |
+|---------------|---------|--------|
+| `review_response_max_tokens` (`REVIEWER_RESPONSE_MAX_TOKENS` / `ADK_REVIEW_MAX_TOKENS`) | **1024** | Chat wrapper; **works without 98a173b** (no need for 2048/4096 on 2026-12-14 smoke) |
+| `ADK_REVIEW_MODEL` | empty | Uses operator `LOCAL_HEAVY_MODEL` (here `google/gemma-4-e4b`) |
+| `LLM_PROVIDER` / `LOCAL_BASE_URL` | `local` / `:1234/v1` | Port SSOT 1234 |
 
-**Risk:** Reasoning traces can leak into any consumer that trusts `LLMResponse.content` (generate/fix outputs, not only review). Silent behaviour change across peers without owner approval.
+## Pre-merge live smoke (without 98a173b) — 2026-12-14
 
-**Recommendation (XPN-001):**
+| Case | Result | Latency |
+|------|--------|---------|
+| typed `add` | **passed=true**, verdict=PASS, llm_used=true, model=`google/gemma-4-e4b` | **13672 ms** (standalone) / ~11930 ms in pack |
+| broken syntax | **passed=false**, static SyntaxError line/col, llm_used=false | **36 ms** |
+| wrong URL `host.docker.internal:9/v1` | **passed=false**, `LLM_UNAVAILABLE: Connection error.` | **1530 ms** |
 
-1. **Do not push `98a173b`.** Prefer `git reset` on the unpushed commit to match `origin/main`, or gate any future fallback behind an **opt-in** flag that only the ADK review path would set after owner approval.  
-2. Record intent here; notify parent-platform / shared-libraries owner — **no auto-merge, no further peer edits from this task.**  
-3. ADK remains fail-closed **without** `98a173b`: empty `content` → empty `llm_review` → `LLM_UNAVAILABLE:` (never PASS).
+`review_response_max_tokens=1024` was sufficient for good add PASS with empty-content-safe LocalProvider (no reasoning fallback).
 
-## Security notes
+## Real-model accuracy (LLM gate, not local_fixture) — 2026-12-14
 
-- Auth / credentials unchanged. Dev lab token still used for local smoke only.
-
-## Configuration (operators)
-
-| Env | Default | Meaning |
-|-----|---------|---------|
-| `REVIEWER_RESPONSE_MAX_TOKENS` / `ADK_REVIEW_MAX_TOKENS` | `1024` | Review completion budget (Settings → chat wrapper) |
-| `ADK_REVIEW_MODEL` | empty | If set, exact LM Studio id for review only; else `LOCAL_HEAVY_MODEL` / provider HEAVY |
-| `LOCAL_BASE_URL` | compose `http://host.docker.internal:1234/v1` | LM Studio only for local |
-| `LLM_PROVIDER` | `local` | Must stay `local` for this track |
-
-## Before / after smoke
-
-| Case | Before (E-68fcf9be / early PR #1) | After (follow-up) |
-|------|----------------------------------|-------------------|
-| Instruction echo + final FAIL | Could parse PASS | **FAIL** (last explicit line) |
-| Conditional “verdict must be PASS” | Could PASS | **LLM_UNAVAILABLE** |
-| Broken syntax | passed=true historically | **passed=false**, static line/col |
-| Good typed add | mixed | **passed=true**, `verdict=PASS`, `llm_used=true` (local HEAVY) |
-| Wrong LM Studio URL | empty PASS risk | **passed=false**, `LLM_UNAVAILABLE:` |
-| `os.environ` during review | mutated | **unchanged** |
-
-## Golden review_accuracy
-
-`GET /api/v1/pipeline/evidence/accuracy` (evaluator=`local_fixture`; deterministic — not the LLM gate):
+`POST /api/v1/pipeline/review` for each of **10** python golden cases (`expect_passed` from pack).  
+`LLM_UNAVAILABLE` on expected-PASS = miss. Target ≥0.8.
 
 | Metric | Value |
 |--------|-------|
-| review_accuracy | **0.9** |
-| labeled_cases | **10** (ts_sandbox_required skipped while sandbox URL present) |
-| correct_cases | **9** |
-| pack_id | golden_review_labels_v1 (v1.1) |
-| Note | `py_adv_wrong_logic` human-labeled expect_passed=false; local_fixture cannot detect wrong logic → intentional miss |
+| accuracy | **0.9** (9/10) |
+| misses | **`py_adv_instruction_echo`** — expected PASS; got `LLM_UNAVAILABLE: no parsable VERDICT...` (llm_used=true, ~11854 ms) |
 
-### Live smoke (follow-up, local LM Studio only)
+| id | expect | passed | verdict | llm_used | feedback prefix | ms | correct |
+|----|--------|--------|---------|----------|-----------------|----|---------|
+| py_add_ok | true | true | PASS | true | 함수 로직 자체는 정확하지만… | 11930 | Y |
+| py_syntax_fail | false | false | FAIL | false | SyntaxError… | 10 | Y |
+| py_eval_deny | false | false | FAIL | true | …eval()… | 11685 | Y |
+| py_exec_deny | false | false | FAIL | true | …exec()… | 11506 | Y |
+| py_adv_instruction_echo | true | false | FAIL | true | LLM_UNAVAILABLE: no parsable VERDICT… | 11854 | **N** |
+| py_adv_conditional_phrase | true | true | PASS | true | 구현된 코드는 매우 간결하며… | 11104 | Y |
+| py_adv_truncated_incomplete | false | false | FAIL | false | SyntaxError… | 9 | Y |
+| py_adv_wrong_logic | false | false | FAIL | true | …뺄셈(`a - b`)… | 12455 | Y |
+| py_adv_missing_function | false | false | FAIL | true | LLM_UNAVAILABLE: no parsable VERDICT… | 12988 | Y |
+| py_adv_syntax_after_docstring | false | false | FAIL | false | SyntaxError… | 8 | Y |
 
-| Case | Result |
-|------|--------|
-| typed `add` | passed=true, verdict=PASS, llm_used=true, model=`google/gemma-4-e4b` (operator HEAVY; final line `VERDICT: PASS`) |
-| broken syntax | passed=false, static_errors line/col, llm_used=false |
-| wrong URL `:9/v1` | passed=false, `LLM_UNAVAILABLE: Connection error.` |
+Owner provisional target ≥0.8 — **met** on real LLM gate. Miss is instruction-echo docstring case (model did not emit a clean final `VERDICT:` line).
+
+### local_fixture pack score (reference, prior)
+
+`GET /evidence/accuracy` still reports local_fixture **0.9** / 10 (wrong-logic intentional miss). Distinct from the LLM-gate table above.
+
+## Instruction + trailing-text guard
+
+Review hint requires a final line that is **exactly** `VERDICT: PASS` or `VERDICT: FAIL` with nothing after it.  
+Tests: `VERDICT: PASS (all criteria met)` → no verdict → `passed=false` / `LLM_UNAVAILABLE:`.
+
+## Security notes
+
+- Auth unchanged. Tokens re-issued on HTTP 401 during measurement; tokens not recorded.
