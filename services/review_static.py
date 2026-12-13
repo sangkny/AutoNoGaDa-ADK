@@ -116,6 +116,7 @@ def resolve_tier_model(tier_or_id: str) -> str:
 
 
 REVIEW_FINAL_LINE_INSTRUCTION = (
-    "Your answer content must end with a single final line that is exactly "
-    "one of: VERDICT: PASS  or  VERDICT: FAIL"
+    "End your answer with a final line that is exactly `VERDICT: PASS` or "
+    "`VERDICT: FAIL` with nothing after it on that line (no parentheses, "
+    "no extra words). That line must be the last line of your reply."
 )

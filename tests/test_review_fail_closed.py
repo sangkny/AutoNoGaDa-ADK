@@ -129,6 +129,13 @@ def test_parse_llm_verdict_last_explicit_line_wins() -> None:
         )
         is None
     )
+    # Trailing text after PASS → no explicit line → no verdict
+    trailing = "Looks good.\nVERDICT: PASS (all criteria met)\n"
+    assert parse_llm_verdict(trailing) is None
+    v_trail, err_trail = assess_llm_completion(trailing)
+    assert v_trail is None
+    assert err_trail and err_trail.startswith("LLM_UNAVAILABLE:")
+    assert "no parsable VERDICT" in err_trail
 
 
 def test_assess_reasoning_only_and_truncated() -> None:
@@ -277,6 +284,20 @@ async def test_review_pass_then_fail_last_wins() -> None:
         ADD_SNIPPET, language="python", reviewer_agent=agent
     )
     assert out["passed"] is False
+    assert out["verdict"] == "FAIL"
+
+
+@pytest.mark.asyncio
+async def test_review_trailing_text_after_verdict_fail_closed() -> None:
+    """VERDICT line with trailing words is not explicit → LLM_UNAVAILABLE."""
+    text = "Looks good.\nVERDICT: PASS (all criteria met)\n"
+    runner = PipelineRunner()
+    agent = _mock_reviewer(_agent_ok(text, feedback="soft pass", passed=True))
+    out = await runner.review_code(
+        ADD_SNIPPET, language="python", reviewer_agent=agent
+    )
+    assert out["passed"] is False
+    assert out["feedback"].startswith("LLM_UNAVAILABLE:")
     assert out["verdict"] == "FAIL"
 
 
