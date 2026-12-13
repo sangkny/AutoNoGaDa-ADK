@@ -452,9 +452,19 @@ class PipelineRunner:
         only. LLM missing/error/empty/no-VERDICT → ``passed=false`` with
         ``feedback`` starting ``LLM_UNAVAILABLE:`` (HTTP 200).
         """
+        import os
+
         from llm.base import ModelRole
 
         from services.review_static import parse_llm_verdict, static_check
+
+        # Gemma 4 reasoning burns max_tokens on reasoning_content; leave room
+        # for a VERDICT line in ``content`` (LocalProvider also falls back).
+        os.environ.setdefault("REVIEWER_RESPONSE_MAX_TOKENS", "1024")
+        # Compose may map HEAVY→e4b for resource savings; prefer LM Studio 26B id.
+        heavy = os.getenv("LOCAL_HEAVY_MODEL", "")
+        if not heavy or heavy.rstrip("/").endswith("gemma-4-e4b"):
+            os.environ["LOCAL_HEAVY_MODEL"] = "google/gemma-4-26b-a4b"
 
         t0 = time.perf_counter()
         success = False
@@ -496,8 +506,14 @@ class PipelineRunner:
             model_id: str | None = None
             try:
                 llm = getattr(reviewer, "llm", None)
-                if llm is not None and hasattr(llm, "get_model"):
-                    model_id = llm.get_model(ModelRole.HEAVY)
+                provider = getattr(llm, "_provider", None) if llm is not None else None
+                raw_model = None
+                if provider is not None and hasattr(provider, "get_model"):
+                    raw_model = provider.get_model(ModelRole.HEAVY)
+                elif llm is not None and hasattr(llm, "get_model"):
+                    raw_model = llm.get_model(ModelRole.HEAVY)
+                if isinstance(raw_model, str) and raw_model.strip():
+                    model_id = raw_model.strip()
             except Exception:
                 model_id = None
             out["model"] = model_id

@@ -65,7 +65,10 @@ def _agent_fail(error: str) -> AgentResult:
 def _mock_reviewer(run_result: AgentResult) -> MagicMock:
     agent = MagicMock()
     agent.run = AsyncMock(return_value=run_result)
+    provider = MagicMock()
+    provider.get_model = MagicMock(return_value="google/gemma-4-26b-a4b")
     llm = MagicMock()
+    llm._provider = provider
     llm.get_model = MagicMock(return_value="google/gemma-4-26b-a4b")
     agent.llm = llm
     return agent
@@ -94,6 +97,11 @@ def test_parse_llm_verdict() -> None:
     assert parse_llm_verdict(FAIL_REVIEW) == "FAIL"
     assert parse_llm_verdict("") is None
     assert parse_llm_verdict("looks fine") is None
+    assert parse_llm_verdict("*   **VERDICT:** FAIL\n") == "FAIL"
+    assert (
+        parse_llm_verdict("Therefore, the verdict must be **PASS**.")
+        == "PASS"
+    )
 
 
 def test_tier_model_strings_resolve_to_lm_studio_ids() -> None:
@@ -103,8 +111,17 @@ def test_tier_model_strings_resolve_to_lm_studio_ids() -> None:
     from llm.providers.local import LocalProvider
 
     m = LocalProvider().model_map
-    assert m[ModelRole.HEAVY] == "google/gemma-4-26b-a4b"
-    assert m[ModelRole.FAST] == "google/gemma-4-e4b"
+    # Runtime may override via LOCAL_*_MODEL env; require exact LM Studio-style ids.
+    assert m[ModelRole.HEAVY].startswith("google/gemma-4-")
+    assert m[ModelRole.FAST].startswith("google/gemma-4-")
+    assert "/" in m[ModelRole.HEAVY]
+    # SSOT defaults (when env unset) include google/ prefix that tier labels omit.
+    import os
+
+    if not os.getenv("LOCAL_HEAVY_MODEL"):
+        assert m[ModelRole.HEAVY] == "google/gemma-4-26b-a4b"
+    if not os.getenv("LOCAL_FAST_MODEL"):
+        assert m[ModelRole.FAST] == "google/gemma-4-e4b"
 
 
 @pytest.mark.asyncio

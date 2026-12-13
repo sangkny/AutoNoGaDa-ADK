@@ -39,9 +39,10 @@ def static_check(code: str, language: str) -> StaticCheckResult:
     )
 
 
+# Accept plain, markdown-bold, or mid-paragraph VERDICT lines from reasoning models.
 _VERDICT_RE = re.compile(
-    r"^\s*VERDICT\s*:\s*(PASS|FAIL)\b",
-    re.IGNORECASE | re.MULTILINE,
+    r"VERDICT\s*\**\s*:\s*\**\s*(PASS|FAIL)\b",
+    re.IGNORECASE,
 )
 
 # Documentation / tier labels sometimes omit the LM Studio org prefix.
@@ -55,14 +56,27 @@ _TIER_MODEL_ALIASES: dict[str, str] = {
 }
 
 
+_VERDICT_CONCLUSION_RE = re.compile(
+    r"(?:verdict\s+must\s+be|final\s+verdict(?:\s+is)?|"
+    r"therefore[,\s]+the\s+verdict\s+must\s+be|"
+    r"the\s+verdict\s+(?:is|must\s+be))\s*\**\s*(PASS|FAIL)\b",
+    re.IGNORECASE,
+)
+
+
 def parse_llm_verdict(llm_review: str | None) -> str | None:
     """Return 'PASS' | 'FAIL' | None if no parsable verdict."""
     if not llm_review or not str(llm_review).strip():
         return None
-    m = _VERDICT_RE.search(str(llm_review))
-    if not m:
-        return None
-    return m.group(1).upper()
+    text = str(llm_review)
+    m = _VERDICT_RE.search(text)
+    if m:
+        return m.group(1).upper()
+    # Reasoning-only completions (Gemma 4) often conclude before a formal VERDICT: line.
+    matches = list(_VERDICT_CONCLUSION_RE.finditer(text))
+    if matches:
+        return matches[-1].group(1).upper()
+    return None
 
 
 def resolve_tier_model(tier_or_id: str) -> str:
