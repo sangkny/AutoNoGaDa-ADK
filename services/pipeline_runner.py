@@ -443,41 +443,125 @@ class PipelineRunner:
         *,
         quota: "QuotaContext | None" = None,
         db: AsyncSession | None = None,
+        reviewer_agent: Any = None,
     ) -> dict[str, Any]:
         """
-        POST /pipeline/review — HEAVY ReviewerAgent 로 코드 리뷰. ``quota`` 가
-        주어지면 호출 종료 후 ``services.quota.record_call`` 로 사용량을 기록한다.
+        POST /pipeline/review — fail-closed HEAVY review.
+
+        ``passed = static_ok AND llm_verdict == PASS``. Ontology is informational
+        only. LLM missing/error/empty/no-VERDICT → ``passed=false`` with
+        ``feedback`` starting ``LLM_UNAVAILABLE:`` (HTTP 200).
         """
+        from llm.base import ModelRole
+
+        from services.review_static import parse_llm_verdict, static_check
+
         t0 = time.perf_counter()
         success = False
         tokens_est = 0
         try:
-            reviewer = ReviewerAgent(domain=OntologyDomain.SOFTWARE)
-            hint     = context or "제공된 코드의 품질·보안·파이썬 관례를 검토하세요."
-            res      = await reviewer.run(
-                hint,
-                context={"generated": code, "iteration": 0},
-            )
+            static = static_check(code, language)
+            hint = context or "제공된 코드의 품질·보안·파이썬 관례를 검토하세요."
             tokens_est = len(code or "") // 4 + len(hint or "") // 4
-            if not res.success:
-                return {
-                    "passed":         False,
-                    "feedback":       res.error or "reviewer 실패",
-                    "llm_review":     "",
-                    "ontology_passed": None,
-                    "ontology_summary": "",
-                }
+
+            vr_meta = await self._analyzer.validate_snippet(code, language)
+            ontology_passed = bool(getattr(vr_meta, "passed", False))
+            ontology_summary = str(getattr(vr_meta, "summary", "") or "")
+
+            out: dict[str, Any] = {
+                "passed": False,
+                "feedback": "",
+                "llm_review": "",
+                "ontology_passed": ontology_passed,
+                "ontology_summary": ontology_summary,
+                "verdict": "FAIL",
+                "llm_used": False,
+                "model": None,
+                "static_errors": list(static.errors),
+            }
+
+            if not static.ok:
+                out["feedback"] = (
+                    "; ".join(static.errors) or "static syntax check failed"
+                )
+                return out
+
+            feedback_notes: list[str] = []
+            if static.skipped and static.skip_reason:
+                feedback_notes.append(static.skip_reason)
+
+            reviewer = reviewer_agent or ReviewerAgent(
+                domain=OntologyDomain.SOFTWARE
+            )
+            model_id: str | None = None
+            try:
+                llm = getattr(reviewer, "llm", None)
+                if llm is not None and hasattr(llm, "get_model"):
+                    model_id = llm.get_model(ModelRole.HEAVY)
+            except Exception:
+                model_id = None
+            out["model"] = model_id
+
+            try:
+                res = await reviewer.run(
+                    hint,
+                    context={"generated": code, "iteration": 0},
+                )
+            except Exception as exc:
+                out["feedback"] = (
+                    f"LLM_UNAVAILABLE: review call failed: "
+                    f"{type(exc).__name__}: {exc}"
+                )
+                if feedback_notes:
+                    out["feedback"] += "; " + "; ".join(feedback_notes)
+                return out
+
+            if not getattr(res, "success", False):
+                err = getattr(res, "error", None) or "reviewer 실패"
+                out["feedback"] = f"LLM_UNAVAILABLE: {err}"
+                if feedback_notes:
+                    out["feedback"] += "; " + "; ".join(feedback_notes)
+                return out
 
             review_out: ReviewResult = res.output
-            vr_meta   = await self._analyzer.validate_snippet(code, language)
-            success = bool(review_out.passed) and bool(vr_meta.passed)
-            return {
-                "passed":            review_out.passed,
-                "feedback":          review_out.feedback,
-                "llm_review":        review_out.llm_review,
-                "ontology_passed":   bool(vr_meta.passed),
-                "ontology_summary":  vr_meta.summary,
-            }
+            llm_review = getattr(review_out, "llm_review", None) or ""
+            agent_feedback = getattr(review_out, "feedback", None) or ""
+            out["llm_review"] = llm_review
+
+            if not str(llm_review).strip():
+                out["feedback"] = (
+                    "LLM_UNAVAILABLE: empty llm_review "
+                    "(no completion or failed call treated as empty)"
+                )
+                if feedback_notes:
+                    out["feedback"] += "; " + "; ".join(feedback_notes)
+                return out
+
+            out["llm_used"] = True
+            verdict = parse_llm_verdict(llm_review)
+            if verdict is None:
+                out["feedback"] = (
+                    "LLM_UNAVAILABLE: no parsable VERDICT:PASS|FAIL in llm_review"
+                )
+                if feedback_notes:
+                    out["feedback"] += "; " + "; ".join(feedback_notes)
+                if agent_feedback:
+                    out["feedback"] += f"; agent_feedback={agent_feedback}"
+                return out
+
+            out["verdict"] = verdict
+            if verdict != "PASS":
+                out["feedback"] = agent_feedback or "LLM verdict FAIL"
+                if feedback_notes:
+                    out["feedback"] += "; " + "; ".join(feedback_notes)
+                return out
+
+            out["feedback"] = agent_feedback or "LLM verdict PASS"
+            if feedback_notes:
+                out["feedback"] += "; " + "; ".join(feedback_notes)
+            out["passed"] = True
+            success = True
+            return out
         finally:
             if quota is not None and db is not None:
                 try:

@@ -99,6 +99,13 @@ class PipelineReviewResponse(BaseModel):
     llm_review: str = ""
     ontology_passed: bool | None = None
     ontology_summary: str = ""
+    verdict: str | None = Field(
+        default=None,
+        description='Review verdict: "PASS" | "FAIL" (fail-closed when LLM unavailable)',
+    )
+    llm_used: bool = Field(default=False, description="True when an LLM completion was obtained")
+    model: str | None = Field(default=None, description="Resolved LM Studio / provider model id")
+    static_errors: list[str] = Field(default_factory=list)
 
 
 class PipelineFixRequest(BaseModel):
