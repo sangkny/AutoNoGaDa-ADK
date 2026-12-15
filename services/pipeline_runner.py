@@ -484,9 +484,11 @@ class PipelineRunner:
         from llm.base import ModelRole
 
         from config import get_settings
+        from services.evidence_automation import code_sha256, estimate_tokens
         from services.review_static import (
             REVIEW_FINAL_LINE_INSTRUCTION,
             assess_llm_completion,
+            sanitize_code_for_llm_review,
             static_check,
         )
 
@@ -494,29 +496,41 @@ class PipelineRunner:
         t0 = time.perf_counter()
         success = False
         tokens_est = 0
+        out: dict[str, Any] = {
+            "passed": False,
+            "feedback": "",
+            "llm_review": "",
+            "ontology_passed": None,
+            "ontology_summary": "",
+            "verdict": "FAIL",
+            "llm_used": False,
+            "model": None,
+            "static_errors": [],
+            "code_sha256": code_sha256(code),
+            "artifact_hash": code_sha256(code),
+            "latency_ms": 0,
+            "tokens_estimated": 0,
+            "tokens_input": None,
+            "tokens_output": None,
+            "sanitize_notes": [],
+        }
         try:
             static = static_check(code, language)
+            out["static_errors"] = list(static.errors)
+            code_for_llm, sanitize_notes = sanitize_code_for_llm_review(code)
+            out["sanitize_notes"] = list(sanitize_notes)
+
             base_hint = context or (
                 "제공된 코드의 품질·보안·파이썬 관례를 검토하세요."
             )
             hint = f"{base_hint}\n\n{REVIEW_FINAL_LINE_INSTRUCTION}"
-            tokens_est = len(code or "") // 4 + len(hint or "") // 4
+            tokens_est = estimate_tokens(code, hint)
+            out["tokens_estimated"] = tokens_est
+            out["tokens_input"] = tokens_est
 
             vr_meta = await self._analyzer.validate_snippet(code, language)
-            ontology_passed = bool(getattr(vr_meta, "passed", False))
-            ontology_summary = str(getattr(vr_meta, "summary", "") or "")
-
-            out: dict[str, Any] = {
-                "passed": False,
-                "feedback": "",
-                "llm_review": "",
-                "ontology_passed": ontology_passed,
-                "ontology_summary": ontology_summary,
-                "verdict": "FAIL",
-                "llm_used": False,
-                "model": None,
-                "static_errors": list(static.errors),
-            }
+            out["ontology_passed"] = bool(getattr(vr_meta, "passed", False))
+            out["ontology_summary"] = str(getattr(vr_meta, "summary", "") or "")
 
             if not static.ok:
                 out["feedback"] = (
@@ -527,11 +541,11 @@ class PipelineRunner:
             feedback_notes: list[str] = []
             if static.skipped and static.skip_reason:
                 feedback_notes.append(static.skip_reason)
+            feedback_notes.extend(sanitize_notes)
 
             reviewer = reviewer_agent or ReviewerAgent(
                 domain=OntologyDomain.SOFTWARE
             )
-            # Apply Settings to this review call only — wrap chat, no env writes.
             self._install_review_llm_budget(reviewer, settings)
 
             model_id: str | None = None
@@ -558,7 +572,7 @@ class PipelineRunner:
             try:
                 res = await reviewer.run(
                     hint,
-                    context={"generated": code, "iteration": 0},
+                    context={"generated": code_for_llm, "iteration": 0},
                 )
             except Exception as exc:
                 out["feedback"] = (
@@ -580,6 +594,9 @@ class PipelineRunner:
             llm_review = getattr(review_out, "llm_review", None) or ""
             agent_feedback = getattr(review_out, "feedback", None) or ""
             out["llm_review"] = llm_review
+            out["tokens_output"] = estimate_tokens(llm_review, agent_feedback)
+            out["tokens_estimated"] = tokens_est + int(out["tokens_output"] or 0)
+            tokens_est = out["tokens_estimated"]
 
             used_model = getattr(res, "model_used", None) or model_id
             if isinstance(used_model, str) and used_model.strip():
@@ -623,6 +640,7 @@ class PipelineRunner:
             success = True
             return out
         finally:
+            out["latency_ms"] = int((time.perf_counter() - t0) * 1000.0)
             if quota is not None and db is not None:
                 try:
                     from services.quota import record_call
@@ -633,7 +651,7 @@ class PipelineRunner:
                         success=success,
                         model_used="reviewer-heavy",
                         tokens_estimated=tokens_est,
-                        latency_ms=int((time.perf_counter() - t0) * 1000.0),
+                        latency_ms=out["latency_ms"],
                     )
                 except Exception:
                     log.warning("billing usage 기록 실패 (review)", exc_info=True)
@@ -694,6 +712,108 @@ class PipelineRunner:
                     )
                 except Exception:
                     log.warning("billing usage 기록 실패 (fix)", exc_info=True)
+
+    async def correct_until_pass(
+        self,
+        code: str,
+        language: str = "python",
+        *,
+        max_retries: int = 2,
+        context: str | None = None,
+        quota: "QuotaContext | None" = None,
+        db: AsyncSession | None = None,
+        reviewer_agent: Any = None,
+    ) -> dict[str, Any]:
+        """Bounded LLM review → fix → re-review loop (fail-closed).
+
+        ``max_retries`` is the number of fix attempts after the first review
+        (total reviews ≤ max_retries + 1). Caps at 3 fix attempts.
+        """
+        from services.evidence_automation import code_sha256
+
+        retries = max(0, min(int(max_retries), 3))
+        current = code
+        history: list[dict[str, Any]] = []
+        t0 = time.perf_counter()
+
+        for attempt in range(retries + 1):
+            review = await self.review_code(
+                current,
+                language,
+                context,
+                quota=quota,
+                db=db,
+                reviewer_agent=reviewer_agent,
+            )
+            sha = code_sha256(current)
+            history.append(
+                {
+                    "attempt": attempt,
+                    "stage": "review",
+                    "code_sha256": sha,
+                    "passed": bool(review.get("passed")),
+                    "verdict": review.get("verdict"),
+                    "llm_used": bool(review.get("llm_used")),
+                    "feedback": (review.get("feedback") or "")[:300],
+                    "latency_ms": review.get("latency_ms"),
+                    "tokens_estimated": review.get("tokens_estimated"),
+                }
+            )
+            if review.get("passed"):
+                return {
+                    "success": True,
+                    "final_code": current,
+                    "final_code_sha256": sha,
+                    "initial_code_sha256": code_sha256(code),
+                    "reviews": attempt + 1,
+                    "fixes": attempt,
+                    "history": history,
+                    "last_review": review,
+                    "latency_ms_total": int((time.perf_counter() - t0) * 1000.0),
+                }
+
+            if attempt >= retries:
+                break
+
+            fix = await self.fix_code(
+                current,
+                review.get("feedback") or "review failed",
+                context=context,
+                quota=quota,
+                db=db,
+            )
+            fixed = (fix.get("fixed_code") or "").strip()
+            history.append(
+                {
+                    "attempt": attempt,
+                    "stage": "fix",
+                    "from_sha256": sha,
+                    "to_sha256": code_sha256(fixed) if fixed else None,
+                    "error": fix.get("error"),
+                }
+            )
+            if not fixed or fixed == current:
+                break
+            # Prefer fenced body if Fixer wraps markdown
+            if "```" in fixed:
+                from services.polyglot_executor import extract_fenced_code
+
+                extracted = extract_fenced_code(fixed, language)
+                if extracted.strip():
+                    fixed = extracted.strip()
+            current = fixed
+
+        return {
+            "success": False,
+            "final_code": current,
+            "final_code_sha256": code_sha256(current),
+            "initial_code_sha256": code_sha256(code),
+            "reviews": len([h for h in history if h.get("stage") == "review"]),
+            "fixes": len([h for h in history if h.get("stage") == "fix"]),
+            "history": history,
+            "last_review": history[-1] if history else None,
+            "latency_ms_total": int((time.perf_counter() - t0) * 1000.0),
+        }
 
     async def load_task(self, db: AsyncSession, task_id: str) -> CodeTask | None:
         return await db.scalar(select(CodeTask).where(CodeTask.id == task_id))

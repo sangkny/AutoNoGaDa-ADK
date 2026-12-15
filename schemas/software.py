@@ -106,6 +106,19 @@ class PipelineReviewResponse(BaseModel):
     llm_used: bool = Field(default=False, description="True when an LLM completion was obtained")
     model: str | None = Field(default=None, description="Resolved LM Studio / provider model id")
     static_errors: list[str] = Field(default_factory=list)
+    code_sha256: str | None = Field(
+        default=None,
+        description="SHA-256 of the reviewed source (exact code version binding)",
+    )
+    artifact_hash: str | None = Field(
+        default=None,
+        description="Alias of code_sha256 for Completion Toolkit adapters",
+    )
+    latency_ms: int = 0
+    tokens_estimated: int = 0
+    tokens_input: int | None = None
+    tokens_output: int | None = None
+    sanitize_notes: list[str] = Field(default_factory=list)
 
 
 class PipelineFixRequest(BaseModel):
@@ -117,6 +130,30 @@ class PipelineFixRequest(BaseModel):
 class PipelineFixResponse(BaseModel):
     fixed_code: str | None = None
     error: str | None = None
+
+
+class PipelineCorrectRequest(BaseModel):
+    code: str = Field(min_length=1)
+    language: str = Field(default="python")
+    context: str | None = None
+    max_retries: int = Field(
+        default=2,
+        ge=0,
+        le=3,
+        description="Fix attempts after the first review (bounded)",
+    )
+
+
+class PipelineCorrectResponse(BaseModel):
+    success: bool
+    final_code: str
+    final_code_sha256: str
+    initial_code_sha256: str
+    reviews: int = 0
+    fixes: int = 0
+    history: list[dict[str, Any]] = Field(default_factory=list)
+    latency_ms_total: int = 0
+    last_review: dict[str, Any] | None = None
 
 
 class PipelineEvidenceEvaluateRequest(BaseModel):
