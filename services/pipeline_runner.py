@@ -41,9 +41,24 @@ class PipelineRunner:
     def __init__(self) -> None:
         self._analyzer = CodeAnalyzer()
 
+    _E4B_MODEL = "google/gemma-4-e4b"
+
+    @classmethod
+    def _resolve_review_model(cls, settings: Any) -> str:
+        """Force E4B for review/correct — never load A4B on this path."""
+        raw = (getattr(settings, "review_model", None) or "").strip() or cls._E4B_MODEL
+        if "a4b" in raw.lower() or "26b" in raw.lower():
+            log.warning(
+                "review model %s rejected (E4B-only policy); using %s",
+                raw,
+                cls._E4B_MODEL,
+            )
+            return cls._E4B_MODEL
+        return raw
+
     @staticmethod
     def _install_review_llm_budget(reviewer: Any, settings: Any) -> None:
-        """Apply Settings max_tokens / optional model_id to this agent only.
+        """Apply Settings max_tokens / E4B model_id to this agent only.
 
         Wraps ``reviewer.llm.chat`` — does not write ``os.environ``.
         """
@@ -54,14 +69,12 @@ class PipelineRunner:
             return
         orig_chat = llm.chat
         max_tokens = int(settings.review_response_max_tokens)
-        model_override = (settings.review_model or "").strip() or None
+        model_override = PipelineRunner._resolve_review_model(settings)
 
         async def _chat_with_review_budget(*args: Any, **kwargs: Any) -> Any:
             kwargs = dict(kwargs)
             kwargs["max_tokens"] = max_tokens
-            if model_override:
-                # LocalProvider reads request.metadata["model_id"] via LLMClient kwargs
-                kwargs["model_id"] = model_override
+            kwargs["model_id"] = model_override
             return await orig_chat(*args, **kwargs)
 
         llm.chat = _chat_with_review_budget  # type: ignore[method-assign]
@@ -484,7 +497,11 @@ class PipelineRunner:
         from llm.base import ModelRole
 
         from config import get_settings
-        from services.evidence_automation import code_sha256, estimate_tokens
+        from services.evidence_automation import (
+            code_sha256,
+            estimate_tokens,
+            normalize_source_for_hash,
+        )
         from services.review_static import (
             REVIEW_FINAL_LINE_INSTRUCTION,
             assess_llm_completion,
@@ -496,6 +513,8 @@ class PipelineRunner:
         t0 = time.perf_counter()
         success = False
         tokens_est = 0
+        code_norm = normalize_source_for_hash(code)
+        digest = code_sha256(code_norm)
         out: dict[str, Any] = {
             "passed": False,
             "feedback": "",
@@ -506,8 +525,8 @@ class PipelineRunner:
             "llm_used": False,
             "model": None,
             "static_errors": [],
-            "code_sha256": code_sha256(code),
-            "artifact_hash": code_sha256(code),
+            "code_sha256": digest,
+            "artifact_hash": digest,
             "latency_ms": 0,
             "tokens_estimated": 0,
             "tokens_input": None,
@@ -548,25 +567,7 @@ class PipelineRunner:
             )
             self._install_review_llm_budget(reviewer, settings)
 
-            model_id: str | None = None
-            configured = (settings.review_model or "").strip()
-            if configured:
-                model_id = configured
-            else:
-                try:
-                    llm = getattr(reviewer, "llm", None)
-                    provider = (
-                        getattr(llm, "_provider", None) if llm is not None else None
-                    )
-                    raw_model = None
-                    if provider is not None and hasattr(provider, "get_model"):
-                        raw_model = provider.get_model(ModelRole.HEAVY)
-                    elif llm is not None and hasattr(llm, "get_model"):
-                        raw_model = llm.get_model(ModelRole.HEAVY)
-                    if isinstance(raw_model, str) and raw_model.strip():
-                        model_id = raw_model.strip()
-                except Exception:
-                    model_id = None
+            model_id = self._resolve_review_model(settings)
             out["model"] = model_id
 
             try:
@@ -726,17 +727,58 @@ class PipelineRunner:
     ) -> dict[str, Any]:
         """Bounded LLM review → fix → re-review loop (fail-closed).
 
-        ``max_retries`` is the number of fix attempts after the first review
-        (total reviews ≤ max_retries + 1). Caps at 3 fix attempts.
+        Stops immediately on verifier ``LLM_UNAVAILABLE``. Enforces max_retries,
+        cumulative token budget, wall-clock timeout, and repeated-code detection
+        (same SHA after fix).
         """
-        from services.evidence_automation import code_sha256
+        from config import get_settings
+        from services.evidence_automation import (
+            code_sha256,
+            normalize_source_for_hash,
+        )
+        from services.polyglot_executor import extract_fenced_code
 
+        settings = get_settings()
         retries = max(0, min(int(max_retries), 3))
-        current = code
+        current = normalize_source_for_hash(code)
+        seen_shas: set[str] = {code_sha256(current)}
         history: list[dict[str, Any]] = []
         t0 = time.perf_counter()
+        tokens_used = 0
+        stop_reason: str | None = None
+
+        def _budget_exceeded() -> str | None:
+            elapsed = int((time.perf_counter() - t0) * 1000.0)
+            if elapsed >= int(settings.correct_max_latency_ms):
+                return "timeout"
+            if tokens_used >= int(settings.correct_max_tokens_estimated):
+                return "token_budget"
+            return None
+
+        def _result(success: bool, *, last_review: Any = None) -> dict[str, Any]:
+            return {
+                "success": success,
+                "final_code": current,
+                "final_code_sha256": code_sha256(current),
+                "initial_code_sha256": code_sha256(normalize_source_for_hash(code)),
+                "reviews": len([h for h in history if h.get("stage") == "review"]),
+                "fixes": len([h for h in history if h.get("stage") == "fix"]),
+                "history": history,
+                "last_review": last_review
+                if last_review is not None
+                else (history[-1] if history else None),
+                "latency_ms_total": int((time.perf_counter() - t0) * 1000.0),
+                "tokens_estimated_total": tokens_used,
+                "stop_reason": stop_reason,
+                "model": self._resolve_review_model(settings),
+            }
 
         for attempt in range(retries + 1):
+            budget_hit = _budget_exceeded()
+            if budget_hit:
+                stop_reason = budget_hit
+                break
+
             review = await self.review_code(
                 current,
                 language,
@@ -745,34 +787,42 @@ class PipelineRunner:
                 db=db,
                 reviewer_agent=reviewer_agent,
             )
+            tokens_used += int(review.get("tokens_estimated") or 0)
             sha = code_sha256(current)
+            # Prefer review binding when present (must match normalized current)
+            review_sha = review.get("code_sha256") or sha
+            fb = str(review.get("feedback") or "")
+            unavailable = fb.startswith("LLM_UNAVAILABLE:")
             history.append(
                 {
                     "attempt": attempt,
                     "stage": "review",
-                    "code_sha256": sha,
+                    "code_sha256": review_sha,
                     "passed": bool(review.get("passed")),
                     "verdict": review.get("verdict"),
                     "llm_used": bool(review.get("llm_used")),
-                    "feedback": (review.get("feedback") or "")[:300],
+                    "feedback": fb[:300],
                     "latency_ms": review.get("latency_ms"),
                     "tokens_estimated": review.get("tokens_estimated"),
+                    "model": review.get("model"),
+                    "unavailable": unavailable,
                 }
             )
+            if unavailable:
+                stop_reason = "verifier_unavailable"
+                return _result(False, last_review=review)
+
             if review.get("passed"):
-                return {
-                    "success": True,
-                    "final_code": current,
-                    "final_code_sha256": sha,
-                    "initial_code_sha256": code_sha256(code),
-                    "reviews": attempt + 1,
-                    "fixes": attempt,
-                    "history": history,
-                    "last_review": review,
-                    "latency_ms_total": int((time.perf_counter() - t0) * 1000.0),
-                }
+                stop_reason = "passed"
+                return _result(True, last_review=review)
 
             if attempt >= retries:
+                stop_reason = "max_retries"
+                break
+
+            budget_hit = _budget_exceeded()
+            if budget_hit:
+                stop_reason = budget_hit
                 break
 
             fix = await self.fix_code(
@@ -782,38 +832,35 @@ class PipelineRunner:
                 quota=quota,
                 db=db,
             )
-            fixed = (fix.get("fixed_code") or "").strip()
+            fixed_raw = (fix.get("fixed_code") or "").strip()
+            fixed = fixed_raw
+            if fixed and "```" in fixed:
+                extracted = extract_fenced_code(fixed, language)
+                if extracted.strip():
+                    fixed = extracted.strip()
+            fixed = normalize_source_for_hash(fixed)
+            new_sha = code_sha256(fixed) if fixed else None
             history.append(
                 {
                     "attempt": attempt,
                     "stage": "fix",
                     "from_sha256": sha,
-                    "to_sha256": code_sha256(fixed) if fixed else None,
+                    "to_sha256": new_sha,
                     "error": fix.get("error"),
                 }
             )
-            if not fixed or fixed == current:
+            if not fixed:
+                stop_reason = "empty_fix"
                 break
-            # Prefer fenced body if Fixer wraps markdown
-            if "```" in fixed:
-                from services.polyglot_executor import extract_fenced_code
-
-                extracted = extract_fenced_code(fixed, language)
-                if extracted.strip():
-                    fixed = extracted.strip()
+            if new_sha in seen_shas or fixed == current:
+                stop_reason = "repeated_code"
+                break
+            seen_shas.add(new_sha)  # type: ignore[arg-type]
             current = fixed
 
-        return {
-            "success": False,
-            "final_code": current,
-            "final_code_sha256": code_sha256(current),
-            "initial_code_sha256": code_sha256(code),
-            "reviews": len([h for h in history if h.get("stage") == "review"]),
-            "fixes": len([h for h in history if h.get("stage") == "fix"]),
-            "history": history,
-            "last_review": history[-1] if history else None,
-            "latency_ms_total": int((time.perf_counter() - t0) * 1000.0),
-        }
+        if stop_reason is None:
+            stop_reason = "exhausted"
+        return _result(False)
 
     async def load_task(self, db: AsyncSession, task_id: str) -> CodeTask | None:
         return await db.scalar(select(CodeTask).where(CodeTask.id == task_id))

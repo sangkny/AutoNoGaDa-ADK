@@ -81,17 +81,34 @@ class Settings(BaseSettings):
         ),
     )
     review_model: str = Field(
-        default="",
+        default="google/gemma-4-e4b",
         validation_alias=AliasChoices(
             "ADK_REVIEW_MODEL",
             "REVIEW_MODEL",
             "review_model",
         ),
         description=(
-            "Optional exact LM Studio model id for /pipeline/review only. "
-            "Empty = provider HEAVY (LOCAL_HEAVY_MODEL). Never overrides "
-            "other agents' roles."
+            "Exact LM Studio model id for /pipeline/review and /correct. "
+            "Default google/gemma-4-e4b (E4B only — A4B forbidden on this path)."
         ),
+    )
+    correct_max_latency_ms: int = Field(
+        default=180_000,
+        ge=5_000,
+        validation_alias=AliasChoices(
+            "ADK_CORRECT_MAX_LATENCY_MS",
+            "correct_max_latency_ms",
+        ),
+        description="Wall-clock budget for POST /pipeline/correct (ms).",
+    )
+    correct_max_tokens_estimated: int = Field(
+        default=50_000,
+        ge=1_000,
+        validation_alias=AliasChoices(
+            "ADK_CORRECT_MAX_TOKENS",
+            "correct_max_tokens_estimated",
+        ),
+        description="Cumulative tokens_estimated budget across correct loop.",
     )
 
     @property

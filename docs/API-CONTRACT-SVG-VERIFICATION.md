@@ -1,8 +1,9 @@
 # API Contract — SVG-Project-Completion verification adapter
 
-**Status:** STABLE for consumers · **ADK tip floor:** post-PR#1 `a4d2285` + `feat/review-correction-workflow`  
+**Status:** STABLE for consumers · **ADK tip floor:** PR #2 `feat/review-correction-workflow`  
 **Auth:** Bearer token (existing `/api/v1/auth/token`); no credential changes in this revision.  
-**Models:** Local LM Studio only (`LOCAL_BASE_URL` port **1234** SSOT).
+**Models:** Local LM Studio only (`LOCAL_BASE_URL` port **1234** SSOT).  
+**Review/correct model:** `google/gemma-4-e4b` only (A4B / 26B rejected on this path).
 
 ## Purpose
 
@@ -52,8 +53,21 @@ Base URL (dev compose): `http://localhost:8002` → container `:8000`.
 | `passed` | `true` only if static OK **and** final explicit `VERDICT: PASS` line |
 | `verdict` | `PASS` \| `FAIL`; never invent PASS on empty/ambiguous completions |
 | `feedback` | Starts with `LLM_UNAVAILABLE:` when the LLM path cannot yield a verdict |
-| `code_sha256` / `artifact_hash` | Bind evidence to the exact bytes reviewed |
+| `code_sha256` / `artifact_hash` | SHA-256 of LF-normalized source (trailing EOF newline normalized) |
+| `latency_ms` / `tokens_*` | Measured values; consumers must not invent `0` when absent |
 | `ontology_*` | Informational only — must not alone decide `passed` |
+
+### Decision classes (for Toolkit metrics)
+
+| Class | Meaning |
+|-------|---------|
+| `PASS` | `passed=true` + explicit final `VERDICT: PASS` |
+| `FAIL` | LLM verdict FAIL (not UNAVAILABLE) |
+| `STATIC_REJECT` | Non-empty `static_errors` |
+| `UNAVAILABLE` | `feedback` starts with `LLM_UNAVAILABLE:` |
+| `HTTP_ERROR` | Transport / HTTP failure |
+
+Report **decision coverage** = decisive / N and **conditional accuracy** on decisive cases only.
 
 ## Correct response
 
@@ -67,21 +81,33 @@ Base URL (dev compose): `http://localhost:8002` → container `:8000`.
   "fixes": 1,
   "history": [],
   "latency_ms_total": 0,
+  "tokens_estimated_total": 0,
+  "stop_reason": "passed",
+  "model": "google/gemma-4-e4b",
   "last_review": {}
 }
 ```
 
-`max_retries` ∈ `[0, 3]` (default 2) = fix attempts after the first review.
+`max_retries` ∈ `[0, 3]` (default 2) = fix attempts after the first review.  
+Budgets: `ADK_CORRECT_MAX_LATENCY_MS` (default 180000), `ADK_CORRECT_MAX_TOKENS` (default 50000).  
+Stops on `verifier_unavailable`, `repeated_code`, `timeout`, `token_budget`, `max_retries`, `empty_fix`.
 
 ## Fail-closed guarantees
 
 1. Ambiguous / missing / trailing-text verdicts → `passed=false` + `LLM_UNAVAILABLE:`.  
 2. Python syntax errors → fail before LLM; `static_errors` populated.  
 3. Wrong LM Studio URL / down → never `passed=true`.  
-4. Instruction-echo text inside source is redacted for the LLM preview; verdict parse stays strict.
+4. Instruction-echo text inside source is redacted for the LLM preview; verdict parse stays strict.  
+5. `/correct` does **not** call Fixer after `LLM_UNAVAILABLE`.
+
+## Migration
+
+See `docs/SVG-COMPLETION-MIGRATION.md`.
 
 ## Non-goals
 
 - Paid cloud providers  
-- Fabricated accuracy scores  
+- Fabricated accuracy scores / label edits to inflate scores  
 - shared-libraries peer edits (RUNTIME mount at `efa81f0`)  
+- Loading Gemma 4 A4B for verification  
+

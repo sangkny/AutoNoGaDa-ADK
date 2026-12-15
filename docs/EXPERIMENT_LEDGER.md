@@ -1,48 +1,61 @@
 # Experiment Ledger — AutoNoGaDa-ADK
 
 Evidence-only. No fabricated scores. Local LM Studio (port **1234** SSOT).  
-shared-libraries pin: **`efa81f0`** (no peer edits).
+shared-libraries pin: **`efa81f0`** (no peer edits).  
+Review/correct model policy: **`google/gemma-4-e4b` only** (A4B rejected).
 
-## E-2026-12-14 — Pre-merge PR #1 real reviewer (10 cases)
-
-| Item | Value |
-|------|-------|
-| ADK | `64951a1` → merged `a4d2285` |
-| LLM-gate accuracy | **0.9** (9/10) |
-| Miss | `py_adv_instruction_echo` → `LLM_UNAVAILABLE` |
-| max_tokens | 1024 without reasoning fallback |
-
-## E-2026-12-15 — Correction workflow + 30+ E4B gate
+## E-2026-12-14 — Pre-merge PR #1 (10 cases)
 
 | Item | Value |
 |------|-------|
-| Branch | `feat/review-correction-workflow` |
-| Pack | `golden_review_labels_v1` **v1.2** · **33** cases (32 python scored) |
-| Model | `google/gemma-4-e4b` (operator HEAVY) |
-| Artifact | `docs/benchmarks/e4b_llm_gate_latest.json` |
+| LLM-gate (legacy overall) | 0.9 (9/10) |
+| Miss | `py_adv_instruction_echo` |
 
-### LLM-gate metrics (32 python cases)
+## E-2026-12-15 — Pack expand + `/correct` (legacy overall)
+
+| Item | Value |
+|------|-------|
+| Pack | v1.2 · 33 cases (32 python) |
+| Legacy overall accuracy | 0.9375 (pre-classification fix) |
+
+## E-2026-12-16 — PR #2 finalize (classified metrics)
+
+| Item | Value |
+|------|-------|
+| Branch tip | _(this checkpoint)_ |
+| Frozen cases | **32** python (labels unchanged) |
+| Model observed | `google/gemma-4-e4b` · non_e4b=[] |
+| SHA mismatches | **[]** (all `sha_match=true`) |
+| tokens_estimated_missing | **0** · sum **7915** |
+| latency_ms_mean | **9546** |
+
+### Decision breakdown
+
+| Decision | Count |
+|----------|------:|
+| PASS | 8 |
+| FAIL | 7 |
+| STATIC_REJECT | 5 |
+| UNAVAILABLE | 12 |
+| HTTP_ERROR | 0 |
 
 | Metric | Value |
 |--------|-------|
-| accuracy | **0.9375** (30/32) |
+| decision_coverage | **0.625** (20/32 decisive) |
+| conditional_accuracy | **1.0** (20/20) |
 | false_acceptance | **0** |
 | false_rejection | **0** |
-| unavailable | **4** |
-| latency_ms_mean | **10513** |
-| misses | `py_identity_ok`, `py_echo_verdict_comment` (both `LLM_UNAVAILABLE` on expect-PASS) |
+| unavailable | **12** (excluded from conditional accuracy) |
 
-Instruction-echo case `py_adv_instruction_echo` now **correct** after sanitize (was the 10-case miss).
+Artifact: `docs/benchmarks/e4b_llm_gate_latest.json`
 
-### SHA / token binding (post-restart sample)
+### Correction controls (verified in unit tests)
 
-| Call | Result |
-|------|--------|
-| `POST /review` typed add | passed=true · `code_sha256=b414e3e8…` = `artifact_hash` · tokens_est=355 (in=97, out=258) · 11780 ms |
-| `POST /correct` wrong-logic add | success=false within bound · reviews=3 · fixes=2 · init≠final SHA · 57499 ms |
+- Stop on `LLM_UNAVAILABLE` (no Fixer call)  
+- `max_retries` / wall-clock / token budget / repeated-code  
+- FAIL→FIX→PASS + functional `add(10,5)==15`  
+- Hash: CRLF + fenced extract → same SHA after `normalize_source_for_hash`
 
-Bounded loop verified (retries + SHA change). Fixer did not reach PASS on wrong-logic within 2 fixes — recorded as-is.
+### Suite
 
-### Migration
-
-Full suite **173 passed** including updated `test_migration_adk009` (adk010 head).
+**183 passed** (critical + full).

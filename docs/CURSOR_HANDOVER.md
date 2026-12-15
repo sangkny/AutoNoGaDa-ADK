@@ -1,6 +1,6 @@
 ﻿# AutoNoGaDa-ADK — Cursor Handover
 
-> Updated: 2026-12-15 · Host: MEDIIOT-SKLEE · Branch: `feat/review-correction-workflow`
+> Updated: 2026-12-16 · Host: MEDIIOT-SKLEE · Branch: `feat/review-correction-workflow` (PR #2)
 
 ## Checkpoint
 
@@ -15,20 +15,20 @@
 
 ## What landed on this branch
 
-- ADK009 migration test fixed for adk010 head (full suite green)
-- Golden pack **v1.2** · **33** independently labeled cases
-- Instruction-echo sanitize for LLM preview; fail-closed verdict parse unchanged
-- `POST /pipeline/correct` bounded correction + SHA binding on review responses
-- SVG verification contract + Experiment Ledger
+- ADK009 migration test fixed for adk010 head
+- Golden pack **v1.2** · **33** cases; classified E4B gate metrics (coverage / conditional accuracy)
+- Instruction-echo sanitize; E4B-only review model; fail-closed verdict parse unchanged
+- `/pipeline/correct` stops on UNAVAILABLE; budgets + repeated-code
+- SVG contract + consumer migration notes + Experiment Ledger
 
 ## Verify locally
 
 ```bash
 docker exec -w /app autonogada-api-dev pytest tests/ -q
 docker exec -w /app autonogada-api-dev python scripts/run_e4b_llm_gate_benchmark.py
-curl -s http://localhost:8002/api/v1/pipeline/evidence/accuracy
+# expect: decision_coverage + conditional_accuracy in docs/benchmarks/e4b_llm_gate_latest.json
 ```
 
-## Next implementation task
+## Next
 
-**Owner review** of this PR; then CI workflow when secrets policy is ready (keep empty `.github/` stubs untracked).
+**Owner YES** required to merge PR #2. No production deploy from this agent.

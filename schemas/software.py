@@ -153,6 +153,9 @@ class PipelineCorrectResponse(BaseModel):
     fixes: int = 0
     history: list[dict[str, Any]] = Field(default_factory=list)
     latency_ms_total: int = 0
+    tokens_estimated_total: int = 0
+    stop_reason: str | None = None
+    model: str | None = None
     last_review: dict[str, Any] | None = None
 
 
