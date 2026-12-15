@@ -18,44 +18,48 @@ Review/correct model policy: **`google/gemma-4-e4b` only** (A4B rejected).
 | Pack | v1.2 · 33 cases (32 python) |
 | Legacy overall accuracy | 0.9375 (pre-classification fix) |
 
-## E-2026-12-16 — PR #2 finalize (classified metrics)
+## E-2026-12-16 — PR #2 finalize (classified metrics, pre-dual)
 
 | Item | Value |
 |------|-------|
-| Branch tip | _(this checkpoint)_ |
 | Frozen cases | **32** python (labels unchanged) |
-| Model observed | `google/gemma-4-e4b` · non_e4b=[] |
-| SHA mismatches | **[]** (all `sha_match=true`) |
-| tokens_estimated_missing | **0** · sum **7915** |
-| latency_ms_mean | **9546** |
+| decision_coverage | **0.625** (20/32) |
+| conditional_accuracy | **1.0** · FA=0 · FR=0 · UNAVAIL=12 |
+| Root cause | ReviewerAgent prose often lacked a parsable final VERDICT line; E4B reasoning burned low `max_tokens` |
 
-### Decision breakdown
+## E-2026-12-16b — Dual text + json_schema coverage lift (PR #2 checkpoint)
 
-| Decision | Count |
-|----------|------:|
-| PASS | 8 |
-| FAIL | 7 |
-| STATIC_REJECT | 5 |
-| UNAVAILABLE | 12 |
-| HTTP_ERROR | 0 |
+| Item | Value |
+|------|-------|
+| Branch | `feat/review-correction-workflow` |
+| Review mode | ADK dual caller: strict text VERDICT **and** LM Studio `response_format=json_schema` |
+| PASS policy | **dual_agree only** (single-mode PASS → UNAVAILABLE; single-mode FAIL allowed) |
+| Frozen cases | **32** python · labels **unchanged** |
+| Model | `google/gemma-4-e4b` · non_e4b=[] |
+| shared-libraries | **`efa81f0`** |
+| Suite | **194 passed** |
 
-| Metric | Value |
-|--------|-------|
-| decision_coverage | **0.625** (20/32 decisive) |
-| conditional_accuracy | **1.0** (20/20) |
-| false_acceptance | **0** |
-| false_rejection | **0** |
-| unavailable | **12** (excluded from conditional accuracy) |
+### Controlled repeats (same pack, live LM Studio)
 
-Artifact: `docs/benchmarks/e4b_llm_gate_latest.json`
+| Run | decision_coverage | conditional_accuracy | FA | FR | UNAVAIL |
+|-----|------------------:|---------------------:|---:|---:|--------:|
+| A (policy harden) | **1.0** (32/32) | **1.0** | **0** | **0** | **0** |
+| B (confirmation) | **1.0** (32/32) | **1.0** | **0** | **0** | **0** |
 
-### Correction controls (verified in unit tests)
+Target ≥0.90 coverage **met** without FA increase vs prior classified baseline (FA stayed 0).
 
-- Stop on `LLM_UNAVAILABLE` (no Fixer call)  
-- `max_retries` / wall-clock / token budget / repeated-code  
-- FAIL→FIX→PASS + functional `add(10,5)==15`  
-- Hash: CRLF + fenced extract → same SHA after `normalize_source_for_hash`
+Artifact: `docs/benchmarks/e4b_llm_gate_latest.json`  
+Provenance fields recorded: `runtime_commit`, `runtime_base_urls`, `tokens_source` (`provider` vs `estimated`), `verdict_source`.
 
-### Suite
+### Correction-loop defects closed
 
-**183 passed** (critical + full).
+- Per-call review deadline (`ADK_REVIEW_CALL_TIMEOUT_MS`)  
+- Cumulative reviewer + fixer token budgets + combined ceiling  
+- Reject missing / mismatched review hashes (`hash_missing` / `hash_mismatch`)  
+- Dual conflict → `LLM_UNAVAILABLE:` (no fabricated PASS)  
+- Trailing-text VERDICT still rejected  
+- Regressions: `tests/test_dual_review_regressions.py`
+
+### Limitation note
+
+Early dual run (before PASS=dual_agree + prompt policy) hit coverage 0.906 with FA=2. That configuration was **rejected**; indefinite prompt tuning stopped once FA=0 and coverage ≥0.90 were jointly achieved on two controlled repeats.

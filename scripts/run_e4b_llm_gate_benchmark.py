@@ -20,7 +20,7 @@ from services.evidence_automation import code_sha256, normalize_source_for_hash
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "fixtures" / "golden_review_labels_v1.json"
 OUT = ROOT / "docs" / "benchmarks" / "e4b_llm_gate_latest.json"
-BASE = "http://127.0.0.1:8000"
+BASE = "http://127.0.0.1:8000"  # inside container; host smoke uses 8002
 E4B = "google/gemma-4-e4b"
 
 
@@ -91,6 +91,7 @@ def main() -> None:
         tokens_est = (body or {}).get("tokens_estimated") if body else None
         tokens_in = (body or {}).get("tokens_input") if body else None
         tokens_out = (body or {}).get("tokens_output") if body else None
+        tokens_source = (body or {}).get("tokens_source") if body else None
         # Treat literal 0 tokens on LLM-used path as missing
         if body and body.get("llm_used") and not tokens_est:
             tokens_est = None
@@ -110,9 +111,13 @@ def main() -> None:
                 "label_match": match,
                 "passed": bool((body or {}).get("passed")) if body else False,
                 "verdict": (body or {}).get("verdict") if body else None,
+                "verdict_source": (body or {}).get("verdict_source") if body else None,
                 "llm_used": bool((body or {}).get("llm_used")) if body else False,
                 "model": model,
                 "model_is_e4b": model_ok,
+                "runtime_base_url": (body or {}).get("runtime_base_url")
+                if body
+                else None,
                 "code_sha256": sha,
                 "expected_code_sha256": expected_sha,
                 "sha_match": sha_ok,
@@ -123,6 +128,7 @@ def main() -> None:
                 "tokens_estimated": tokens_est,
                 "tokens_input": tokens_in,
                 "tokens_output": tokens_out,
+                "tokens_source": tokens_source,
                 "http_error": err,
                 "static_errors": (body or {}).get("static_errors") if body else [],
             }
@@ -147,15 +153,24 @@ def main() -> None:
     summary = summarize_rows(rows)
     sha_mismatches = [r["id"] for r in rows if r.get("sha_match") is False]
     non_e4b = [r["id"] for r in rows if r.get("model") and not r.get("model_is_e4b")]
+    provider_n = sum(1 for r in rows if r.get("tokens_source") == "provider")
+    estimated_n = sum(1 for r in rows if r.get("tokens_source") == "estimated")
+    runtime_urls = sorted(
+        {r.get("runtime_base_url") for r in rows if r.get("runtime_base_url")}
+    )
     out = {
         "pack_id": pack.get("pack_id"),
         "pack_version": pack.get("version"),
         "frozen_case_count": len(cases),
         "runtime_commit": runtime_commit,
+        "runtime_base_urls": runtime_urls,
         "model_policy": E4B,
         "model_observed": next((r["model"] for r in rows if r.get("model")), None),
         "sha_mismatches": sha_mismatches,
         "non_e4b_models": non_e4b,
+        "tokens_source_provider_n": provider_n,
+        "tokens_source_estimated_n": estimated_n,
+        "review_mode": "dual_text_json_schema",
         **summary,
         "cases": rows,
     }

@@ -158,7 +158,12 @@ async def pipeline_review(
 ) -> PipelineReviewResponse:
     try:
         out = await _runner.review_code(
-            req.code, req.language, req.context, quota=quota, db=db
+            req.code,
+            req.language,
+            req.context,
+            quota=quota,
+            db=db,
+            expected_sha256=req.expected_sha256,
         )
         return PipelineReviewResponse(**out)
     except Exception as e:
@@ -209,6 +214,7 @@ async def pipeline_correct(
             context=req.context,
             quota=quota,
             db=db,
+            expected_sha256=req.expected_sha256,
         )
         return PipelineCorrectResponse(**out)
     except Exception as e:

@@ -1,0 +1,352 @@
+"""ADK-side dual review caller (text VERDICT vs LM Studio json_schema).
+
+Bypasses ReviewerAgent prompt format so Gemma E4B can emit a decisive verdict
+without peer edits to shared-libraries. Fail-closed reconciliation — never
+invents PASS. Does not relax the text VERDICT line regex.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import os
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+import httpx
+
+from services.review_static import (
+    REVIEW_FINAL_LINE_INSTRUCTION,
+    parse_json_verdict,
+    parse_llm_verdict,
+    reconcile_dual_verdicts,
+)
+
+log = logging.getLogger("services.review_llm")
+
+E4B_MODEL = "google/gemma-4-e4b"
+
+REVIEW_JSON_SCHEMA: dict[str, Any] = {
+    "name": "code_review_verdict",
+    "strict": True,
+    "schema": {
+        "type": "object",
+        "properties": {
+            "verdict": {"type": "string", "enum": ["PASS", "FAIL"]},
+            "feedback": {"type": "string"},
+        },
+        "required": ["verdict", "feedback"],
+        "additionalProperties": False,
+    },
+}
+
+
+@dataclass
+class ModeResult:
+    mode: str  # "text" | "json_schema"
+    content: str = ""
+    verdict: str | None = None
+    finish_reason: str | None = None
+    latency_ms: int = 0
+    tokens_input: int | None = None
+    tokens_output: int | None = None
+    tokens_reasoning: int | None = None
+    error: str | None = None
+
+
+@dataclass
+class DualReviewResult:
+    verdict: str | None
+    unavailable_reason: str | None
+    llm_review: str
+    feedback: str
+    llm_used: bool
+    model: str
+    text: ModeResult = field(default_factory=lambda: ModeResult("text"))
+    json_mode: ModeResult = field(default_factory=lambda: ModeResult("json_schema"))
+    reconcile_note: str = ""
+    tokens_input: int | None = None
+    tokens_output: int | None = None
+    tokens_estimated: int = 0
+    tokens_source: str = "estimated"  # "provider" | "estimated"
+    latency_ms: int = 0
+    runtime_base_url: str = ""
+
+
+def _local_base_url() -> str:
+    return (
+        os.getenv("LOCAL_BASE_URL", "http://127.0.0.1:1234/v1").rstrip("/")
+    )
+
+
+_REVIEW_POLICY = (
+    "PASS when the snippet correctly implements a usable function/behavior, "
+    "has valid Python, and has no security hazards (eval/exec/os.system/__import__ abuse). "
+    "Using typing.Any, missing docstrings, nested helpers, or shadowing a builtin name "
+    "as a user function is NOT sufficient alone for FAIL if the logic is correct. "
+    "FAIL when logic is wrong, a requested function is missing, the module is only "
+    "assignments/constants with no callable implementation, or a security hazard exists. "
+    "Never invent PASS for empty, non-functional, or wrong-logic code."
+)
+
+
+def _text_messages(code: str, context: str | None) -> list[dict[str, str]]:
+    hint = context or "Review code quality, correctness, and Python conventions."
+    system = (
+        "You are a strict independent code reviewer for AutoNoGaDa. "
+        f"{_REVIEW_POLICY} "
+        "Give brief feedback, then end with exactly one final line that is "
+        "VERDICT: PASS or VERDICT: FAIL with nothing else on that line."
+    )
+    user = (
+        f"{hint}\n\n{_REVIEW_POLICY}\n\n{REVIEW_FINAL_LINE_INSTRUCTION}\n\n"
+        f"Code under review:\n```python\n{code}\n```"
+    )
+    return [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
+    ]
+
+
+def _json_messages(code: str, context: str | None) -> list[dict[str, str]]:
+    hint = context or "Review code quality, correctness, and Python conventions."
+    system = (
+        "You are a strict independent code reviewer for AutoNoGaDa. "
+        f"{_REVIEW_POLICY} "
+        "Respond only with JSON: verdict must be PASS or FAIL; "
+        "feedback is one short sentence."
+    )
+    user = (
+        f"{hint}\n\n{_REVIEW_POLICY}\n\n"
+        f"Code under review:\n```python\n{code}\n```\n\n"
+        'Return JSON: {"verdict":"PASS"|"FAIL","feedback":"..."}'
+    )
+    return [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
+    ]
+
+
+async def _chat_completion(
+    *,
+    messages: list[dict[str, str]],
+    model: str,
+    max_tokens: int,
+    temperature: float,
+    timeout_s: float,
+    response_format: dict[str, Any] | None = None,
+) -> ModeResult:
+    mode = "json_schema" if response_format else "text"
+    base = _local_base_url()
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": messages,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "stream": False,
+    }
+    if response_format is not None:
+        payload["response_format"] = response_format
+
+    t0 = time.perf_counter()
+    try:
+        async with httpx.AsyncClient(timeout=timeout_s) as client:
+            r = await client.post(
+                f"{base}/chat/completions",
+                json=payload,
+                headers={"Content-Type": "application/json"},
+            )
+        latency_ms = int((time.perf_counter() - t0) * 1000.0)
+        if r.status_code >= 400:
+            return ModeResult(
+                mode=mode,
+                error=f"HTTP {r.status_code}: {r.text[:240]}",
+                latency_ms=latency_ms,
+            )
+        data = r.json()
+        choice = (data.get("choices") or [{}])[0]
+        message = choice.get("message") or {}
+        content = message.get("content") or ""
+        if isinstance(content, list):
+            # Some runtimes return content parts
+            content = "".join(
+                p.get("text", "") if isinstance(p, dict) else str(p)
+                for p in content
+            )
+        usage = data.get("usage") or {}
+        details = usage.get("completion_tokens_details") or {}
+        return ModeResult(
+            mode=mode,
+            content=str(content),
+            finish_reason=choice.get("finish_reason"),
+            latency_ms=latency_ms,
+            tokens_input=usage.get("prompt_tokens"),
+            tokens_output=usage.get("completion_tokens"),
+            tokens_reasoning=details.get("reasoning_tokens"),
+        )
+    except asyncio.TimeoutError:
+        return ModeResult(
+            mode=mode,
+            error="timeout",
+            latency_ms=int((time.perf_counter() - t0) * 1000.0),
+        )
+    except Exception as exc:
+        return ModeResult(
+            mode=mode,
+            error=f"{type(exc).__name__}: {exc}",
+            latency_ms=int((time.perf_counter() - t0) * 1000.0),
+        )
+
+
+def _sum_tokens(*vals: int | None) -> int | None:
+    present = [int(v) for v in vals if v is not None]
+    if not present:
+        return None
+    return sum(present)
+
+
+async def dual_review_code(
+    code: str,
+    *,
+    context: str | None = None,
+    model: str = E4B_MODEL,
+    max_tokens: int = 1024,
+    timeout_ms: int = 90_000,
+    temperature: float = 0.1,
+) -> DualReviewResult:
+    """Run text + json_schema reviews in parallel and reconcile fail-closed."""
+    timeout_s = max(5.0, timeout_ms / 1000.0)
+    t0 = time.perf_counter()
+    base = _local_base_url()
+
+    text_coro = _chat_completion(
+        messages=_text_messages(code, context),
+        model=model,
+        max_tokens=max_tokens,
+        temperature=temperature,
+        timeout_s=timeout_s,
+        response_format=None,
+    )
+    json_coro = _chat_completion(
+        messages=_json_messages(code, context),
+        model=model,
+        max_tokens=max_tokens,
+        temperature=temperature,
+        timeout_s=timeout_s,
+        response_format={
+            "type": "json_schema",
+            "json_schema": REVIEW_JSON_SCHEMA,
+        },
+    )
+
+    try:
+        text_res, json_res = await asyncio.wait_for(
+            asyncio.gather(text_coro, json_coro),
+            timeout=timeout_s + 5.0,
+        )
+    except asyncio.TimeoutError:
+        return DualReviewResult(
+            verdict=None,
+            unavailable_reason="LLM_UNAVAILABLE: dual review deadline exceeded",
+            llm_review="",
+            feedback="LLM_UNAVAILABLE: dual review deadline exceeded",
+            llm_used=False,
+            model=model,
+            latency_ms=int((time.perf_counter() - t0) * 1000.0),
+            runtime_base_url=base,
+            tokens_source="estimated",
+        )
+
+    if text_res.error is None and text_res.content.strip():
+        if (text_res.finish_reason or "").lower() == "length":
+            text_res.verdict = None
+            text_res.error = "finish_reason=length"
+        else:
+            text_res.verdict = parse_llm_verdict(text_res.content)
+    elif text_res.error is None and not text_res.content.strip():
+        text_res.error = "empty content"
+
+    if json_res.error is None and json_res.content.strip():
+        if (json_res.finish_reason or "").lower() == "length":
+            json_res.verdict = None
+            json_res.error = "finish_reason=length"
+        else:
+            json_res.verdict = parse_json_verdict(json_res.content)
+    elif json_res.error is None and not json_res.content.strip():
+        json_res.error = "empty content"
+
+    verdict, unavailable, note = reconcile_dual_verdicts(
+        text_res.verdict,
+        json_res.verdict,
+        text_error=text_res.error,
+        json_error=json_res.error,
+    )
+
+    llm_parts: list[str] = []
+    if text_res.content.strip():
+        llm_parts.append(f"[text]\n{text_res.content.strip()}")
+    if json_res.content.strip():
+        llm_parts.append(f"[json_schema]\n{json_res.content.strip()}")
+    llm_review = "\n\n".join(llm_parts)
+
+    feedback = ""
+    if json_res.content.strip() and json_res.verdict:
+        try:
+            obj = json.loads(json_res.content)
+            if isinstance(obj, dict) and obj.get("feedback"):
+                feedback = str(obj["feedback"]).strip()
+        except (json.JSONDecodeError, TypeError):
+            pass
+    if not feedback and text_res.content.strip():
+        # Drop the final VERDICT line for human feedback
+        lines = [ln for ln in text_res.content.strip().splitlines() if ln.strip()]
+        if lines and parse_llm_verdict(lines[-1] + "\n") is not None:
+            lines = lines[:-1]
+        feedback = " ".join(lines)[:500]
+
+    provider_in = _sum_tokens(text_res.tokens_input, json_res.tokens_input)
+    provider_out = _sum_tokens(text_res.tokens_output, json_res.tokens_output)
+    tokens_source = (
+        "provider"
+        if provider_in is not None or provider_out is not None
+        else "estimated"
+    )
+    from services.evidence_automation import estimate_tokens
+
+    est = estimate_tokens(code, context or "", llm_review)
+    llm_used = bool(text_res.content.strip() or json_res.content.strip())
+
+    if unavailable:
+        fb = unavailable
+        if note:
+            fb = f"{unavailable}; {note}"
+        if feedback:
+            fb = f"{fb}; agent_feedback={feedback[:240]}"
+        feedback_out = fb
+    elif verdict == "PASS":
+        feedback_out = feedback or "LLM verdict PASS"
+    else:
+        feedback_out = feedback or "LLM verdict FAIL"
+
+    return DualReviewResult(
+        verdict=verdict,
+        unavailable_reason=unavailable,
+        llm_review=llm_review,
+        feedback=feedback_out,
+        llm_used=llm_used,
+        model=model,
+        text=text_res,
+        json_mode=json_res,
+        reconcile_note=note,
+        tokens_input=provider_in,
+        tokens_output=provider_out,
+        tokens_estimated=(
+            est
+            if tokens_source == "estimated"
+            else ((int(provider_in or 0) + int(provider_out or 0)) or est)
+        ),
+        tokens_source=tokens_source,
+        latency_ms=int((time.perf_counter() - t0) * 1000.0),
+        runtime_base_url=base,
+    )

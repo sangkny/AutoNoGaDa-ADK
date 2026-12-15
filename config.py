@@ -76,9 +76,18 @@ class Settings(BaseSettings):
         ),
         description=(
             "Max tokens for POST /pipeline/review LLM completions. "
-            "Applied via LLMClient.chat wrapper (no os.environ writes). "
-            "Also the env name ReviewerAgent reads if set by the operator."
+            "Applied via dual LM Studio caller and ReviewerAgent chat wrapper. "
+            "E4B needs ≥512 so reasoning does not consume the whole budget."
         ),
+    )
+    review_call_timeout_ms: int = Field(
+        default=90_000,
+        ge=5_000,
+        validation_alias=AliasChoices(
+            "ADK_REVIEW_CALL_TIMEOUT_MS",
+            "review_call_timeout_ms",
+        ),
+        description="Per-call deadline for each review LM Studio request (ms).",
     )
     review_model: str = Field(
         default="google/gemma-4-e4b",
@@ -108,7 +117,25 @@ class Settings(BaseSettings):
             "ADK_CORRECT_MAX_TOKENS",
             "correct_max_tokens_estimated",
         ),
-        description="Cumulative tokens_estimated budget across correct loop.",
+        description="Legacy cumulative token budget (reviewer+fixer combined).",
+    )
+    correct_max_reviewer_tokens: int = Field(
+        default=30_000,
+        ge=500,
+        validation_alias=AliasChoices(
+            "ADK_CORRECT_MAX_REVIEWER_TOKENS",
+            "correct_max_reviewer_tokens",
+        ),
+        description="Cumulative reviewer token budget inside /correct.",
+    )
+    correct_max_fixer_tokens: int = Field(
+        default=20_000,
+        ge=500,
+        validation_alias=AliasChoices(
+            "ADK_CORRECT_MAX_FIXER_TOKENS",
+            "correct_max_fixer_tokens",
+        ),
+        description="Cumulative fixer token budget inside /correct.",
     )
 
     @property
