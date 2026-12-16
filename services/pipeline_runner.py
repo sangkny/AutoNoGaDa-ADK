@@ -34,6 +34,18 @@ if TYPE_CHECKING:
 
 log = logging.getLogger("services.pipeline_runner")
 
+_CONFIDENTIAL_MARKERS = ("confidential", "clinical", "phi", "hipaa", "ehr")
+
+
+def _effective_allow_external(settings: Any, *, context: str | None = None) -> bool:
+    """External providers require review_allow_external; confidential needs extra flag."""
+    if not bool(getattr(settings, "review_allow_external", False)):
+        return False
+    ctx = (context or "").lower()
+    if any(m in ctx for m in _CONFIDENTIAL_MARKERS):
+        return bool(getattr(settings, "confidential_external_allowed", False))
+    return True
+
 
 class PipelineRunner:
     """생성(generate) · 리뷰(review) · 수정(fix)."""
@@ -535,6 +547,10 @@ class PipelineRunner:
             "sanitize_notes": [],
             "verdict_source": None,
             "runtime_base_url": None,
+            "provider": None,
+            "routing_policy": None,
+            "route_attempts": [],
+            "deferred": False,
         }
         try:
             if expected_sha256 is not None and str(expected_sha256).strip():
@@ -579,17 +595,21 @@ class PipelineRunner:
             model_id = self._resolve_review_model(settings)
             out["model"] = model_id
 
-            # ── Live path: dual text + json_schema (coverage without peer edits)
+            # ── Live path: credit-aware dual text + json_schema
             if reviewer_agent is None:
-                from services.review_llm import dual_review_code
+                from services.review_llm import routed_dual_review
 
                 try:
-                    dual = await dual_review_code(
+                    dual = await routed_dual_review(
                         code_for_llm,
                         context=base_hint,
-                        model=model_id,
                         max_tokens=int(settings.review_response_max_tokens),
                         timeout_ms=int(settings.review_call_timeout_ms),
+                        db=db,
+                        policy=getattr(settings, "routing_policy", "CREDIT_FIRST"),
+                        allow_external=_effective_allow_external(
+                            settings, context=base_hint
+                        ),
                     )
                 except Exception as exc:
                     out["feedback"] = (
@@ -606,6 +626,10 @@ class PipelineRunner:
                 out["runtime_base_url"] = dual.runtime_base_url
                 out["verdict_source"] = dual.reconcile_note or None
                 out["tokens_source"] = dual.tokens_source
+                out["provider"] = dual.provider
+                out["routing_policy"] = dual.routing_policy
+                out["route_attempts"] = list(dual.route_attempts or [])
+                out["deferred"] = bool(dual.deferred)
                 if dual.tokens_input is not None:
                     out["tokens_input"] = dual.tokens_input
                 if dual.tokens_output is not None:

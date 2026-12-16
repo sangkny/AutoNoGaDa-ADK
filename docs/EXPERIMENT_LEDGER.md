@@ -63,3 +63,67 @@ Provenance fields recorded: `runtime_commit`, `runtime_base_urls`, `tokens_sourc
 ### Limitation note
 
 Early dual run (before PASS=dual_agree + prompt policy) hit coverage 0.906 with FA=2. That configuration was **rejected**; indefinite prompt tuning stopped once FA=0 and coverage ≥0.90 were jointly achieved on two controlled repeats.
+
+## E-2026-12-16c — Credit-aware multi-provider platform (feature branch)
+
+| Item | Value |
+|------|-------|
+| Branch | `feat/credit-aware-multi-provider` (from PR #2 `137af1e`) |
+| Providers reused | shared-libraries `LocalProvider` / `OpenAIProvider` / `GoogleProvider` (`efa81f0`) |
+| Policies | `LOCAL_ONLY` · `CREDIT_FIRST` (dev default) · `QUALITY_FIRST` · `CONSENSUS` |
+| Persistence | `adk_provider_status` · `adk_deferred_llm_jobs` (alembic `adk011`) |
+| Paid spend | Blocked by default; no auto purchase / top-up |
+| Local fallback | Gemma 4 **E4B** only |
+| Contract | `docs/API-CONTRACT-LLM-PLATFORM.md` (additive; SVG contract backward compatible) |
+| Benchmark script | `scripts/run_multi_provider_benchmark.py` + held-out pack |
+
+Comparative live scores are written only when executed against configured keys; missing balances stay null.
+
+### Live comparative evidence (CREDIT_FIRST, external off)
+
+Artifact: `docs/benchmarks/multi_provider_latest.json`
+
+| Pack | decision_coverage | FA | Notes |
+|------|------------------:|---:|-------|
+| frozen_v1 (32) | **1.0** | **0** | All routed to `local` / `google/gemma-4-e4b` |
+| heldout_v1 (5) | measured in artifact | 0 on decisive | Independent cases; one UNAVAILABLE recorded honestly |
+
+Discovery: local credential_ok; openai/google unconfigured → `credit_balance=null` (not fabricated). A4B filtered from local model list.
+
+## E-2026-12-16d — PR #2 merged + consumer v1
+
+| Item | Value |
+|------|-------|
+| PR #2 | **Merged** into `main` as `5011d94` (contains reviewed head `137af1e`) |
+| Feature branch | `feat/credit-aware-multi-provider` rebased on `main` |
+| Consumer contract | `docs/API-CONTRACT-SVG-LLM-CONSUMER-v1.md` · `GET /api/v1/llm/v1/status` |
+| balance_source | `LOCAL_UNLIMITED` \| `PROVIDER_API` \| `OPERATOR_ALLOWANCE` \| `UNKNOWN` \| `MANUAL_CHECK_REQUIRED` |
+| Rule | UNKNOWN / MANUAL_CHECK_REQUIRED ≠ free availability |
+
+## E-2026-12-16e — Owner `.env` integration
+
+| Item | Value |
+|------|-------|
+| Bootstrap | `services/llm_platform/env_bootstrap.py` — GOOGLE↔GEMINI alias, LOCAL_LLM_*→LOCAL_* |
+| CREDIT_FIRST | Confirmed commercial before local; UNKNOWN blocked by default |
+| CSE | Separate daily limit / spend cap (`cse_quota.py`) |
+| E4B/A4B | Resource gate + concurrency=1; no auto A4B under pressure |
+| Idempotency | `Idempotency-Key` on `/pipeline/review` and `/correct` |
+| Classification | `docs/ENV-INTEGRATION-STATUS.md` · `GET /api/v1/llm/v1/env-status` |
+| Example | `.env.example` (no credentials) |
+| A4B benchmark | **NOT_RUN** (gated; AUTO_LOAD_HEAVY=false) |
+| Gemini probe | **OK** `credential_ok=true` model=`gemini-2.5-flash` `balance_source=MANUAL_CHECK_REQUIRED` (≠ free); no chat/paid spend; secrets not logged |
+| Unit tests | `test_env_integration` 13 · `test_llm_platform`+dual regressions 23 — Docker `autonogada-api-dev` |
+
+## E-2026-12-16f — PR #4 pre-merge acceptance
+
+| Item | Value |
+|------|-------|
+| Contracts | ADK bridges `llm.contracts` v0.1.0 (`257562e` tip; pin `efa81f0`) |
+| P0 pytest | **52 passed** (p0 + env + platform + dual + correct) |
+| Gemini Flash/Pro bench | **NOT_RUN** — `unknown_credit_blocked` (no FREE_ALLOWANCE) |
+| A4B vs E4B | **RUN** held-out @1024 tok (already-loaded); free VRAM ~0.7GiB blocks new load |
+| Process restart | **NOT_RUN** (keep services up); concurrent resume unit PASS |
+| LM Studio context env | **UNUSED** — not claimed effective |
+| XPN-001 | `docs/XPN-001-PR4-SVG-PCT.md` |
+| Artifact | `docs/benchmarks/pr4_acceptance_latest.json` · `docs/PR4-PREMERGE-ACCEPTANCE.md` |

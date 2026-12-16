@@ -1,0 +1,75 @@
+# SVG-Project-Completion — LLM verification consumer contract (v1)
+
+**API version:** `v1`  
+**ADK floor:** `main` includes merged PR #2 (`137af1e` dual E4B review) + `feat/credit-aware-multi-provider`  
+**shared-libraries:** `efa81f0` pin · `llm.contracts` v0.1.0 adopted in ADK discovery/errors  
+**XPN-001:** `docs/XPN-001-PR4-SVG-PCT.md` (SVG-PCT notify; no auto-merge)  
+**Acceptance:** `docs/PR4-PREMERGE-ACCEPTANCE.md`  
+
+**Base URL (dev):** `http://localhost:8002` → container `:8000`
+
+## Endpoints (versioned)
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| `GET` | `/api/v1/llm/v1/status` | Provider status + discovery (SSOT) |
+| `GET` | `/api/v1/llm/providers` | Alias of `/v1/status` |
+| `GET` | `/api/v1/llm/discovery/live` | Probe-only snapshot |
+| `GET` | `/api/v1/llm/deferred` | Deferred jobs |
+| `POST` | `/api/v1/llm/deferred/resume` | Resume due jobs |
+| `POST` | `/api/v1/pipeline/review` | Fail-closed dual review |
+| `POST` | `/api/v1/pipeline/correct` | Bounded correction |
+
+Auth: Bearer via `POST /api/v1/auth/token`.
+
+## `/api/v1/llm/v1/status` fields
+
+| Field | Rule |
+|-------|------|
+| `api_version` | `"v1"` |
+| `credentials_present` | Booleans only — **never** secret values |
+| `providers[].status` | `available` \| `cooldown` \| `blocked` \| `unknown` |
+| `providers[].selected_model` | Concrete model id (E4B / gpt-… / gemini-…) |
+| `providers[].next_retry_at` | ISO timestamp or **null** (never invented) |
+| `providers[].reset_source` | `retry_after_header` \| `circuit_breaker_default` \| `operator_allowance` \| `probe` \| `none` |
+| `providers[].balance_source` | `LOCAL_UNLIMITED` \| `PROVIDER_API` \| `OPERATOR_ALLOWANCE` \| `UNKNOWN` \| `MANUAL_CHECK_REQUIRED` |
+| `providers[].credit_balance` | Numeric **only** when `balance_source=PROVIDER_API`; else null |
+| `providers[].blocked_reason` | `temporary_rate_limit` \| `daily_quota_exhausted` \| `spend_cap_reached` \| `credit_exhausted` \| `authentication_error` \| `service_outage` \| … |
+| `providers[].unknown_balance_is_not_free` | `true` when balance is UNKNOWN / MANUAL_CHECK_REQUIRED |
+
+**Hard rule:** `UNKNOWN` or `MANUAL_CHECK_REQUIRED` is **not** proof of free credits.
+
+## Routing policies
+
+`ADK_ROUTING_POLICY`: `LOCAL_ONLY` \| `CREDIT_FIRST` (dev default) \| `QUALITY_FIRST` \| `CONSENSUS`
+
+`CREDIT_FIRST`: prefer **confirmed** commercial capacity (`OPERATOR_ALLOWANCE` / `PROVIDER_API` with remaining) before local E4B. `UNKNOWN` / `MANUAL_CHECK_REQUIRED` is not free. See `docs/ENV-INTEGRATION-STATUS.md` and `GET /api/v1/llm/v1/env-status`.
+
+External review requires `ADK_REVIEW_ALLOW_EXTERNAL=1`. Confidential/clinical data must not leave local without authorization.
+
+## Review response (backward compatible with PR #2)
+
+Additive fields: `provider`, `routing_policy`, `route_attempts`, `deferred`, `tokens_source`, `verdict_source`.
+
+Fail-closed, SHA binding (`code_sha256` / `artifact_hash`), and dual text/`json_schema` reconcile remain mandatory.
+
+Local fallback model: **`google/gemma-4-e4b` only** (A4B never auto-loaded).
+
+## Operator controls (no purchase)
+
+```
+ADK_ROUTING_POLICY=CREDIT_FIRST
+ADK_REVIEW_ALLOW_EXTERNAL=0
+ADK_OPENAI_FREE_ALLOWANCE=…          # optional operator-declared units
+ADK_OPENAI_SPEND_CAP_USD=…           # optional
+ADK_OPENAI_ALLOW_PAID=0
+ADK_GOOGLE_ALLOW_PAID=0
+```
+
+No automatic purchases or top-ups.
+
+## Related docs
+
+- `docs/API-CONTRACT-SVG-VERIFICATION.md` — review/correct surface  
+- `docs/API-CONTRACT-LLM-PLATFORM.md` — platform design notes  
+- `docs/SVG-COMPLETION-MIGRATION.md` — migration checklist  

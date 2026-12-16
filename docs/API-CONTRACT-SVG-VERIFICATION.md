@@ -3,7 +3,8 @@
 **Status:** STABLE for consumers · **ADK tip floor:** PR #2 `feat/review-correction-workflow`  
 **Auth:** Bearer token (existing `/api/v1/auth/token`); no credential changes in this revision.  
 **Models:** Local LM Studio only (`LOCAL_BASE_URL` port **1234** SSOT).  
-**Review/correct model:** `google/gemma-4-e4b` only (A4B / 26B rejected on this path).  
+**Review/correct model (local fallback):** `google/gemma-4-e4b` (A4B / 26B never auto-loaded).  
+**Routing (additive):** `ADK_ROUTING_POLICY` default `CREDIT_FIRST` — see `docs/API-CONTRACT-LLM-PLATFORM.md`.  
 **Runtime peer:** shared-libraries **`efa81f0`** (compose mount; no peer edits).
 
 ## Purpose
@@ -61,7 +62,10 @@ Base URL (dev compose): `http://localhost:8002` → container `:8000`.
 | `expected_sha256` (request) | Optional; mismatch → fail-closed before LLM |
 | `tokens_source` | `"provider"` when LM Studio usage is present; else `"estimated"` — never invent zeros |
 | `verdict_source` | `dual_agree` \| `text_only` \| `json_schema_only` \| `dual_conflict` \| `agent_mock` |
-| `runtime_base_url` | Actual LM Studio base used for the call (provenance) |
+| `runtime_base_url` | Actual LM Studio base or provider provenance string |
+| `provider` | Additive: `local` \| `openai` \| `google` (default local) |
+| `routing_policy` | Additive: `LOCAL_ONLY` \| `CREDIT_FIRST` \| `QUALITY_FIRST` \| `CONSENSUS` |
+| `deferred` | Additive: true when queued awaiting provider recovery |
 | `latency_ms` / `tokens_*` | Measured values; consumers must not invent `0` when absent |
 | `ontology_*` | Informational only — must not alone decide `passed` |
 
