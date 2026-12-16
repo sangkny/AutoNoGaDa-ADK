@@ -7,6 +7,12 @@ from typing import Any
 
 from llm.base import LLMRequest, LLMResponse, Message, ModelRole
 from services.llm_platform.policies import LOCAL_E4B_MODEL
+from services.llm_platform.resource_gate import (
+    decide_local_model,
+    e4b_model,
+    get_local_semaphore,
+    is_a4b,
+)
 
 log = logging.getLogger("services.llm_platform.chat_adapter")
 
@@ -30,7 +36,7 @@ def _build_provider(name: str) -> Any:
 
 def default_model_for(provider: str, *, role: ModelRole = ModelRole.HEAVY) -> str:
     if provider == "local":
-        return LOCAL_E4B_MODEL
+        return e4b_model() or LOCAL_E4B_MODEL
     p = _build_provider(provider)
     return p.get_model(role)
 
@@ -44,53 +50,66 @@ async def chat_via_provider(
     max_tokens: int = 1024,
     temperature: float = 0.1,
     response_format: dict[str, Any] | None = None,
+    want_heavy: bool = False,
 ) -> ChatOutcome:
-    """Call one shared-libraries provider. Local forces E4B; never A4B."""
+    """Call one shared-libraries provider.
+
+    Local: E4B by default; A4B only when resource gate allows (never under pressure).
+    Single-concurrency semaphore for local calls.
+    """
     if provider == "local":
-        model_id = LOCAL_E4B_MODEL
+        decision = decide_local_model(want_heavy=want_heavy)
+        model_id = decision.model
+        if want_heavy and not decision.use_heavy:
+            log.info("A4B/heavy blocked (%s) → %s", decision.reason, model_id)
     elif not model_id:
         model_id = default_model_for(provider)
 
-    # Guard: never auto-load A4B / 26B
-    if "a4b" in (model_id or "").lower() or "26b" in (model_id or "").lower():
-        log.warning("rejecting A4B/26B model %s → %s", model_id, LOCAL_E4B_MODEL)
-        provider = "local"
-        model_id = LOCAL_E4B_MODEL
+    # Hard guard: never auto-load A4B/26B on non-gated paths
+    if is_a4b(model_id) and provider == "local" and not want_heavy:
+        safe = e4b_model() or LOCAL_E4B_MODEL
+        log.warning("rejecting A4B/26B model %s → %s", model_id, safe)
+        model_id = safe
+    elif is_a4b(model_id) and provider != "local":
+        # Commercial providers must not receive local A4B ids
+        model_id = default_model_for(provider)
 
-    p = _build_provider(provider)
-    meta: dict[str, Any] = {"model_id": model_id}
-    if response_format is not None:
-        # LocalProvider OpenAI client may accept response_format via kwargs —
-        # only Local/OpenAI paths currently honor this; others ignore safely.
-        meta["response_format"] = response_format
+    async def _run() -> ChatOutcome:
+        p = _build_provider(provider)
+        meta: dict[str, Any] = {"model_id": model_id}
+        if response_format is not None:
+            meta["response_format"] = response_format
 
-    # Prefer kwargs if LocalProvider supports them; otherwise metadata model_id
-    request = LLMRequest(
-        messages=[
-            Message(role="system", content=system),
-            Message(role="user", content=user),
-        ],
-        role=ModelRole.HEAVY,
-        max_tokens=max_tokens,
-        temperature=temperature,
-        metadata=meta,
-    )
+        request = LLMRequest(
+            messages=[
+                Message(role="system", content=system),
+                Message(role="user", content=user),
+            ],
+            role=ModelRole.HEAVY,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            metadata=meta,
+        )
 
-    # OpenAI / Local: inject response_format into create() when present
-    if provider in {"openai", "local"} and response_format is not None:
-        res = await _chat_with_response_format(p, request, response_format)
-    else:
-        res = await p.chat(request)
+        if provider in {"openai", "local"} and response_format is not None:
+            res = await _chat_with_response_format(p, request, response_format)
+        else:
+            res = await p.chat(request)
 
-    return ChatOutcome(
-        content=res.content or "",
-        model=res.model_used or model_id or "",
-        provider=provider,
-        input_tokens=res.input_tokens or None,
-        output_tokens=res.output_tokens or None,
-        latency_ms=float(res.latency_ms or 0),
-        raw=res,
-    )
+        return ChatOutcome(
+            content=res.content or "",
+            model=res.model_used or model_id or "",
+            provider=provider,
+            input_tokens=res.input_tokens or None,
+            output_tokens=res.output_tokens or None,
+            latency_ms=float(res.latency_ms or 0),
+            raw=res,
+        )
+
+    if provider == "local":
+        async with get_local_semaphore():
+            return await _run()
+    return await _run()
 
 
 async def _chat_with_response_format(

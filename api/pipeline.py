@@ -1,5 +1,5 @@
 """에이전트 파이프라인 — 생성 · 리뷰 · 수정 · 실행."""
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from auth.dependencies import require_role, optional_user
@@ -7,6 +7,7 @@ from auth.policy import policy_require
 from auth.audit import log_with_ontology
 from database import get_db
 from config import get_settings
+from services.llm_platform import idempotency as idem
 from schemas.software import (
     PipelineCorrectRequest,
     PipelineCorrectResponse,
@@ -155,7 +156,17 @@ async def pipeline_review(
     req: PipelineReviewRequest,
     db: AsyncSession = Depends(get_db),
     quota: QuotaContext = Depends(enforce_quota("review")),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ) -> PipelineReviewResponse:
+    body_sha = idem.body_sha256(req.model_dump_json())
+    hit = idem.lookup(idempotency_key, body_sha)
+    if hit.conflict:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Idempotency-Key reused with different body",
+        )
+    if hit.found and hit.response is not None:
+        return PipelineReviewResponse(**hit.response)
     try:
         out = await _runner.review_code(
             req.code,
@@ -165,6 +176,7 @@ async def pipeline_review(
             db=db,
             expected_sha256=req.expected_sha256,
         )
+        idem.store(idempotency_key, body_sha, out)
         return PipelineReviewResponse(**out)
     except Exception as e:
         raise HTTPException(
@@ -204,8 +216,18 @@ async def pipeline_correct(
     req: PipelineCorrectRequest,
     db: AsyncSession = Depends(get_db),
     quota: QuotaContext = Depends(enforce_quota("review")),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ) -> PipelineCorrectResponse:
     """Fail-closed correction loop. Binds each step to code_sha256."""
+    body_sha = idem.body_sha256(req.model_dump_json())
+    hit = idem.lookup(idempotency_key, body_sha)
+    if hit.conflict:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Idempotency-Key reused with different body",
+        )
+    if hit.found and hit.response is not None:
+        return PipelineCorrectResponse(**hit.response)
     try:
         out = await _runner.correct_until_pass(
             req.code,
@@ -216,6 +238,7 @@ async def pipeline_correct(
             db=db,
             expected_sha256=req.expected_sha256,
         )
+        idem.store(idempotency_key, body_sha, out)
         return PipelineCorrectResponse(**out)
     except Exception as e:
         raise HTTPException(

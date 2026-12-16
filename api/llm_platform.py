@@ -135,3 +135,39 @@ async def live_discovery(
             "MANUAL_CHECK_REQUIRED / UNKNOWN is not proof of free availability"
         ),
     }
+
+
+@router.get(
+    "/v1/env-status",
+    summary="Classify owner .env keys (ACTIVE/ALIAS/UNUSED/CONFLICT/NOT_IMPLEMENTED)",
+)
+async def env_status(
+    _: dict = Depends(policy_require("autonogada", "review")),
+) -> dict:
+    """Never returns secret values — names and classification only."""
+    from services.llm_platform.env_bootstrap import bootstrap_llm_env
+
+    result = bootstrap_llm_env()
+    return {
+        "api_version": CONTRACT_API_VERSION,
+        **result.as_dict(),
+    }
+
+
+@router.get(
+    "/v1/cse-status",
+    summary="Google Custom Search quota (separate from Gemini LLM)",
+)
+async def cse_status(
+    _: dict = Depends(policy_require("autonogada", "review")),
+) -> dict:
+    from dataclasses import asdict
+
+    from services.llm_platform.cse_quota import cse_status as _cse
+
+    st = _cse()
+    return {
+        "api_version": CONTRACT_API_VERSION,
+        "cse": asdict(st),
+        "note": "CSE quota is independent of ADK_GOOGLE_* LLM free-allowance counters",
+    }

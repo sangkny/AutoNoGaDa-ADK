@@ -40,6 +40,8 @@ Auth: Bearer via `POST /api/v1/auth/token`.
 
 `ADK_ROUTING_POLICY`: `LOCAL_ONLY` \| `CREDIT_FIRST` (dev default) \| `QUALITY_FIRST` \| `CONSENSUS`
 
+`CREDIT_FIRST`: prefer **confirmed** commercial capacity (`OPERATOR_ALLOWANCE` / `PROVIDER_API` with remaining) before local E4B. `UNKNOWN` / `MANUAL_CHECK_REQUIRED` is not free. See `docs/ENV-INTEGRATION-STATUS.md` and `GET /api/v1/llm/v1/env-status`.
+
 External review requires `ADK_REVIEW_ALLOW_EXTERNAL=1`. Confidential/clinical data must not leave local without authorization.
 
 ## Review response (backward compatible with PR #2)

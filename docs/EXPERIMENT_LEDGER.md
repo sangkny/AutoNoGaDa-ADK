@@ -99,3 +99,18 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | Consumer contract | `docs/API-CONTRACT-SVG-LLM-CONSUMER-v1.md` · `GET /api/v1/llm/v1/status` |
 | balance_source | `LOCAL_UNLIMITED` \| `PROVIDER_API` \| `OPERATOR_ALLOWANCE` \| `UNKNOWN` \| `MANUAL_CHECK_REQUIRED` |
 | Rule | UNKNOWN / MANUAL_CHECK_REQUIRED ≠ free availability |
+
+## E-2026-12-16e — Owner `.env` integration
+
+| Item | Value |
+|------|-------|
+| Bootstrap | `services/llm_platform/env_bootstrap.py` — GOOGLE↔GEMINI alias, LOCAL_LLM_*→LOCAL_* |
+| CREDIT_FIRST | Confirmed commercial before local; UNKNOWN blocked by default |
+| CSE | Separate daily limit / spend cap (`cse_quota.py`) |
+| E4B/A4B | Resource gate + concurrency=1; no auto A4B under pressure |
+| Idempotency | `Idempotency-Key` on `/pipeline/review` and `/correct` |
+| Classification | `docs/ENV-INTEGRATION-STATUS.md` · `GET /api/v1/llm/v1/env-status` |
+| Example | `.env.example` (no credentials) |
+| A4B benchmark | **NOT_RUN** (gated; AUTO_LOAD_HEAVY=false) |
+| Gemini probe | **OK** `credential_ok=true` model=`gemini-2.5-flash` `balance_source=MANUAL_CHECK_REQUIRED` (≠ free); no chat/paid spend; secrets not logged |
+| Unit tests | `test_env_integration` 13 · `test_llm_platform`+dual regressions 23 — Docker `autonogada-api-dev` |

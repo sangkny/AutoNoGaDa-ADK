@@ -34,6 +34,18 @@ if TYPE_CHECKING:
 
 log = logging.getLogger("services.pipeline_runner")
 
+_CONFIDENTIAL_MARKERS = ("confidential", "clinical", "phi", "hipaa", "ehr")
+
+
+def _effective_allow_external(settings: Any, *, context: str | None = None) -> bool:
+    """External providers require review_allow_external; confidential needs extra flag."""
+    if not bool(getattr(settings, "review_allow_external", False)):
+        return False
+    ctx = (context or "").lower()
+    if any(m in ctx for m in _CONFIDENTIAL_MARKERS):
+        return bool(getattr(settings, "confidential_external_allowed", False))
+    return True
+
 
 class PipelineRunner:
     """생성(generate) · 리뷰(review) · 수정(fix)."""
@@ -595,8 +607,8 @@ class PipelineRunner:
                         timeout_ms=int(settings.review_call_timeout_ms),
                         db=db,
                         policy=getattr(settings, "routing_policy", "CREDIT_FIRST"),
-                        allow_external=bool(
-                            getattr(settings, "review_allow_external", False)
+                        allow_external=_effective_allow_external(
+                            settings, context=base_hint
                         ),
                     )
                 except Exception as exc:

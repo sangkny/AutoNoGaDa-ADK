@@ -9,6 +9,10 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.llm_platform.chat_adapter import ChatOutcome, chat_via_provider
+from services.llm_platform.credit_policy import (
+    commercial_allowed,
+    has_confirmed_commercial_capacity,
+)
 from services.llm_platform.discovery import discover_all, discovery_as_dict
 from services.llm_platform.errors import ClassifiedError, classify_provider_error
 from services.llm_platform.policies import (
@@ -18,6 +22,7 @@ from services.llm_platform.policies import (
     RoutingPolicy,
     SUPPORTED_REVIEW_PROVIDERS,
 )
+from services.llm_platform.resource_gate import decide_local_model, e4b_model
 from services.llm_platform import status_store
 
 log = logging.getLogger("services.llm_platform.router")
@@ -72,6 +77,7 @@ class CreditAwareRouter:
             rows = {r.provider: r for r in await status_store.list_statuses(db)}
 
         available: list[str] = []
+        confirmed_commercial: list[str] = []
         for name in SUPPORTED_REVIEW_PROVIDERS:
             if name != "local" and not self.allow_external:
                 continue
@@ -86,28 +92,48 @@ class CreditAwareRouter:
                     continue
                 if not status_store.is_available(row):
                     continue
+                ok, reason = commercial_allowed(row, provider=name)
+                if not ok:
+                    log.info("skip provider=%s reason=%s", name, reason)
+                    continue
+                if has_confirmed_commercial_capacity(row):
+                    confirmed_commercial.append(name)
             elif name != "local" and row is None:
                 # Not discovered — skip external until probed
                 continue
             available.append(name)
 
         if "local" not in available and self.policy != RoutingPolicy.LOCAL_ONLY:
-            # Always keep local E4B as last-resort candidate when not LOCAL_ONLY-blocked
+            # Always keep local E4B as last-resort candidate
             available.append("local")
         if self.policy == RoutingPolicy.LOCAL_ONLY:
             available = ["local"]
+            confirmed_commercial = []
 
-        ranked = self._rank(available)
+        ranked = self._rank(available, confirmed_commercial=confirmed_commercial)
+        local_model = e4b_model()
+        # Review path never auto-selects A4B; resource gate only for explicit heavy
+        _ = decide_local_model(want_heavy=False)
         return [
             RouteCandidate(
                 provider=p,
-                model=LOCAL_E4B_MODEL if p == "local" else self._default_model(p),
-                reason=self.policy.value,
+                model=local_model if p == "local" else self._default_model(p),
+                reason=(
+                    f"{self.policy.value}:confirmed_commercial"
+                    if p in confirmed_commercial
+                    else self.policy.value
+                ),
             )
             for p in ranked
         ]
 
-    def _rank(self, providers: list[str]) -> list[str]:
+    def _rank(
+        self,
+        providers: list[str],
+        *,
+        confirmed_commercial: list[str] | None = None,
+    ) -> list[str]:
+        confirmed = set(confirmed_commercial or [])
         if self.policy == RoutingPolicy.QUALITY_FIRST:
             return sorted(
                 providers,
@@ -115,11 +141,16 @@ class CreditAwareRouter:
                 reverse=True,
             )
         if self.policy in {RoutingPolicy.CREDIT_FIRST, RoutingPolicy.CONSENSUS}:
-            return sorted(
-                providers,
-                key=lambda p: PROVIDER_CREDIT_PRIORITY.get(p, 0),
-                reverse=True,
-            )
+            # Prefer confirmed authorized commercial capacity BEFORE local fallback.
+            # Without confirmed capacity, keep local-first free path.
+            def _credit_key(p: str) -> tuple[int, int]:
+                if p in confirmed:
+                    return (2, PROVIDER_CREDIT_PRIORITY.get(p, 0))
+                if p == "local":
+                    return (1, PROVIDER_CREDIT_PRIORITY.get(p, 0))
+                return (0, PROVIDER_CREDIT_PRIORITY.get(p, 0))
+
+            return sorted(providers, key=_credit_key, reverse=True)
         return ["local"] if "local" in providers else providers
 
     @staticmethod

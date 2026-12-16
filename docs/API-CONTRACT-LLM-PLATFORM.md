@@ -21,7 +21,7 @@
 | Policy | Behavior |
 |--------|----------|
 | `LOCAL_ONLY` | LM Studio E4B only |
-| `CREDIT_FIRST` | Prefer free/local, then providers with remaining **operator-declared** free allowance |
+| `CREDIT_FIRST` | Prefer **confirmed** commercial capacity (`OPERATOR_ALLOWANCE` / `PROVIDER_API` with remaining) before local E4B; without confirmed capacity, local-first. `UNKNOWN` ≠ free |
 | `QUALITY_FIRST` | Prefer higher-quality configured providers when allowance permits, else local |
 | `CONSENSUS` | Parallel calls to up to two available providers; first success by credit rank |
 
@@ -34,6 +34,8 @@ Env: `ADK_ROUTING_POLICY` (default `CREDIT_FIRST`).
 | `GET` | `/api/v1/llm/v1/status` | Versioned SSOT status for SVG consumers |
 | `GET` | `/api/v1/llm/providers` | Alias of `/v1/status` |
 | `GET` | `/api/v1/llm/discovery/live` | Probe-only snapshot |
+| `GET` | `/api/v1/llm/v1/env-status` | Owner `.env` key classification (no secrets) |
+| `GET` | `/api/v1/llm/v1/cse-status` | Google CSE quota (separate from Gemini) |
 | `GET` | `/api/v1/llm/deferred` | Deferred jobs |
 | `POST` | `/api/v1/llm/deferred/resume` | Resume due jobs |
 
@@ -60,21 +62,37 @@ Existing fields unchanged. Additive:
 
 ## Operator env (no purchase)
 
+See `.env.example`. Key points:
+
 ```
 ADK_ROUTING_POLICY=CREDIT_FIRST
 ADK_REVIEW_ALLOW_EXTERNAL=0
+ADK_REQUIRE_CONFIRMED_CREDIT=true
+ADK_ALLOW_UNKNOWN_CREDIT=false
+ADK_AUTO_TOPUP_ENABLED=false
 ADK_OPENAI_FREE_ALLOWANCE=50
-ADK_OPENAI_FREE_ALLOWANCE_UNIT=requests
 ADK_GOOGLE_FREE_ALLOWANCE=50
 ADK_OPENAI_ALLOW_PAID=0
 ADK_GOOGLE_ALLOW_PAID=0
-OPENAI_API_KEY=...
+# GOOGLE_API_KEY ↔ GEMINI_API_KEY aliases (must match if both set)
 GOOGLE_API_KEY=...
+GEMINI_API_KEY=...
+# CSE separate from Gemini
+GOOGLE_SEARCH_API_KEY=...
+GOOGLE_SEARCH_ENGINE_ID=...
+ADK_GOOGLE_CSE_DAILY_LIMIT=100
+ADK_GOOGLE_CSE_SPEND_CAP_USD=0
+LOCAL_LLM_AUTO_LOAD_HEAVY=false
+LOCAL_LLM_MAX_CONCURRENT=1
 ```
+
+Bootstrap (`services/llm_platform/env_bootstrap.py`) loads `.env`, resolves aliases, forces `ADK_AUTO_TOPUP_ENABLED=false` / `ADK_LOG_API_KEYS=false`, and classifies every owner key as `ACTIVE` \| `ALIAS` \| `UNUSED` \| `CONFLICT` \| `NOT_IMPLEMENTED`.
 
 ## Non-goals
 
 - Duplicating shared-libraries provider stacks  
 - Forced consumer migration off PR #2 contract  
-- Auto-loading Gemma 4 A4B  
+- Auto-loading Gemma 4 A4B under memory pressure  
 - Inventing wallet balances or reset clocks  
+- Committing or logging API key values  
+

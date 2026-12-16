@@ -60,12 +60,30 @@ def _env_float(name: str) -> float | None:
         return None
 
 
+def _google_api_key_present() -> bool:
+    """GOOGLE_API_KEY or GEMINI_API_KEY (alias). Never returns values."""
+    return bool(
+        (os.getenv("GOOGLE_API_KEY") or "").strip()
+        or (os.getenv("GEMINI_API_KEY") or "").strip()
+    )
+
+
 def credential_presence() -> dict[str, bool]:
     """Inspect whether secrets are configured — never return secret values."""
     return {
         "OPENAI_API_KEY": bool((os.getenv("OPENAI_API_KEY") or "").strip()),
         "GOOGLE_API_KEY": bool((os.getenv("GOOGLE_API_KEY") or "").strip()),
-        "LOCAL_BASE_URL": bool((os.getenv("LOCAL_BASE_URL") or "").strip()),
+        "GEMINI_API_KEY": bool((os.getenv("GEMINI_API_KEY") or "").strip()),
+        "GOOGLE_OR_GEMINI_RESOLVED": _google_api_key_present(),
+        "GOOGLE_SEARCH_API_KEY": bool(
+            (os.getenv("GOOGLE_SEARCH_API_KEY") or "").strip()
+        ),
+        "GOOGLE_SEARCH_ENGINE_ID": bool(
+            (os.getenv("GOOGLE_SEARCH_ENGINE_ID") or "").strip()
+        ),
+        "LOCAL_BASE_URL": bool(
+            (os.getenv("LOCAL_BASE_URL") or os.getenv("LOCAL_LLM_BASE_URL") or "").strip()
+        ),
         "ANTHROPIC_API_KEY": bool((os.getenv("ANTHROPIC_API_KEY") or "").strip()),
         "AZURE_OPENAI_API_KEY": bool((os.getenv("AZURE_OPENAI_API_KEY") or "").strip()),
     }
@@ -236,7 +254,8 @@ def discover_openai() -> ProviderDiscovery:
 
 
 def discover_google() -> ProviderDiscovery:
-    key = (os.getenv("GOOGLE_API_KEY") or "").strip()
+    # Prefer GOOGLE_API_KEY; GEMINI_API_KEY is an alias (resolved at bootstrap)
+    key = (os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY") or "").strip()
     allowance, unit = authorized_free_allowance("google")
     spend_cap = operator_spend_cap("google")
     present = bool(key)
@@ -257,7 +276,7 @@ def discover_google() -> ProviderDiscovery:
             balance_source=src,
             billing_restricted=paid_spend_blocked("google"),
             spend_cap_usd=spend_cap,
-            probe_error="GOOGLE_API_KEY not set",
+            probe_error="GOOGLE_API_KEY/GEMINI_API_KEY not set",
         )
     try:
         from llm.providers.google_provider import GoogleProvider

@@ -23,10 +23,12 @@ PROVIDER_QUALITY: dict[str, int] = {
     "local": 40,
 }
 
-# Cost rank for CREDIT_FIRST (higher = cheaper / prefer first). Local is free.
+# Base cost rank for CREDIT_FIRST. Router elevates confirmed commercial
+# (OPERATOR_ALLOWANCE / PROVIDER_API with remaining) above local; otherwise
+# local stays preferred free fallback. Never treat UNKNOWN as free.
 PROVIDER_CREDIT_PRIORITY: dict[str, int] = {
     "local": 100,
-    "google": 70,  # often has free tier when key present
+    "google": 70,
     "openai": 50,
     "azure": 40,
     "anthropic": 30,

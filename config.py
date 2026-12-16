@@ -147,7 +147,8 @@ class Settings(BaseSettings):
         ),
         description=(
             "LOCAL_ONLY | CREDIT_FIRST | QUALITY_FIRST | CONSENSUS. "
-            "Development default CREDIT_FIRST (local free first; no auto-purchase)."
+            "CREDIT_FIRST prefers confirmed commercial capacity, then local E4B. "
+            "No auto-purchase."
         ),
     )
     review_allow_external: bool = Field(
@@ -159,6 +160,150 @@ class Settings(BaseSettings):
         description=(
             "When true, review may use OpenAI/Gemini under policy + free allowance. "
             "Default false — confidential/clinical must not leave local without auth."
+        ),
+    )
+    openai_allow_paid: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("ADK_OPENAI_ALLOW_PAID", "openai_allow_paid"),
+    )
+    google_allow_paid: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("ADK_GOOGLE_ALLOW_PAID", "google_allow_paid"),
+    )
+    auto_recovery_enabled: bool = Field(
+        default=True,
+        validation_alias=AliasChoices(
+            "ADK_AUTO_RECOVERY_ENABLED",
+            "auto_recovery_enabled",
+        ),
+    )
+    max_retries: int = Field(
+        default=2,
+        ge=0,
+        le=5,
+        validation_alias=AliasChoices("ADK_MAX_RETRIES", "max_retries"),
+    )
+    recovery_check_interval_seconds: int = Field(
+        default=60,
+        ge=5,
+        validation_alias=AliasChoices(
+            "ADK_RECOVERY_CHECK_INTERVAL_SECONDS",
+            "recovery_check_interval_seconds",
+        ),
+    )
+    require_confirmed_credit: bool = Field(
+        default=True,
+        validation_alias=AliasChoices(
+            "ADK_REQUIRE_CONFIRMED_CREDIT",
+            "require_confirmed_credit",
+        ),
+        description="Block commercial use when balance_source is UNKNOWN/MANUAL_CHECK.",
+    )
+    allow_unknown_credit: bool = Field(
+        default=False,
+        validation_alias=AliasChoices(
+            "ADK_ALLOW_UNKNOWN_CREDIT",
+            "allow_unknown_credit",
+        ),
+    )
+    auto_topup_enabled: bool = Field(
+        default=False,
+        validation_alias=AliasChoices(
+            "ADK_AUTO_TOPUP_ENABLED",
+            "auto_topup_enabled",
+        ),
+        description="Always forced false at bootstrap — no auto purchase.",
+    )
+    max_unapproved_spend_usd: float = Field(
+        default=0.0,
+        ge=0.0,
+        validation_alias=AliasChoices(
+            "ADK_MAX_UNAPPROVED_SPEND_USD",
+            "max_unapproved_spend_usd",
+        ),
+    )
+    idempotency_enabled: bool = Field(
+        default=True,
+        validation_alias=AliasChoices(
+            "ADK_IDEMPOTENCY_ENABLED",
+            "idempotency_enabled",
+        ),
+    )
+    confidential_external_allowed: bool = Field(
+        default=False,
+        validation_alias=AliasChoices(
+            "ADK_CONFIDENTIAL_EXTERNAL_ALLOWED",
+            "confidential_external_allowed",
+        ),
+    )
+    log_api_keys: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("ADK_LOG_API_KEYS", "log_api_keys"),
+    )
+    log_sensitive_payloads: bool = Field(
+        default=False,
+        validation_alias=AliasChoices(
+            "ADK_LOG_SENSITIVE_PAYLOADS",
+            "log_sensitive_payloads",
+        ),
+    )
+    # Google Custom Search — separate from Gemini LLM quota
+    google_search_api_key: str = Field(
+        default="",
+        validation_alias=AliasChoices(
+            "GOOGLE_SEARCH_API_KEY",
+            "google_search_api_key",
+        ),
+        description="CSE key — never logged; separate quota from Gemini.",
+    )
+    google_search_engine_id: str = Field(
+        default="",
+        validation_alias=AliasChoices(
+            "GOOGLE_SEARCH_ENGINE_ID",
+            "google_search_engine_id",
+        ),
+    )
+    google_cse_daily_limit: int = Field(
+        default=100,
+        ge=0,
+        validation_alias=AliasChoices(
+            "ADK_GOOGLE_CSE_DAILY_LIMIT",
+            "GOOGLE_CSE_DAILY_LIMIT",
+            "google_cse_daily_limit",
+        ),
+    )
+    google_cse_spend_cap_usd: float = Field(
+        default=0.0,
+        ge=0.0,
+        validation_alias=AliasChoices(
+            "ADK_GOOGLE_CSE_SPEND_CAP_USD",
+            "google_cse_spend_cap_usd",
+        ),
+        description="Paid CSE ceiling; 0 = free-tier only.",
+    )
+    # Local E4B / A4B resource gates (A4B never auto-loads under memory pressure)
+    local_llm_enable_heavy: bool = Field(
+        default=False,
+        validation_alias=AliasChoices(
+            "LOCAL_LLM_ENABLE_HEAVY",
+            "local_llm_enable_heavy",
+        ),
+    )
+    local_llm_auto_load_heavy: bool = Field(
+        default=False,
+        validation_alias=AliasChoices(
+            "LOCAL_LLM_AUTO_LOAD_HEAVY",
+            "local_llm_auto_load_heavy",
+        ),
+        description="Must remain false under memory pressure — no automatic A4B.",
+    )
+    local_llm_max_concurrent: int = Field(
+        default=1,
+        ge=1,
+        le=4,
+        validation_alias=AliasChoices(
+            "LOCAL_LLM_MAX_CONCURRENT",
+            "local_llm_max_concurrent",
         ),
     )
 
