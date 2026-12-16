@@ -76,22 +76,66 @@ class Settings(BaseSettings):
         ),
         description=(
             "Max tokens for POST /pipeline/review LLM completions. "
-            "Applied via LLMClient.chat wrapper (no os.environ writes). "
-            "Also the env name ReviewerAgent reads if set by the operator."
+            "Applied via dual LM Studio caller and ReviewerAgent chat wrapper. "
+            "E4B needs ≥512 so reasoning does not consume the whole budget."
         ),
     )
+    review_call_timeout_ms: int = Field(
+        default=90_000,
+        ge=5_000,
+        validation_alias=AliasChoices(
+            "ADK_REVIEW_CALL_TIMEOUT_MS",
+            "review_call_timeout_ms",
+        ),
+        description="Per-call deadline for each review LM Studio request (ms).",
+    )
     review_model: str = Field(
-        default="",
+        default="google/gemma-4-e4b",
         validation_alias=AliasChoices(
             "ADK_REVIEW_MODEL",
             "REVIEW_MODEL",
             "review_model",
         ),
         description=(
-            "Optional exact LM Studio model id for /pipeline/review only. "
-            "Empty = provider HEAVY (LOCAL_HEAVY_MODEL). Never overrides "
-            "other agents' roles."
+            "Exact LM Studio model id for /pipeline/review and /correct. "
+            "Default google/gemma-4-e4b (E4B only — A4B forbidden on this path)."
         ),
+    )
+    correct_max_latency_ms: int = Field(
+        default=180_000,
+        ge=5_000,
+        validation_alias=AliasChoices(
+            "ADK_CORRECT_MAX_LATENCY_MS",
+            "correct_max_latency_ms",
+        ),
+        description="Wall-clock budget for POST /pipeline/correct (ms).",
+    )
+    correct_max_tokens_estimated: int = Field(
+        default=50_000,
+        ge=1_000,
+        validation_alias=AliasChoices(
+            "ADK_CORRECT_MAX_TOKENS",
+            "correct_max_tokens_estimated",
+        ),
+        description="Legacy cumulative token budget (reviewer+fixer combined).",
+    )
+    correct_max_reviewer_tokens: int = Field(
+        default=30_000,
+        ge=500,
+        validation_alias=AliasChoices(
+            "ADK_CORRECT_MAX_REVIEWER_TOKENS",
+            "correct_max_reviewer_tokens",
+        ),
+        description="Cumulative reviewer token budget inside /correct.",
+    )
+    correct_max_fixer_tokens: int = Field(
+        default=20_000,
+        ge=500,
+        validation_alias=AliasChoices(
+            "ADK_CORRECT_MAX_FIXER_TOKENS",
+            "correct_max_fixer_tokens",
+        ),
+        description="Cumulative fixer token budget inside /correct.",
     )
 
     @property

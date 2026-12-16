@@ -24,8 +24,21 @@ log = logging.getLogger("services.evidence_automation")
 _MAX_CYCLE = 3
 
 
+def normalize_source_for_hash(code: str) -> str:
+    """Normalize newlines and trailing EOF newline before hashing.
+
+    CRLF/CR → LF; strip trailing blank lines; ensure a single trailing ``\\n``
+    when content is non-empty so fenced extracts match file-like sources.
+    """
+    text = (code or "").replace("\r\n", "\n").replace("\r", "\n")
+    if not text.strip():
+        return ""
+    return text.rstrip("\n") + "\n"
+
+
 def code_sha256(code: str) -> str:
-    return hashlib.sha256((code or "").encode("utf-8")).hexdigest()
+    normalized = normalize_source_for_hash(code)
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
 def estimate_tokens(*parts: str) -> int:

@@ -91,6 +91,13 @@ class PipelineReviewRequest(BaseModel):
     code: str = Field(min_length=1, description="리뷰할 소스 코드")
     language: str = Field(default="python")
     context: str | None = Field(default=None, description="추가 리뷰 맥락")
+    expected_sha256: str | None = Field(
+        default=None,
+        description=(
+            "Optional client-side SHA-256 of LF-normalized source; "
+            "mismatch → fail-closed LLM_UNAVAILABLE"
+        ),
+    )
 
 
 class PipelineReviewResponse(BaseModel):
@@ -106,6 +113,31 @@ class PipelineReviewResponse(BaseModel):
     llm_used: bool = Field(default=False, description="True when an LLM completion was obtained")
     model: str | None = Field(default=None, description="Resolved LM Studio / provider model id")
     static_errors: list[str] = Field(default_factory=list)
+    code_sha256: str | None = Field(
+        default=None,
+        description="SHA-256 of the reviewed source (exact code version binding)",
+    )
+    artifact_hash: str | None = Field(
+        default=None,
+        description="Alias of code_sha256 for Completion Toolkit adapters",
+    )
+    latency_ms: int = 0
+    tokens_estimated: int = 0
+    tokens_input: int | None = None
+    tokens_output: int | None = None
+    tokens_source: str | None = Field(
+        default=None,
+        description='Token provenance: "provider" (LM Studio usage) or "estimated"',
+    )
+    sanitize_notes: list[str] = Field(default_factory=list)
+    verdict_source: str | None = Field(
+        default=None,
+        description="dual_agree | text_only | json_schema_only | dual_conflict | agent_mock",
+    )
+    runtime_base_url: str | None = Field(
+        default=None,
+        description="LM Studio base URL used for this review (provenance)",
+    )
 
 
 class PipelineFixRequest(BaseModel):
@@ -117,6 +149,39 @@ class PipelineFixRequest(BaseModel):
 class PipelineFixResponse(BaseModel):
     fixed_code: str | None = None
     error: str | None = None
+
+
+class PipelineCorrectRequest(BaseModel):
+    code: str = Field(min_length=1)
+    language: str = Field(default="python")
+    context: str | None = None
+    max_retries: int = Field(
+        default=2,
+        ge=0,
+        le=3,
+        description="Fix attempts after the first review (bounded)",
+    )
+    expected_sha256: str | None = Field(
+        default=None,
+        description="Optional binding hash checked on the first review",
+    )
+
+
+class PipelineCorrectResponse(BaseModel):
+    success: bool
+    final_code: str
+    final_code_sha256: str
+    initial_code_sha256: str
+    reviews: int = 0
+    fixes: int = 0
+    history: list[dict[str, Any]] = Field(default_factory=list)
+    latency_ms_total: int = 0
+    tokens_estimated_total: int = 0
+    tokens_reviewer_total: int = 0
+    tokens_fixer_total: int = 0
+    stop_reason: str | None = None
+    model: str | None = None
+    last_review: dict[str, Any] | None = None
 
 
 class PipelineEvidenceEvaluateRequest(BaseModel):

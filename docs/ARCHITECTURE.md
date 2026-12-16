@@ -59,7 +59,9 @@ Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 
 ## API surfaces (product)
 
-- Pipeline generate / review / fix with SOFTWARE ontology gates
+- Pipeline generate / review / fix / **correct** (bounded review→fix→re-review) with SOFTWARE ontology gates
+- Fail-closed review: explicit final `VERDICT:` line; `code_sha256` / `artifact_hash` binding; token/latency fields
+- SVG-Project-Completion adapter contract: `API-CONTRACT-SVG-VERIFICATION.md`
 - Monitor + JSON dashboard (`/api/v1/dashboard`)
 - Ontology daily stats (`GET /api/v1/ontology/stats`) — contract: `API-CONTRACT-ONTOLOGY-STATS.md`
 - Ontology evidence list (`GET /api/v1/ontology/evidence`) — DB-backed rows only
@@ -68,6 +70,12 @@ Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 - Health build meta: `version`, `commit_sha`, `build_timestamp`
 - Polyglot validation via optional `code-sandbox` (fail-closed)
 - Git snippets under in-repo `generated/snippets/` only
+
+## Runtime dependency pin
+
+| Peer | Pin | Rule |
+|------|-----|------|
+| `shared-libraries` | **`efa81f0`** | Compose `PYTHONPATH` mount only; **no peer edits** (XPN-001) |
 
 ## Independence rules
 

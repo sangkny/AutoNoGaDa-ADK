@@ -21,7 +21,7 @@ def test_golden_pack_loads() -> None:
     pack = load_golden_pack(PACK)
     assert pack is not None
     assert pack["pack_id"] == "golden_review_labels_v1"
-    assert len(pack["cases"]) >= 4
+    assert len(pack["cases"]) >= 30
 
 
 def test_score_case_mismatch_reasons() -> None:

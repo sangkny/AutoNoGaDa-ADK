@@ -8,6 +8,8 @@ from auth.audit import log_with_ontology
 from database import get_db
 from config import get_settings
 from schemas.software import (
+    PipelineCorrectRequest,
+    PipelineCorrectResponse,
     PipelineEvidenceAccuracyResponse,
     PipelineEvidenceCycleRequest,
     PipelineEvidenceCycleResponse,
@@ -156,7 +158,12 @@ async def pipeline_review(
 ) -> PipelineReviewResponse:
     try:
         out = await _runner.review_code(
-            req.code, req.language, req.context, quota=quota, db=db
+            req.code,
+            req.language,
+            req.context,
+            quota=quota,
+            db=db,
+            expected_sha256=req.expected_sha256,
         )
         return PipelineReviewResponse(**out)
     except Exception as e:
@@ -181,6 +188,35 @@ async def pipeline_fix(
             req.code, req.error_message, req.context, quota=quota, db=db
         )
         return PipelineFixResponse(**out)
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=str(e)[:500],
+        ) from e
+
+
+@router.post(
+    "/correct",
+    response_model=PipelineCorrectResponse,
+    summary="Bounded review→fix→re-review (SVG Completion Toolkit)",
+)
+async def pipeline_correct(
+    req: PipelineCorrectRequest,
+    db: AsyncSession = Depends(get_db),
+    quota: QuotaContext = Depends(enforce_quota("review")),
+) -> PipelineCorrectResponse:
+    """Fail-closed correction loop. Binds each step to code_sha256."""
+    try:
+        out = await _runner.correct_until_pass(
+            req.code,
+            req.language,
+            max_retries=req.max_retries,
+            context=req.context,
+            quota=quota,
+            db=db,
+            expected_sha256=req.expected_sha256,
+        )
+        return PipelineCorrectResponse(**out)
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
