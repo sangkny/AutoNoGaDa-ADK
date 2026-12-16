@@ -1,0 +1,21 @@
+{
+  "total_runs": 0,
+  "workflows": [],
+  "runs": [],
+  "pr4_branch_runs": [],
+  "billing": {
+    "org_actions": "HTTP 404 (not an org / endpoint unavailable)",
+    "user_actions": "HTTP 410 (endpoint moved \u2014 billable minutes not accessible via this API)",
+    "cache_usage": {
+      "full_name": "sangkny/AutoNoGaDa-ADK",
+      "active_caches_size_in_bytes": 0,
+      "active_caches_count": 0
+    }
+  },
+  "local_workflow_stubs": {
+    ".github/workflows/ci.yml": "EMPTY \u2014 CI_DEFERRED; must not publish empty stubs",
+    ".github/workflows/ontology-check.yml": "EMPTY \u2014 CI_DEFERRED; must not publish empty stubs",
+    "committed_on_pr4": false,
+    "note": "AGENTS.md forbids publishing empty .github stubs; Docker pytest is the gate"
+  }
+}

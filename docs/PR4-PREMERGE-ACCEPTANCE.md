@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-16  
 **PR:** https://github.com/sangkny/AutoNoGaDa-ADK/pull/4  
-**Status:** Ready for Owner merge decision  
+**Status:** **MERGED** as `2cfb122` — see `docs/PR4-MERGED.md`  
 
 ## 1. shared-libraries contract adoption
 

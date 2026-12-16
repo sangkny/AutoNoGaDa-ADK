@@ -3,8 +3,9 @@
 **From:** AutoNoGaDa-ADK (ownership: code-platform)  
 **To:** SVG-Project-Completion (SVG-PCT) consumer owners · parent-platform COMPOSITION/gateway contacts  
 **Date:** 2026-12-16  
-**PR:** https://github.com/sangkny/AutoNoGaDa-ADK/pull/4 · tip includes `31778f0` + acceptance follow-ups  
-**Action:** Notification only — **no auto-merge**, **no peer-repo edits**, **no gitlink bump**.
+**PR:** https://github.com/sangkny/AutoNoGaDa-ADK/pull/4 · **MERGED** as `2cfb122` (2026-12-16)  
+**Runtime:** `/health` reports `commit_sha=2cfb122…` · `llm.contracts` v0.1.0  
+**Action:** Notification only — **no peer-repo edits**, **no gitlink bump**. SVG-PCT may consume published contracts on `main`.
 
 ## Intent (one paragraph)
 

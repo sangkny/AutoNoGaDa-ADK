@@ -127,3 +127,14 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | LM Studio context env | **UNUSED** — not claimed effective |
 | XPN-001 | `docs/XPN-001-PR4-SVG-PCT.md` |
 | Artifact | `docs/benchmarks/pr4_acceptance_latest.json` · `docs/PR4-PREMERGE-ACCEPTANCE.md` |
+
+## E-2026-12-16g — PR #4 merged + SVG-PCT notify
+
+| Item | Value |
+|------|-------|
+| Merge | **`2cfb122`** on `main` (PR #4) |
+| Runtime `/health` | `commit_sha=2cfb122…` · healthy · no restart |
+| shared-libraries | pin `efa81f0` · tip `257562e` · contracts **v0.1.0** |
+| Live NOT_RUN preserved | Gemini Flash/Pro inference · process restart · Actions billable minutes N/A |
+| CI audit | `docs/reports/PR4-GITHUB-ACTIONS-AUDIT.md` — **0** workflow runs; empty stubs not published |
+| Consumer | Final contracts published · XPN-001 updated |
