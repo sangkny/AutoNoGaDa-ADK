@@ -114,3 +114,16 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | A4B benchmark | **NOT_RUN** (gated; AUTO_LOAD_HEAVY=false) |
 | Gemini probe | **OK** `credential_ok=true` model=`gemini-2.5-flash` `balance_source=MANUAL_CHECK_REQUIRED` (≠ free); no chat/paid spend; secrets not logged |
 | Unit tests | `test_env_integration` 13 · `test_llm_platform`+dual regressions 23 — Docker `autonogada-api-dev` |
+
+## E-2026-12-16f — PR #4 pre-merge acceptance
+
+| Item | Value |
+|------|-------|
+| Contracts | ADK bridges `llm.contracts` v0.1.0 (`257562e` tip; pin `efa81f0`) |
+| P0 pytest | **52 passed** (p0 + env + platform + dual + correct) |
+| Gemini Flash/Pro bench | **NOT_RUN** — `unknown_credit_blocked` (no FREE_ALLOWANCE) |
+| A4B vs E4B | **RUN** held-out @1024 tok (already-loaded); free VRAM ~0.7GiB blocks new load |
+| Process restart | **NOT_RUN** (keep services up); concurrent resume unit PASS |
+| LM Studio context env | **UNUSED** — not claimed effective |
+| XPN-001 | `docs/XPN-001-PR4-SVG-PCT.md` |
+| Artifact | `docs/benchmarks/pr4_acceptance_latest.json` · `docs/PR4-PREMERGE-ACCEPTANCE.md` |

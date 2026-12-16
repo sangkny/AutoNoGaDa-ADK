@@ -2,7 +2,10 @@
 
 **API version:** `v1`  
 **ADK floor:** `main` includes merged PR #2 (`137af1e` dual E4B review) + `feat/credit-aware-multi-provider`  
-**shared-libraries:** `efa81f0` (OpenAI / Google / Local providers reused)  
+**shared-libraries:** `efa81f0` pin · `llm.contracts` v0.1.0 adopted in ADK discovery/errors  
+**XPN-001:** `docs/XPN-001-PR4-SVG-PCT.md` (SVG-PCT notify; no auto-merge)  
+**Acceptance:** `docs/PR4-PREMERGE-ACCEPTANCE.md`  
+
 **Base URL (dev):** `http://localhost:8002` → container `:8000`
 
 ## Endpoints (versioned)

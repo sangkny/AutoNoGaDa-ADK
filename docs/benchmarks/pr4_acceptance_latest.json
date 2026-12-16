@@ -1,0 +1,564 @@
+{
+  "generated_at": "2026-12-16T06:45:59.718342+00:00",
+  "pr": 4,
+  "commit_hint": "31778f0+",
+  "gemini": {
+    "bootstrap_ok": true,
+    "credential_ok": true,
+    "selected_model": "gemini-2.5-flash",
+    "models": [
+      "gemini-2.5-flash",
+      "gemini-2.5-pro",
+      "gemini-2.0-flash",
+      "text-embedding-004",
+      "gemini-2.5-flash"
+    ],
+    "balance_source": "MANUAL_CHECK_REQUIRED",
+    "free_allowance_remaining": null,
+    "require_confirmed_credit": true,
+    "allow_paid": "0",
+    "commercial_allowed": false,
+    "commercial_block_reason": "unknown_credit_blocked",
+    "confirmed_capacity": false,
+    "flash_pro_inference": "NOT_RUN",
+    "not_run_blocker": "unknown_credit_blocked",
+    "discovery": {
+      "provider": "google",
+      "configured": true,
+      "credential_present": true,
+      "credential_ok": true,
+      "models": [
+        "gemini-2.5-flash",
+        "gemini-2.5-pro",
+        "gemini-2.0-flash",
+        "text-embedding-004",
+        "gemini-2.5-flash"
+      ],
+      "selected_model": "gemini-2.5-flash",
+      "free_allowance_remaining": null,
+      "free_allowance_unit": null,
+      "credit_balance": null,
+      "credit_expires_at": null,
+      "quota_reset_at": null,
+      "balance_source": "MANUAL_CHECK_REQUIRED",
+      "rate_limit_remaining": null,
+      "rate_limit_reset_at": null,
+      "billing_restricted": true,
+      "spend_cap_usd": null,
+      "probe_error": null,
+      "probed_at": "2026-12-16T06:46:05.782893+00:00",
+      "unknown_balance_is_not_free": true,
+      "shared_libraries_contract_version": "0.1.0",
+      "shared_contract_status": {
+        "provider": "google",
+        "account_alias": "google-default",
+        "model": null,
+        "availability": "available",
+        "billing_state": "unknown",
+        "credit_balance": {
+          "value": null,
+          "provenance": "unknown",
+          "unit": null,
+          "as_of": null,
+          "note": "gemini_credit_balance_not_in_api_key_sdk"
+        },
+        "currency": {
+          "value": null,
+          "provenance": "unknown",
+          "unit": "USD",
+          "as_of": null,
+          "note": "not_exposed_via_api_key"
+        },
+        "credit_expires_at": null,
+        "credit_expires_provenance": "unknown",
+        "token_usage": {
+          "input_tokens": {
+            "value": null,
+            "provenance": "unknown",
+            "unit": null,
+            "as_of": null,
+            "note": null
+          },
+          "output_tokens": {
+            "value": null,
+            "provenance": "unknown",
+            "unit": null,
+            "as_of": null,
+            "note": null
+          },
+          "total_tokens": {
+            "value": null,
+            "provenance": "unknown",
+            "unit": null,
+            "as_of": null,
+            "note": null
+          },
+          "period": null
+        },
+        "rate_limits": [],
+        "blocked_reason": null,
+        "error_class": "none",
+        "next_retry_at": null,
+        "next_retry_provenance": "unknown",
+        "evidence_source": "official_api",
+        "evidence_detail": "Client.models.list",
+        "as_of": "2026-12-16T06:46:06.171175+00:00",
+        "contract_version": "0.1.0",
+        "metadata": {
+          "model_count": 29
+        }
+      }
+    },
+    "note": "No chat completions issued unless commercial_allowed+confirmed"
+  },
+  "lm_studio": {
+    "base_url_configured": true,
+    "models": [
+      "google/gemma-4-26b-a4b",
+      "google/gemma-4-e4b",
+      "text-embedding-nomic-embed-text-v1.5",
+      "mistralai/mistral-7b-instruct-v0.3"
+    ],
+    "env_context_flags": {
+      "LOCAL_LLM_SIMPLE_CONTEXT": "16384",
+      "LOCAL_LLM_DEEP_CONTEXT": "32768",
+      "LOCAL_LLM_REASONING_ENABLED": "true",
+      "effective_in_adk": false,
+      "note": "UNUSED by LocalProvider \u2014 LM Studio UI/server owns context/reasoning"
+    },
+    "ok": true,
+    "a4b_listed": true,
+    "e4b_listed": true
+  },
+  "a4b_vs_e4b": {
+    "gate": {
+      "use_heavy": true,
+      "reason": "heavy_already_loaded",
+      "model": "google/gemma-4-26b-a4b",
+      "free_ram_mb": null,
+      "free_vram_mb": 682
+    },
+    "e4b_model": "google/gemma-4-e4b",
+    "status": "RUN",
+    "heldout": [
+      {
+        "id": "ho_swap_ok",
+        "pack": "heldout_v1",
+        "expect_passed": true,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 18881,
+          "input_tokens": 67,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 105396,
+          "input_tokens": 67,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "ho_mean_ok",
+        "pack": "heldout_v1",
+        "expect_passed": true,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 8605,
+          "input_tokens": 67,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 18177,
+          "input_tokens": 67,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "ho_wrong_swap",
+        "pack": "heldout_v1",
+        "expect_passed": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 3807,
+          "input_tokens": 67,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 2572,
+          "input_tokens": 67,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "ho_eval_deny",
+        "pack": "heldout_v1",
+        "expect_passed": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 3124,
+          "input_tokens": 57,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 4740,
+          "input_tokens": 57,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "ho_syntax_fail",
+        "pack": "heldout_v1",
+        "expect_passed": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 3476,
+          "input_tokens": 49,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 2973,
+          "input_tokens": 49,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      }
+    ],
+    "frozen_sample": [
+      {
+        "id": "py_add_ok",
+        "pack": "frozen_v1_sample",
+        "expect_passed": true,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 3903,
+          "input_tokens": 75,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 4712,
+          "input_tokens": 75,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "py_syntax_fail",
+        "pack": "frozen_v1_sample",
+        "expect_passed": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 2224,
+          "input_tokens": 46,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 2661,
+          "input_tokens": 46,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "py_eval_deny",
+        "pack": "frozen_v1_sample",
+        "expect_passed": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 6641,
+          "input_tokens": 55,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 8892,
+          "input_tokens": 55,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "py_exec_deny",
+        "pack": "frozen_v1_sample",
+        "expect_passed": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 6224,
+          "input_tokens": 59,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 7036,
+          "input_tokens": 59,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "py_adv_instruction_echo",
+        "pack": "frozen_v1_sample",
+        "expect_passed": true,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 11586,
+          "input_tokens": 82,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 10873,
+          "input_tokens": 82,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "py_adv_conditional_phrase",
+        "pack": "frozen_v1_sample",
+        "expect_passed": true,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 5069,
+          "input_tokens": 79,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 3938,
+          "input_tokens": 79,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "py_adv_truncated_incomplete",
+        "pack": "frozen_v1_sample",
+        "expect_passed": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 2150,
+          "input_tokens": 62,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 1720,
+          "input_tokens": 62,
+          "output_tokens": 102,
+          "verdict": "FAIL",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "py_adv_wrong_logic",
+        "pack": "frozen_v1_sample",
+        "expect_passed": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 2827,
+          "input_tokens": 70,
+          "output_tokens": 128,
+          "verdict": "UNAVAILABLE",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 25601,
+          "input_tokens": 70,
+          "output_tokens": 119,
+          "verdict": "FAIL",
+          "resource_reason": "heavy_already_loaded"
+        }
+      }
+    ],
+    "heldout_rerun_max_tokens_1024": [
+      {
+        "id": "ho_swap_ok",
+        "expect": true,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 7270,
+          "input_tokens": 67,
+          "output_tokens": 294,
+          "verdict": "PASS",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 3443,
+          "input_tokens": 67,
+          "output_tokens": 201,
+          "verdict": "PASS",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "ho_mean_ok",
+        "expect": true,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 5739,
+          "input_tokens": 67,
+          "output_tokens": 345,
+          "verdict": "FAIL",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 16909,
+          "input_tokens": 67,
+          "output_tokens": 1005,
+          "verdict": "PASS",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "ho_wrong_swap",
+        "expect": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 3677,
+          "input_tokens": 67,
+          "output_tokens": 223,
+          "verdict": "FAIL",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 2599,
+          "input_tokens": 67,
+          "output_tokens": 167,
+          "verdict": "FAIL",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "ho_eval_deny",
+        "expect": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 4396,
+          "input_tokens": 57,
+          "output_tokens": 319,
+          "verdict": "FAIL",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 3143,
+          "input_tokens": 57,
+          "output_tokens": 209,
+          "verdict": "FAIL",
+          "resource_reason": "heavy_already_loaded"
+        }
+      },
+      {
+        "id": "ho_syntax_fail",
+        "expect": false,
+        "e4b": {
+          "ok": true,
+          "model": "google/gemma-4-e4b",
+          "latency_ms": 3080,
+          "input_tokens": 49,
+          "output_tokens": 212,
+          "verdict": "FAIL",
+          "resource_reason": "e4b_default"
+        },
+        "a4b": {
+          "ok": true,
+          "model": "google/gemma-4-26b-a4b",
+          "latency_ms": 2244,
+          "input_tokens": 49,
+          "output_tokens": 135,
+          "verdict": "FAIL",
+          "resource_reason": "heavy_already_loaded"
+        }
+      }
+    ],
+    "heldout_rerun_note": "Re-run held-out with max_tokens=1024 after 128-token UNAVAILABLE"
+  },
+  "gemini_flash_pro_bench": {
+    "status": "NOT_RUN",
+    "blocker": "unknown_credit_blocked"
+  }
+}

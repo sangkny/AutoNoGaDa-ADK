@@ -328,6 +328,12 @@ def discover_all() -> list[ProviderDiscovery]:
 
 
 def discovery_as_dict(d: ProviderDiscovery) -> dict[str, Any]:
+    from services.llm_platform.contract_bridge import (
+        fetch_shared_provider_status,
+        shared_contract_version,
+    )
+
+    shared = fetch_shared_provider_status(d.provider)
     return {
         "provider": d.provider,
         "configured": d.configured,
@@ -357,4 +363,6 @@ def discovery_as_dict(d: ProviderDiscovery) -> dict[str, Any]:
             BalanceSource.UNKNOWN.value,
             BalanceSource.MANUAL_CHECK_REQUIRED.value,
         },
+        "shared_libraries_contract_version": shared_contract_version(),
+        "shared_contract_status": shared,
     }

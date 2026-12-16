@@ -61,6 +61,8 @@ def classify_provider_error(
 ) -> ClassifiedError:
     """Map exceptions / messages to recovery-relevant kinds.
 
+    Prefers shared-libraries ``llm.contracts.classify_provider_error`` (v0.1.0)
+    when available; ADK kinds remain the public surface for routers/tests.
     ``retry_after_s`` is set only from explicit Retry-After / message digits —
     never invented.
     """
@@ -84,6 +86,30 @@ def classify_provider_error(
         m = _RETRY_AFTER_RE.search(msg)
         if m:
             retry_after = int(m.group(1))
+
+    # Adopt shared-libraries contract classification when importable
+    try:
+        from services.llm_platform.contract_bridge import (
+            classify_via_shared,
+            map_shared_error_class,
+        )
+
+        shared = classify_via_shared(msg, http_status=status, headers=headers)
+        if shared is not None:
+            kind_name = map_shared_error_class(shared.error_class.value)
+            # spend_cap is ADK-specific — keep local heuristic when message matches
+            if _SPEND_CAP_RE.search(msg):
+                kind_name = ProviderErrorKind.SPEND_CAP.value
+            kind = ProviderErrorKind(kind_name)
+            # Prefer shared retryable=False → no invented retry; keep explicit retry_after
+            if not shared.retryable and kind in {
+                ProviderErrorKind.AUTH,
+                ProviderErrorKind.CREDIT_EXHAUSTED,
+            }:
+                retry_after = None if kind == ProviderErrorKind.AUTH else retry_after
+            return ClassifiedError(kind, msg, retry_after, status or shared.http_status)
+    except Exception:
+        pass
 
     if status == 429 or _RATE_RE.search(msg):
         # Prefer rate_limit over quota when 429 unless message clearly says daily quota

@@ -101,8 +101,32 @@ def _read_free_vram_mb() -> int | None:
         return None
 
 
+def _lm_studio_loaded_ids() -> list[str]:
+    """Best-effort list of model ids currently served by LM Studio."""
+    import json
+    import urllib.request
+
+    base = (
+        (os.getenv("LOCAL_BASE_URL") or os.getenv("LOCAL_LLM_BASE_URL") or "")
+        .strip()
+        .rstrip("/")
+    )
+    if not base:
+        return []
+    try:
+        with urllib.request.urlopen(f"{base}/models", timeout=5) as r:
+            data = json.loads(r.read().decode())
+        return [m.get("id") for m in (data.get("data") or []) if m.get("id")]
+    except Exception:
+        return []
+
+
 def decide_local_model(*, want_heavy: bool = False) -> ResourceDecision:
-    """Select E4B or A4B under owner gates. Default: E4B."""
+    """Select E4B or A4B under owner gates. Default: E4B.
+
+    Never auto-loads A4B under memory pressure. If A4B is already loaded by the
+    operator, an explicit want_heavy request may use it without a new load.
+    """
     simple = e4b_model()
     deep = a4b_model()
     enable_heavy = _truthy("LOCAL_LLM_ENABLE_HEAVY", "false")
@@ -115,25 +139,24 @@ def decide_local_model(*, want_heavy: bool = False) -> ResourceDecision:
     if not want_heavy or not enable_heavy or not deep:
         return ResourceDecision(simple, False, "e4b_default")
 
-    if is_a4b(deep) and not auto_load:
-        # Explicit request for heavy still requires auto_load OR sufficient resources
-        # with resource_check — auto_load=false means never eager-load; only allow
-        # when resources clearly OK AND caller asked for heavy.
-        pass
-
     ram = _read_free_ram_mb() if resource_check else None
     vram = _read_free_vram_mb() if resource_check else None
+    loaded = _lm_studio_loaded_ids()
+    already_loaded = any(
+        deep.lower() in (m or "").lower() or (m or "").lower() in deep.lower()
+        for m in loaded
+    )
+
+    if already_loaded and is_a4b(deep):
+        # Operator already has A4B resident — not an automatic load under pressure
+        return ResourceDecision(deep, True, "heavy_already_loaded", ram, vram)
 
     if resource_check:
         if ram is not None and ram < min_ram:
             reason = f"insufficient_ram:{ram}<{min_ram}"
-            if fallback:
-                return ResourceDecision(simple, False, reason, ram, vram)
             return ResourceDecision(simple, False, reason, ram, vram)
         if vram is not None and vram < min_vram:
             reason = f"insufficient_vram:{vram}<{min_vram}"
-            if fallback:
-                return ResourceDecision(simple, False, reason, ram, vram)
             return ResourceDecision(simple, False, reason, ram, vram)
         # If VRAM unknown and model is A4B and auto_load is false → refuse A4B
         if is_a4b(deep) and not auto_load and vram is None:
@@ -145,8 +168,15 @@ def decide_local_model(*, want_heavy: bool = False) -> ResourceDecision:
                 vram,
             )
 
-    if is_a4b(deep) and not auto_load and not want_heavy:
-        return ResourceDecision(simple, False, "a4b_auto_load_disabled", ram, vram)
+    if is_a4b(deep) and not auto_load:
+        # Would require a new load while AUTO_LOAD_HEAVY=false
+        return ResourceDecision(
+            simple,
+            False,
+            "a4b_new_load_blocked_auto_load_false",
+            ram,
+            vram,
+        )
 
     return ResourceDecision(deep, True, "heavy_allowed", ram, vram)
 

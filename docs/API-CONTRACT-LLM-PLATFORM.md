@@ -2,8 +2,10 @@
 
 **Status:** ADDITIVE · branch `feat/credit-aware-multi-provider`  
 **Baseline:** PR #2 tip `137af1e` (E4B dual review) remains valid.  
-**Runtime peer:** shared-libraries **`efa81f0`** — providers reused, not duplicated.  
-**Default policy (dev):** `CREDIT_FIRST`
+**Runtime peer:** shared-libraries **`efa81f0`** (documented pin) — providers reused, not duplicated.  
+**Contracts:** adopts `llm.contracts` **v0.1.0** (local tip may be descendant, e.g. `257562e`).  
+**Default policy (dev):** `CREDIT_FIRST`  
+**Pre-merge acceptance:** `docs/PR4-PREMERGE-ACCEPTANCE.md` · XPN-001 `docs/XPN-001-PR4-SVG-PCT.md`
 
 ## Design principles
 

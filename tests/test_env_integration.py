@@ -107,10 +107,14 @@ def test_resource_gate_blocks_a4b_without_auto_load(
         "services.llm_platform.resource_gate._read_free_ram_mb", return_value=8192
     ), patch(
         "services.llm_platform.resource_gate._read_free_vram_mb", return_value=None
+    ), patch(
+        "services.llm_platform.resource_gate._lm_studio_loaded_ids",
+        return_value=[],  # not already resident → must not new-load
     ):
         d = decide_local_model(want_heavy=True)
     assert not is_a4b(d.model)
-    assert "a4b_blocked" in d.reason or d.use_heavy is False
+    assert d.use_heavy is False
+    assert "a4b" in d.reason or "blocked" in d.reason or "auto_load" in d.reason
 
 
 def test_cse_quota_separate_from_llm(monkeypatch: pytest.MonkeyPatch) -> None:
