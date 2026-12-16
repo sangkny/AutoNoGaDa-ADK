@@ -63,3 +63,29 @@ Provenance fields recorded: `runtime_commit`, `runtime_base_urls`, `tokens_sourc
 ### Limitation note
 
 Early dual run (before PASS=dual_agree + prompt policy) hit coverage 0.906 with FA=2. That configuration was **rejected**; indefinite prompt tuning stopped once FA=0 and coverage ≥0.90 were jointly achieved on two controlled repeats.
+
+## E-2026-12-16c — Credit-aware multi-provider platform (feature branch)
+
+| Item | Value |
+|------|-------|
+| Branch | `feat/credit-aware-multi-provider` (from PR #2 `137af1e`) |
+| Providers reused | shared-libraries `LocalProvider` / `OpenAIProvider` / `GoogleProvider` (`efa81f0`) |
+| Policies | `LOCAL_ONLY` · `CREDIT_FIRST` (dev default) · `QUALITY_FIRST` · `CONSENSUS` |
+| Persistence | `adk_provider_status` · `adk_deferred_llm_jobs` (alembic `adk011`) |
+| Paid spend | Blocked by default; no auto purchase / top-up |
+| Local fallback | Gemma 4 **E4B** only |
+| Contract | `docs/API-CONTRACT-LLM-PLATFORM.md` (additive; SVG contract backward compatible) |
+| Benchmark script | `scripts/run_multi_provider_benchmark.py` + held-out pack |
+
+Comparative live scores are written only when executed against configured keys; missing balances stay null.
+
+### Live comparative evidence (CREDIT_FIRST, external off)
+
+Artifact: `docs/benchmarks/multi_provider_latest.json`
+
+| Pack | decision_coverage | FA | Notes |
+|------|------------------:|---:|-------|
+| frozen_v1 (32) | **1.0** | **0** | All routed to `local` / `google/gemma-4-e4b` |
+| heldout_v1 (5) | measured in artifact | 0 on decisive | Independent cases; one UNAVAILABLE recorded honestly |
+
+Discovery: local credential_ok; openai/google unconfigured → `credit_balance=null` (not fabricated). A4B filtered from local model list.

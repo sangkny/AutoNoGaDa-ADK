@@ -136,7 +136,20 @@ class PipelineReviewResponse(BaseModel):
     )
     runtime_base_url: str | None = Field(
         default=None,
-        description="LM Studio base URL used for this review (provenance)",
+        description="LM Studio base URL or provider id used for this review (provenance)",
+    )
+    provider: str | None = Field(
+        default=None,
+        description="local | openai | google (backward compatible; default local)",
+    )
+    routing_policy: str | None = Field(
+        default=None,
+        description="LOCAL_ONLY | CREDIT_FIRST | QUALITY_FIRST | CONSENSUS",
+    )
+    route_attempts: list[dict[str, Any]] = Field(default_factory=list)
+    deferred: bool = Field(
+        default=False,
+        description="True when work was deferred awaiting provider recovery",
     )
 
 

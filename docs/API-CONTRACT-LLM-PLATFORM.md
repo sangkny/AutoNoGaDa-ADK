@@ -1,0 +1,77 @@
+# API Contract — Credit-aware multi-provider LLM platform
+
+**Status:** ADDITIVE · branch `feat/credit-aware-multi-provider`  
+**Baseline:** PR #2 tip `137af1e` (E4B dual review) remains valid.  
+**Runtime peer:** shared-libraries **`efa81f0`** — providers reused, not duplicated.  
+**Default policy (dev):** `CREDIT_FIRST`
+
+## Design principles
+
+1. Reuse `llm.client._build_provider` / `LocalProvider` / `OpenAIProvider` / `GoogleProvider`.  
+2. No automatic purchases, top-ups, or unapproved paid spend (`ADK_<PROVIDER>_ALLOW_PAID` default off).  
+3. Never fabricate `credit_balance`, `quota_reset_at`, or `next_retry_at` from guesses — unknown stays `null`; cooldowns use explicit `Retry-After` or bounded circuit defaults (source recorded).  
+4. Local fallback is **Gemma 4 E4B only** — A4B / 26B never auto-loaded.  
+5. External review requires `ADK_REVIEW_ALLOW_EXTERNAL=1` (confidential/clinical stay local without authorization).  
+6. Fail-closed verification, SHA binding, and dual text/`json_schema` reconcile are preserved.
+
+## Routing policies
+
+| Policy | Behavior |
+|--------|----------|
+| `LOCAL_ONLY` | LM Studio E4B only |
+| `CREDIT_FIRST` | Prefer free/local, then providers with remaining **operator-declared** free allowance |
+| `QUALITY_FIRST` | Prefer higher-quality configured providers when allowance permits, else local |
+| `CONSENSUS` | Parallel calls to up to two available providers; first success by credit rank |
+
+Env: `ADK_ROUTING_POLICY` (default `CREDIT_FIRST`).
+
+## Provider discovery & status
+
+| Method | Path | Role |
+|--------|------|------|
+| `GET` | `/api/v1/llm/providers` | Persist discovery + recovery status |
+| `GET` | `/api/v1/llm/discovery/live` | Probe-only snapshot |
+| `GET` | `/api/v1/llm/deferred` | Deferred jobs |
+| `POST` | `/api/v1/llm/deferred/resume` | Resume due jobs |
+
+### Status fields
+
+`status` ∈ `available | cooldown | blocked | unknown`  
+`blocked_reason` ∈ `temporary_rate_limit | daily_quota_exhausted | credit_exhausted | authentication_error | service_outage | timeout | …`  
+`next_retry_at` / `reset_source` — only when known (`retry_after_header` | `circuit_breaker_default` | `operator_allowance` | `probe` | `none`)  
+`credit_balance` / `credit_expires_at` — null unless observed  
+`free_allowance_remaining` — from `ADK_<PROVIDER>_FREE_ALLOWANCE` (authorized free units; decremented on success)
+
+## Review response (backward compatible)
+
+Existing fields unchanged. Additive:
+
+| Field | Meaning |
+|-------|---------|
+| `provider` | `local` \| `openai` \| `google` |
+| `routing_policy` | Active policy |
+| `route_attempts` | Attempt log |
+| `deferred` | True when queued for resume |
+
+`model` remains the concrete model id (E4B / gpt-4o-mini / gemini-…)。
+
+## Operator env (no purchase)
+
+```
+ADK_ROUTING_POLICY=CREDIT_FIRST
+ADK_REVIEW_ALLOW_EXTERNAL=0
+ADK_OPENAI_FREE_ALLOWANCE=50
+ADK_OPENAI_FREE_ALLOWANCE_UNIT=requests
+ADK_GOOGLE_FREE_ALLOWANCE=50
+ADK_OPENAI_ALLOW_PAID=0
+ADK_GOOGLE_ALLOW_PAID=0
+OPENAI_API_KEY=...
+GOOGLE_API_KEY=...
+```
+
+## Non-goals
+
+- Duplicating shared-libraries provider stacks  
+- Forced consumer migration off PR #2 contract  
+- Auto-loading Gemma 4 A4B  
+- Inventing wallet balances or reset clocks  

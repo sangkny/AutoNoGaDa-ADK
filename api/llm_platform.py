@@ -1,0 +1,104 @@
+"""Credit-aware provider status + deferred job resume APIs."""
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from auth.policy import policy_require
+from config import get_settings
+from database import get_db
+from schemas.llm_platform import (
+    DeferredJobListResponse,
+    ProviderStatusResponse,
+    ResumeJobsResponse,
+)
+from services.llm_platform.discovery import discover_all, discovery_as_dict
+from services.llm_platform.policies import RoutingPolicy
+from services.llm_platform.router import CreditAwareRouter
+from services.llm_platform import deferred as deferred_jobs
+from services.llm_platform import status_store
+from services.pipeline_runner import PipelineRunner
+
+router = APIRouter()
+_runner = PipelineRunner()
+
+
+@router.get(
+    "/providers",
+    response_model=ProviderStatusResponse,
+    summary="Discover providers + persisted recovery status",
+)
+async def list_providers(
+    db: AsyncSession = Depends(get_db),
+    _: dict = Depends(policy_require("autonogada", "review")),
+) -> ProviderStatusResponse:
+    settings = get_settings()
+    try:
+        policy = RoutingPolicy(str(settings.routing_policy).upper())
+    except ValueError:
+        policy = RoutingPolicy.CREDIT_FIRST
+    router_impl = CreditAwareRouter(
+        policy=policy,
+        allow_external=bool(settings.review_allow_external),
+    )
+    discovery = await router_impl.refresh_discovery(db)
+    statuses = [status_store.row_as_dict(r) for r in await status_store.list_statuses(db)]
+    return ProviderStatusResponse(
+        providers=statuses,
+        discovery=discovery,
+        routing_policy=policy.value,
+        review_allow_external=bool(settings.review_allow_external),
+    )
+
+
+@router.get(
+    "/deferred",
+    response_model=DeferredJobListResponse,
+    summary="List deferred LLM jobs awaiting provider recovery",
+)
+async def list_deferred(
+    db: AsyncSession = Depends(get_db),
+    _: dict = Depends(policy_require("autonogada", "review")),
+) -> DeferredJobListResponse:
+    jobs = await deferred_jobs.list_resumable(db, limit=100)
+    # also include recently deferred not yet due — simple listing of deferred status
+    from sqlalchemy import select
+    from models.llm_platform import DeferredLlmJob
+
+    all_deferred = list(
+        await db.scalars(
+            select(DeferredLlmJob)
+            .where(DeferredLlmJob.status.in_(["deferred", "running"]))
+            .order_by(DeferredLlmJob.created_at.desc())
+            .limit(100)
+        )
+    )
+    return DeferredJobListResponse(
+        jobs=[deferred_jobs.job_as_dict(j) for j in all_deferred or jobs]
+    )
+
+
+@router.post(
+    "/deferred/resume",
+    response_model=ResumeJobsResponse,
+    summary="Resume due deferred review/correct jobs",
+)
+async def resume_deferred(
+    db: AsyncSession = Depends(get_db),
+    _: dict = Depends(policy_require("autonogada", "review")),
+) -> ResumeJobsResponse:
+    resumed = await deferred_jobs.resume_due_jobs(db, runner=_runner, limit=10)
+    return ResumeJobsResponse(resumed=resumed)
+
+
+@router.get(
+    "/discovery/live",
+    summary="One-shot live discovery without requiring DB rows (probe only)",
+)
+async def live_discovery(
+    _: dict = Depends(policy_require("autonogada", "review")),
+) -> dict:
+    return {
+        "providers": [discovery_as_dict(d) for d in discover_all()],
+        "note": "credit_balance is null unless a provider API returns it; never fabricated",
+    }

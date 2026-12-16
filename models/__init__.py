@@ -23,6 +23,7 @@ from .billing import (
 )
 from .stripe_webhook import StripeWebhookEvent
 from .automation_evidence import AutomationEvidence
+from .llm_platform import DeferredLlmJob, ProviderStatusRow
 
 __all__ = [
     "CodeTask",
@@ -48,4 +49,7 @@ __all__ = [
     "StripeWebhookEvent",
     # Evidence-driven automation
     "AutomationEvidence",
+    # Credit-aware LLM platform
+    "ProviderStatusRow",
+    "DeferredLlmJob",
 ]

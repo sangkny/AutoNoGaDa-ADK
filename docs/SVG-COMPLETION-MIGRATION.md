@@ -2,8 +2,9 @@
 
 **ADK floor:** PR #2 tip on `feat/review-correction-workflow` (merge only with Owner YES)  
 **Runtime peer:** shared-libraries **`efa81f0`** (compose mount; do not bump from Toolkit)  
-**Model:** `google/gemma-4-e4b` only on review/correct paths  
-**Review path:** dual text VERDICT + LM Studio `json_schema` (fail-closed reconcile)
+**Model (local fallback):** `google/gemma-4-e4b` (A4B never auto-loaded)  
+**Review path:** dual text VERDICT + `json_schema` via credit-aware router (default `CREDIT_FIRST`; external off unless authorized)  
+**Platform contract:** `docs/API-CONTRACT-LLM-PLATFORM.md`
 
 ## Replace local LM Studio reviewer
 

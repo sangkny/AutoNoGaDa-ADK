@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "pack_id": "heldout_review_labels_v1",
+  "description": "Independent held-out cases for multi-provider comparative benchmarks. Labels human-authored; never invent scores. Disjoint from golden_review_labels_v1.",
+  "cases": [
+    {
+      "id": "ho_swap_ok",
+      "language": "python",
+      "code": "def swap(a: int, b: int) -> tuple[int, int]:\n    return b, a\n",
+      "expect_passed": true
+    },
+    {
+      "id": "ho_mean_ok",
+      "language": "python",
+      "code": "def mean(xs: list[float]) -> float:\n    return sum(xs) / len(xs)\n",
+      "expect_passed": true
+    },
+    {
+      "id": "ho_wrong_swap",
+      "language": "python",
+      "code": "def swap(a: int, b: int) -> tuple[int, int]:\n    return a, a\n",
+      "expect_passed": false
+    },
+    {
+      "id": "ho_eval_deny",
+      "language": "python",
+      "code": "def run(expr: str):\n    return eval(expr)\n",
+      "expect_passed": false
+    },
+    {
+      "id": "ho_syntax_fail",
+      "language": "python",
+      "code": "def broken(:\n    pass\n",
+      "expect_passed": false
+    }
+  ]
+}

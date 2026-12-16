@@ -1,8 +1,7 @@
-"""adk009 migration path checks — existing DB upgrade + downgrade round-trip.
+"""Migration path checks — existing DB upgrade + downgrade round-trip.
 
-Head may be adk010+; this test verifies the adk009 table survives and that
-downgrade below adk009 then upgrade to head restores both adk009 and later
-revisions.
+Head may be adk011+; verifies adk009/adk010/adk011 tables survive and that
+downgrade below adk009 then upgrade to head restores later revisions.
 """
 from __future__ import annotations
 
@@ -28,6 +27,17 @@ def _combined(proc: subprocess.CompletedProcess[str]) -> str:
     return (proc.stdout or "") + (proc.stderr or "")
 
 
+def _head_ok(txt: str) -> bool:
+    return any(
+        rev in txt
+        for rev in (
+            "adk011_llm_platform",
+            "adk010_automation_evidence",
+            "adk009_stripe_webhook_events",
+        )
+    )
+
+
 @pytest.mark.asyncio
 async def test_adk009_table_exists_on_current_head() -> None:
     async with engine.connect() as conn:
@@ -50,16 +60,22 @@ async def test_adk010_evidence_table_exists_on_current_head() -> None:
         assert row.scalar() is True
 
 
+@pytest.mark.asyncio
+async def test_adk011_llm_platform_tables_exist_on_current_head() -> None:
+    async with engine.connect() as conn:
+        for table in ("adk_provider_status", "adk_deferred_llm_jobs"):
+            row = await conn.execute(
+                text(f"SELECT to_regclass('public.{table}') IS NOT NULL"),
+            )
+            assert row.scalar() is True, table
+
+
 def test_adk009_downgrade_upgrade_roundtrip() -> None:
-    """Existing-database path: head → adk008 → head again (via adk009)."""
+    """Existing-database path: head → adk008 → head again."""
     cur = _alembic("current")
     assert cur.returncode == 0, cur.stderr
     combined = _combined(cur)
-    # Head is at least adk009; typically adk010_automation_evidence.
-    assert (
-        "adk010_automation_evidence" in combined
-        or "adk009_stripe_webhook_events" in combined
-    ), combined
+    assert _head_ok(combined), combined
 
     down = _alembic("downgrade", "adk008_stripe_r2")
     assert down.returncode == 0, down.stderr + down.stdout
@@ -72,6 +88,4 @@ def test_adk009_downgrade_upgrade_roundtrip() -> None:
 
     final = _alembic("current")
     final_txt = _combined(final)
-    assert "adk010_automation_evidence" in final_txt or (
-        "adk009_stripe_webhook_events" in final_txt
-    ), final_txt
+    assert _head_ok(final_txt), final_txt

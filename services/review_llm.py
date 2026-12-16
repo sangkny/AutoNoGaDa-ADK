@@ -12,7 +12,7 @@ import logging
 import os
 import time
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any  # noqa: F401 — used by routed_dual_review db/payload types
 
 import httpx
 
@@ -72,6 +72,10 @@ class DualReviewResult:
     tokens_source: str = "estimated"  # "provider" | "estimated"
     latency_ms: int = 0
     runtime_base_url: str = ""
+    provider: str = "local"
+    routing_policy: str | None = None
+    route_attempts: list = field(default_factory=list)
+    deferred: bool = False
 
 
 def _local_base_url() -> str:
@@ -256,6 +260,7 @@ async def dual_review_code(
             latency_ms=int((time.perf_counter() - t0) * 1000.0),
             runtime_base_url=base,
             tokens_source="estimated",
+            provider="local",
         )
 
     if text_res.error is None and text_res.content.strip():
@@ -349,4 +354,247 @@ async def dual_review_code(
         tokens_source=tokens_source,
         latency_ms=int((time.perf_counter() - t0) * 1000.0),
         runtime_base_url=base,
+        provider="local",
+        routing_policy=None,
+        deferred=False,
     )
+
+
+async def routed_dual_review(
+    code: str,
+    *,
+    context: str | None = None,
+    max_tokens: int = 1024,
+    timeout_ms: int = 90_000,
+    temperature: float = 0.1,
+    db: Any = None,
+    policy: str | None = None,
+    allow_external: bool = False,
+) -> DualReviewResult:
+    """Credit-aware dual review across local / OpenAI / Gemini.
+
+    Reuses shared-libraries providers via ``CreditAwareRouter``. Local path
+    keeps the proven LM Studio httpx dual caller. External providers use the
+    shared chat adapter. Fail-closed reconcile unchanged. Never auto-loads A4B.
+    """
+    from services.llm_platform.policies import RoutingPolicy
+    from services.llm_platform.router import CreditAwareRouter
+    from services.llm_platform.chat_adapter import chat_via_provider
+    from services.llm_platform import deferred as deferred_jobs
+
+    try:
+        pol = RoutingPolicy((policy or "CREDIT_FIRST").upper())
+    except ValueError:
+        pol = RoutingPolicy.CREDIT_FIRST
+
+    # LOCAL_ONLY or no DB → original local dual path (backward compatible)
+    if pol == RoutingPolicy.LOCAL_ONLY or db is None:
+        out = await dual_review_code(
+            code,
+            context=context,
+            model=E4B_MODEL,
+            max_tokens=max_tokens,
+            timeout_ms=timeout_ms,
+            temperature=temperature,
+        )
+        out.routing_policy = pol.value
+        out.provider = "local"
+        return out
+
+    router = CreditAwareRouter(
+        policy=pol, max_retries=1, allow_external=allow_external
+    )
+    await router.refresh_discovery(db)
+    cands = await router.candidates(db)
+    if not cands:
+        if allow_external:
+            job = await deferred_jobs.enqueue_job(
+                db,
+                job_type="review",
+                code=code,
+                payload={"context": context},
+                blocked_reason="no_available_providers",
+            )
+            return DualReviewResult(
+                verdict=None,
+                unavailable_reason=(
+                    "LLM_UNAVAILABLE: no available providers; "
+                    f"deferred_job={job.id}"
+                ),
+                llm_review="",
+                feedback=(
+                    "LLM_UNAVAILABLE: no available providers; "
+                    f"deferred_job={job.id}"
+                ),
+                llm_used=False,
+                model=E4B_MODEL,
+                provider="none",
+                routing_policy=pol.value,
+                deferred=True,
+            )
+        # Safe fallback: local E4B
+        out = await dual_review_code(
+            code,
+            context=context,
+            model=E4B_MODEL,
+            max_tokens=max_tokens,
+            timeout_ms=timeout_ms,
+            temperature=temperature,
+        )
+        out.routing_policy = pol.value
+        return out
+
+    attempts: list[dict] = []
+    last_err: str | None = None
+    for cand in cands:
+        if cand.provider == "local":
+            out = await dual_review_code(
+                code,
+                context=context,
+                model=E4B_MODEL,
+                max_tokens=max_tokens,
+                timeout_ms=timeout_ms,
+                temperature=temperature,
+            )
+            out.provider = "local"
+            out.routing_policy = pol.value
+            out.route_attempts = attempts + [
+                {"provider": "local", "model": E4B_MODEL, "ok": out.llm_used}
+            ]
+            return out
+
+        # External: text + JSON-ish via shared provider (no clinical auto-send
+        # without allow_external — already gated by candidates()).
+        try:
+            text_msgs = _text_messages(code, context)
+            json_msgs = _json_messages(code, context)
+            text_out, json_out = await asyncio.gather(
+                chat_via_provider(
+                    cand.provider,
+                    system=text_msgs[0]["content"],
+                    user=text_msgs[1]["content"],
+                    model_id=cand.model,
+                    max_tokens=max_tokens,
+                    temperature=temperature,
+                ),
+                chat_via_provider(
+                    cand.provider,
+                    system=json_msgs[0]["content"],
+                    user=json_msgs[1]["content"],
+                    model_id=cand.model,
+                    max_tokens=max_tokens,
+                    temperature=temperature,
+                    response_format={
+                        "type": "json_schema",
+                        "json_schema": REVIEW_JSON_SCHEMA,
+                    }
+                    if cand.provider == "openai"
+                    else None,
+                ),
+            )
+            text_res = ModeResult(
+                "text",
+                content=text_out.content,
+                verdict=parse_llm_verdict(text_out.content),
+                tokens_input=text_out.input_tokens,
+                tokens_output=text_out.output_tokens,
+                latency_ms=int(text_out.latency_ms),
+            )
+            json_res = ModeResult(
+                "json_schema",
+                content=json_out.content,
+                verdict=parse_json_verdict(json_out.content),
+                tokens_input=json_out.input_tokens,
+                tokens_output=json_out.output_tokens,
+                latency_ms=int(json_out.latency_ms),
+            )
+            verdict, unavailable, note = reconcile_dual_verdicts(
+                text_res.verdict,
+                json_res.verdict,
+                text_error=text_res.error,
+                json_error=json_res.error,
+            )
+            from services.llm_platform import status_store
+
+            await status_store.record_success(db, cand.provider)
+            await status_store.consume_free_allowance(db, cand.provider, 1.0)
+
+            llm_review = (
+                f"[text]\n{text_res.content.strip()}\n\n"
+                f"[json_schema]\n{json_res.content.strip()}"
+            )
+            feedback = ""
+            try:
+                obj = json.loads(json_res.content)
+                if isinstance(obj, dict):
+                    feedback = str(obj.get("feedback") or "").strip()
+            except (json.JSONDecodeError, TypeError):
+                feedback = text_res.content[:300]
+            if unavailable:
+                feedback_out = unavailable
+            elif verdict == "PASS":
+                feedback_out = feedback or "LLM verdict PASS"
+            else:
+                feedback_out = feedback or "LLM verdict FAIL"
+            pin = _sum_tokens(text_res.tokens_input, json_res.tokens_input)
+            pout = _sum_tokens(text_res.tokens_output, json_res.tokens_output)
+            return DualReviewResult(
+                verdict=verdict,
+                unavailable_reason=unavailable,
+                llm_review=llm_review,
+                feedback=feedback_out,
+                llm_used=True,
+                model=text_out.model or cand.model,
+                text=text_res,
+                json_mode=json_res,
+                reconcile_note=note,
+                tokens_input=pin,
+                tokens_output=pout,
+                tokens_estimated=int(pin or 0) + int(pout or 0),
+                tokens_source="provider" if pin or pout else "estimated",
+                latency_ms=int(text_res.latency_ms + json_res.latency_ms),
+                runtime_base_url=cand.provider,
+                provider=cand.provider,
+                routing_policy=pol.value,
+                route_attempts=attempts
+                + [{"provider": cand.provider, "model": cand.model, "ok": True}],
+            )
+        except Exception as exc:
+            from services.llm_platform.errors import classify_provider_error
+            from services.llm_platform import status_store
+
+            classified = classify_provider_error(exc)
+            await status_store.record_failure(db, cand.provider, classified)
+            last_err = classified.message
+            attempts.append(
+                {
+                    "provider": cand.provider,
+                    "ok": False,
+                    "error_kind": classified.kind.value,
+                    "error": classified.message[:200],
+                }
+            )
+            continue
+
+    # All external failed → local E4B fallback (never A4B)
+    out = await dual_review_code(
+        code,
+        context=context,
+        model=E4B_MODEL,
+        max_tokens=max_tokens,
+        timeout_ms=timeout_ms,
+        temperature=temperature,
+    )
+    out.provider = "local"
+    out.routing_policy = pol.value
+    out.route_attempts = attempts + [
+        {"provider": "local", "model": E4B_MODEL, "ok": out.llm_used, "fallback": True}
+    ]
+    if last_err and not out.llm_used:
+        out.unavailable_reason = (
+            out.unavailable_reason
+            or f"LLM_UNAVAILABLE: routed providers failed; last={last_err[:160]}"
+        )
+        out.feedback = out.unavailable_reason
+    return out
+

@@ -138,6 +138,30 @@ class Settings(BaseSettings):
         description="Cumulative fixer token budget inside /correct.",
     )
 
+    # Credit-aware multi-provider routing (reuses shared-libraries providers).
+    routing_policy: str = Field(
+        default="CREDIT_FIRST",
+        validation_alias=AliasChoices(
+            "ADK_ROUTING_POLICY",
+            "routing_policy",
+        ),
+        description=(
+            "LOCAL_ONLY | CREDIT_FIRST | QUALITY_FIRST | CONSENSUS. "
+            "Development default CREDIT_FIRST (local free first; no auto-purchase)."
+        ),
+    )
+    review_allow_external: bool = Field(
+        default=False,
+        validation_alias=AliasChoices(
+            "ADK_REVIEW_ALLOW_EXTERNAL",
+            "review_allow_external",
+        ),
+        description=(
+            "When true, review may use OpenAI/Gemini under policy + free allowance. "
+            "Default false — confidential/clinical must not leave local without auth."
+        ),
+    )
+
     @property
     def is_development(self) -> bool:
         return self.environment.lower() in ("dev", "development", "local")
