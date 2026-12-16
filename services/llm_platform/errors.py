@@ -10,6 +10,7 @@ from typing import Any
 class ProviderErrorKind(str, Enum):
     RATE_LIMIT = "rate_limit"  # temporary
     DAILY_QUOTA = "daily_quota"
+    SPEND_CAP = "spend_cap"
     CREDIT_EXHAUSTED = "credit_exhausted"
     AUTH = "authentication"
     OUTAGE = "service_outage"
@@ -31,6 +32,10 @@ _RATE_RE = re.compile(
 )
 _QUOTA_RE = re.compile(
     r"quota|daily.?limit|tokens.?per.?day|resource.?exhausted",
+    re.IGNORECASE,
+)
+_SPEND_CAP_RE = re.compile(
+    r"spend.?cap|spending.?limit|budget.?exceeded|max.?budget|cost.?limit",
     re.IGNORECASE,
 )
 _CREDIT_RE = re.compile(
@@ -89,6 +94,8 @@ def classify_provider_error(
         return ClassifiedError(ProviderErrorKind.RATE_LIMIT, msg, retry_after, status)
     if status in {401, 403} or _AUTH_RE.search(msg):
         return ClassifiedError(ProviderErrorKind.AUTH, msg, None, status)
+    if _SPEND_CAP_RE.search(msg):
+        return ClassifiedError(ProviderErrorKind.SPEND_CAP, msg, retry_after, status)
     if status == 402 or _CREDIT_RE.search(msg):
         return ClassifiedError(
             ProviderErrorKind.CREDIT_EXHAUSTED, msg, retry_after, status
@@ -109,6 +116,7 @@ def blocked_reason_for(kind: ProviderErrorKind) -> str:
     return {
         ProviderErrorKind.RATE_LIMIT: "temporary_rate_limit",
         ProviderErrorKind.DAILY_QUOTA: "daily_quota_exhausted",
+        ProviderErrorKind.SPEND_CAP: "spend_cap_reached",
         ProviderErrorKind.CREDIT_EXHAUSTED: "credit_exhausted",
         ProviderErrorKind.AUTH: "authentication_error",
         ProviderErrorKind.OUTAGE: "service_outage",

@@ -10,9 +10,11 @@
 1. Reuse `llm.client._build_provider` / `LocalProvider` / `OpenAIProvider` / `GoogleProvider`.  
 2. No automatic purchases, top-ups, or unapproved paid spend (`ADK_<PROVIDER>_ALLOW_PAID` default off).  
 3. Never fabricate `credit_balance`, `quota_reset_at`, or `next_retry_at` from guesses — unknown stays `null`; cooldowns use explicit `Retry-After` or bounded circuit defaults (source recorded).  
-4. Local fallback is **Gemma 4 E4B only** — A4B / 26B never auto-loaded.  
-5. External review requires `ADK_REVIEW_ALLOW_EXTERNAL=1` (confidential/clinical stay local without authorization).  
-6. Fail-closed verification, SHA binding, and dual text/`json_schema` reconcile are preserved.
+4. `balance_source`: `LOCAL_UNLIMITED` \| `PROVIDER_API` \| `OPERATOR_ALLOWANCE` \| `UNKNOWN` \| `MANUAL_CHECK_REQUIRED`. **UNKNOWN / MANUAL_CHECK_REQUIRED ≠ free.**  
+5. Local fallback is **Gemma 4 E4B only** — A4B / 26B never auto-loaded.  
+6. External review requires `ADK_REVIEW_ALLOW_EXTERNAL=1` (confidential/clinical stay local without authorization).  
+7. Fail-closed verification, SHA binding, and dual text/`json_schema` reconcile are preserved.  
+8. Versioned consumer SSOT: `GET /api/v1/llm/v1/status` · `docs/API-CONTRACT-SVG-LLM-CONSUMER-v1.md`.
 
 ## Routing policies
 
@@ -29,7 +31,8 @@ Env: `ADK_ROUTING_POLICY` (default `CREDIT_FIRST`).
 
 | Method | Path | Role |
 |--------|------|------|
-| `GET` | `/api/v1/llm/providers` | Persist discovery + recovery status |
+| `GET` | `/api/v1/llm/v1/status` | Versioned SSOT status for SVG consumers |
+| `GET` | `/api/v1/llm/providers` | Alias of `/v1/status` |
 | `GET` | `/api/v1/llm/discovery/live` | Probe-only snapshot |
 | `GET` | `/api/v1/llm/deferred` | Deferred jobs |
 | `POST` | `/api/v1/llm/deferred/resume` | Resume due jobs |

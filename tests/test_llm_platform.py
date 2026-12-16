@@ -21,7 +21,7 @@ def test_classify_rate_limit_and_retry_after() -> None:
     assert c.retry_after_s == 12
 
 
-def test_classify_auth_credit_quota_outage() -> None:
+def test_classify_auth_credit_quota_spend_outage() -> None:
     assert classify_provider_error("401 invalid api key").kind == ProviderErrorKind.AUTH
     assert (
         classify_provider_error("402 insufficient_quota billing")
@@ -33,7 +33,26 @@ def test_classify_auth_credit_quota_outage() -> None:
         .kind
         == ProviderErrorKind.DAILY_QUOTA
     )
+    assert (
+        classify_provider_error("spending limit / spend cap reached")
+        .kind
+        == ProviderErrorKind.SPEND_CAP
+    )
     assert classify_provider_error("503 unavailable").kind == ProviderErrorKind.OUTAGE
+
+
+def test_unknown_balance_is_not_free() -> None:
+    from services.llm_platform.discovery import discovery_as_dict, ProviderDiscovery
+
+    d = ProviderDiscovery(
+        provider="openai",
+        configured=True,
+        credential_present=True,
+        credential_ok=True,
+        balance_source="MANUAL_CHECK_REQUIRED",
+    )
+    assert discovery_as_dict(d)["unknown_balance_is_not_free"] is True
+    assert discovery_as_dict(d)["credit_balance"] is None
 
 
 def test_classify_does_not_invent_retry() -> None:

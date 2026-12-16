@@ -89,3 +89,13 @@ Artifact: `docs/benchmarks/multi_provider_latest.json`
 | heldout_v1 (5) | measured in artifact | 0 on decisive | Independent cases; one UNAVAILABLE recorded honestly |
 
 Discovery: local credential_ok; openai/google unconfigured → `credit_balance=null` (not fabricated). A4B filtered from local model list.
+
+## E-2026-12-16d — PR #2 merged + consumer v1
+
+| Item | Value |
+|------|-------|
+| PR #2 | **Merged** into `main` as `5011d94` (contains reviewed head `137af1e`) |
+| Feature branch | `feat/credit-aware-multi-provider` rebased on `main` |
+| Consumer contract | `docs/API-CONTRACT-SVG-LLM-CONSUMER-v1.md` · `GET /api/v1/llm/v1/status` |
+| balance_source | `LOCAL_UNLIMITED` \| `PROVIDER_API` \| `OPERATOR_ALLOWANCE` \| `UNKNOWN` \| `MANUAL_CHECK_REQUIRED` |
+| Rule | UNKNOWN / MANUAL_CHECK_REQUIRED ≠ free availability |

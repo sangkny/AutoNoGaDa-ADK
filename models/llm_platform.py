@@ -35,8 +35,13 @@ class ProviderStatusRow(Base):
     credit_expires_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    balance_source: Mapped[str | None] = mapped_column(
+        String(32), nullable=True, default="UNKNOWN"
+    )
+    selected_model: Mapped[str | None] = mapped_column(String(128), nullable=True)
     free_allowance_remaining: Mapped[float | None] = mapped_column(Float, nullable=True)
     free_allowance_unit: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    spend_cap_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
     billing_restricted: Mapped[bool] = mapped_column(Boolean, default=True)
     consecutive_failures: Mapped[int] = mapped_column(Integer, default=0)
     last_error: Mapped[str | None] = mapped_column(Text, nullable=True)

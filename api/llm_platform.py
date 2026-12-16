@@ -1,4 +1,4 @@
-"""Credit-aware provider status + deferred job resume APIs."""
+"""Credit-aware provider status + deferred job resume APIs (versioned)."""
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends
@@ -12,7 +12,12 @@ from schemas.llm_platform import (
     ProviderStatusResponse,
     ResumeJobsResponse,
 )
-from services.llm_platform.discovery import discover_all, discovery_as_dict
+from services.llm_platform.discovery import (
+    CONTRACT_API_VERSION,
+    credential_presence,
+    discover_all,
+    discovery_as_dict,
+)
 from services.llm_platform.policies import RoutingPolicy
 from services.llm_platform.router import CreditAwareRouter
 from services.llm_platform import deferred as deferred_jobs
@@ -23,20 +28,17 @@ router = APIRouter()
 _runner = PipelineRunner()
 
 
-@router.get(
-    "/providers",
-    response_model=ProviderStatusResponse,
-    summary="Discover providers + persisted recovery status",
-)
-async def list_providers(
-    db: AsyncSession = Depends(get_db),
-    _: dict = Depends(policy_require("autonogada", "review")),
-) -> ProviderStatusResponse:
+def _policy() -> RoutingPolicy:
     settings = get_settings()
     try:
-        policy = RoutingPolicy(str(settings.routing_policy).upper())
+        return RoutingPolicy(str(settings.routing_policy).upper())
     except ValueError:
-        policy = RoutingPolicy.CREDIT_FIRST
+        return RoutingPolicy.CREDIT_FIRST
+
+
+async def _build_status_response(db: AsyncSession) -> ProviderStatusResponse:
+    settings = get_settings()
+    policy = _policy()
     router_impl = CreditAwareRouter(
         policy=policy,
         allow_external=bool(settings.review_allow_external),
@@ -44,11 +46,38 @@ async def list_providers(
     discovery = await router_impl.refresh_discovery(db)
     statuses = [status_store.row_as_dict(r) for r in await status_store.list_statuses(db)]
     return ProviderStatusResponse(
+        api_version=CONTRACT_API_VERSION,
         providers=statuses,
         discovery=discovery,
+        credentials_present=credential_presence(),
         routing_policy=policy.value,
         review_allow_external=bool(settings.review_allow_external),
     )
+
+
+@router.get(
+    "/v1/status",
+    response_model=ProviderStatusResponse,
+    summary="Versioned provider status for SVG consumers (v1)",
+)
+async def provider_status_v1(
+    db: AsyncSession = Depends(get_db),
+    _: dict = Depends(policy_require("autonogada", "review")),
+) -> ProviderStatusResponse:
+    """SSOT status: selected_model, next_retry_at, reset_source, balance_source, blocked_reason."""
+    return await _build_status_response(db)
+
+
+@router.get(
+    "/providers",
+    response_model=ProviderStatusResponse,
+    summary="Discover providers + persisted recovery status (alias of /v1/status)",
+)
+async def list_providers(
+    db: AsyncSession = Depends(get_db),
+    _: dict = Depends(policy_require("autonogada", "review")),
+) -> ProviderStatusResponse:
+    return await _build_status_response(db)
 
 
 @router.get(
@@ -60,8 +89,6 @@ async def list_deferred(
     db: AsyncSession = Depends(get_db),
     _: dict = Depends(policy_require("autonogada", "review")),
 ) -> DeferredJobListResponse:
-    jobs = await deferred_jobs.list_resumable(db, limit=100)
-    # also include recently deferred not yet due — simple listing of deferred status
     from sqlalchemy import select
     from models.llm_platform import DeferredLlmJob
 
@@ -74,7 +101,8 @@ async def list_deferred(
         )
     )
     return DeferredJobListResponse(
-        jobs=[deferred_jobs.job_as_dict(j) for j in all_deferred or jobs]
+        api_version=CONTRACT_API_VERSION,
+        jobs=[deferred_jobs.job_as_dict(j) for j in all_deferred],
     )
 
 
@@ -88,7 +116,7 @@ async def resume_deferred(
     _: dict = Depends(policy_require("autonogada", "review")),
 ) -> ResumeJobsResponse:
     resumed = await deferred_jobs.resume_due_jobs(db, runner=_runner, limit=10)
-    return ResumeJobsResponse(resumed=resumed)
+    return ResumeJobsResponse(api_version=CONTRACT_API_VERSION, resumed=resumed)
 
 
 @router.get(
@@ -99,6 +127,11 @@ async def live_discovery(
     _: dict = Depends(policy_require("autonogada", "review")),
 ) -> dict:
     return {
+        "api_version": CONTRACT_API_VERSION,
+        "credentials_present": credential_presence(),
         "providers": [discovery_as_dict(d) for d in discover_all()],
-        "note": "credit_balance is null unless a provider API returns it; never fabricated",
+        "note": (
+            "credit_balance is null unless a provider API returns it; "
+            "MANUAL_CHECK_REQUIRED / UNKNOWN is not proof of free availability"
+        ),
     }

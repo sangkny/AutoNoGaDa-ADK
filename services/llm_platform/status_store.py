@@ -59,6 +59,13 @@ async def upsert_from_discovery(
     if discovery.free_allowance_unit is not None:
         row.free_allowance_unit = discovery.free_allowance_unit
     row.billing_restricted = bool(discovery.billing_restricted)
+    # Always persist balance_source (may be MANUAL_CHECK_REQUIRED / UNKNOWN)
+    if getattr(discovery, "balance_source", None):
+        row.balance_source = discovery.balance_source
+    if getattr(discovery, "selected_model", None):
+        row.selected_model = discovery.selected_model
+    if getattr(discovery, "spend_cap_usd", None) is not None:
+        row.spend_cap_usd = discovery.spend_cap_usd
     if discovery.quota_reset_at is not None:
         row.next_retry_at = discovery.quota_reset_at
         row.reset_source = "probe"
@@ -98,7 +105,12 @@ async def record_failure(
     reason = blocked_reason_for(classified.kind)
     row.blocked_reason = reason
 
-    if classified.kind.value in {"authentication", "credit_exhausted", "daily_quota"}:
+    if classified.kind.value in {
+        "authentication",
+        "credit_exhausted",
+        "daily_quota",
+        "spend_cap",
+    }:
         row.status = "blocked"
         if classified.retry_after_s is not None:
             row.next_retry_at = _utcnow() + timedelta(seconds=classified.retry_after_s)
@@ -149,9 +161,11 @@ async def list_statuses(db: AsyncSession) -> list[ProviderStatusRow]:
 
 
 def row_as_dict(row: ProviderStatusRow) -> dict[str, Any]:
+    balance_source = getattr(row, "balance_source", None) or "UNKNOWN"
     return {
         "provider": row.provider,
         "status": row.status,
+        "selected_model": getattr(row, "selected_model", None),
         "blocked_reason": row.blocked_reason,
         "error_kind": row.error_kind,
         "next_retry_at": row.next_retry_at.isoformat() if row.next_retry_at else None,
@@ -160,8 +174,10 @@ def row_as_dict(row: ProviderStatusRow) -> dict[str, Any]:
         "credit_expires_at": row.credit_expires_at.isoformat()
         if row.credit_expires_at
         else None,
+        "balance_source": balance_source,
         "free_allowance_remaining": row.free_allowance_remaining,
         "free_allowance_unit": row.free_allowance_unit,
+        "spend_cap_usd": getattr(row, "spend_cap_usd", None),
         "billing_restricted": row.billing_restricted,
         "consecutive_failures": row.consecutive_failures,
         "last_error": (row.last_error or "")[:240] or None,
@@ -169,6 +185,8 @@ def row_as_dict(row: ProviderStatusRow) -> dict[str, Any]:
         if row.last_success_at
         else None,
         "updated_at": row.updated_at.isoformat() if row.updated_at else None,
+        "unknown_balance_is_not_free": balance_source
+        in {"UNKNOWN", "MANUAL_CHECK_REQUIRED"},
     }
 
 

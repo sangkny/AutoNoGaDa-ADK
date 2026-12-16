@@ -31,6 +31,7 @@ def _head_ok(txt: str) -> bool:
     return any(
         rev in txt
         for rev in (
+            "adk012_provider_balance_source",
             "adk011_llm_platform",
             "adk010_automation_evidence",
             "adk009_stripe_webhook_events",
