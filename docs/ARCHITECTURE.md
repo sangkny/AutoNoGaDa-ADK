@@ -62,6 +62,8 @@ Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 - Pipeline generate / review / fix / **correct** (bounded review→fix→re-review) with SOFTWARE ontology gates
 - Fail-closed review: explicit final `VERDICT:` line; `code_sha256` / `artifact_hash` binding; token/latency fields
 - SVG-Project-Completion adapter contract: `API-CONTRACT-SVG-VERIFICATION.md`
+- Auth token responses (ADK `api/auth.py`, no shared-libraries edit): additive `expires_in` / `expires_at` from JWT claims
+- LLM status/discovery: model layers `discovered` / `policy_eligible` / `loaded` / `selected` / `inference_verified` with explicit UNKNOWN provenance; separate `provider_state_freshness` vs `discovery_freshness`
 - Monitor + JSON dashboard (`/api/v1/dashboard`)
 - Ontology daily stats (`GET /api/v1/ontology/stats`) — contract: `API-CONTRACT-ONTOLOGY-STATS.md`
 - Ontology evidence list (`GET /api/v1/ontology/evidence`) — DB-backed rows only

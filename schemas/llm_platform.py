@@ -16,6 +16,15 @@ class ProviderStatusResponse(BaseModel):
     )
     routing_policy: str = "CREDIT_FIRST"
     review_allow_external: bool = False
+    # Additive freshness (XPN-001) — separate provider-state vs discovery
+    provider_state_freshness: str = "UNKNOWN"
+    discovery_freshness: str = "UNKNOWN"
+    provider_state_observed_at: str | None = None
+    discovery_observed_at: str | None = None
+    freshness_note: str = (
+        "provider_state_freshness from persisted status updated_at; "
+        "discovery_freshness from live probe probed_at. STALE after 120s."
+    )
     paid_spend_note: str = (
         "No automatic purchases or top-ups. Paid spend requires "
         "ADK_<PROVIDER>_ALLOW_PAID=1 and remaining free allowance. "

@@ -63,10 +63,22 @@ class CreditAwareRouter:
         self.allow_external = allow_external
 
     async def refresh_discovery(self, db: AsyncSession) -> list[dict[str, Any]]:
+        existing = {
+            r.provider: r for r in await status_store.list_statuses(db)
+        }
         out = []
         for d in discover_all():
             await status_store.upsert_from_discovery(db, d)
-            out.append(discovery_as_dict(d))
+            prev = existing.get(d.provider)
+            out.append(
+                discovery_as_dict(
+                    d,
+                    last_success_at=getattr(prev, "last_success_at", None)
+                    if prev
+                    else None,
+                    last_success_model=None,
+                )
+            )
         return out
 
     async def candidates(self, db: AsyncSession) -> list[RouteCandidate]:

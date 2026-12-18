@@ -31,3 +31,28 @@ When a change is portfolio-visible (breaking API, shared auth/policy assumption,
 - Do not publish empty `.github/` stubs (`CI_DEFERRED`).  
 - Prefer focused Docker pytest over cloud CI.  
 - Continue roadmap in `docs/ROADMAP.md` without waiting on unrelated products.
+
+## Documentation depth — LIGHT vs FULL
+
+When changing this repo, choose a documentation depth and record it in the PR/report.
+
+### LIGHT (default for focused code/docs fixes)
+
+Update only the docs that the change directly touches (usually API contract + brief ledger note). Skip Architecture/Roadmap/Handover unless behavior or roadmap status changes.
+
+### FULL (API contract / portfolio-visible / XPN-001)
+
+Complete **D1–D8** before claiming done:
+
+| ID | Artifact | Required content |
+|----|----------|------------------|
+| D1 | `docs/ARCHITECTURE.md` | Surface / ownership / additive contract note |
+| D2 | `docs/ROADMAP.md` | Status of the change (done / next / non-goal) |
+| D3 | `docs/API-CONTRACT-*.md` | Additive fields + compatibility + UNKNOWN rules |
+| D4 | `docs/EXPERIMENT_LEDGER.md` | Evidence / NOT_RUN / SHA |
+| D5 | `docs/CURSOR_HANDOVER.md` | Checkpoint + verify commands |
+| D6 | XPN-001 consumer notice | One-paragraph intent; no peer edits; no auto-merge |
+| D7 | Regression evidence | Focused Docker pytest (prefer over cloud CI) |
+| D8 | Limitations | Explicit UNKNOWN / NOT_RUN / non-goals |
+
+**Forbidden in both modes:** fabricating execution evidence · peer-repo edits · automatic gitlink updates · logging secrets.

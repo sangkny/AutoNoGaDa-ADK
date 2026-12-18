@@ -49,6 +49,22 @@ Env: `ADK_ROUTING_POLICY` (default `CREDIT_FIRST`).
 `credit_balance` / `credit_expires_at` — null unless observed  
 `free_allowance_remaining` — from `ADK_<PROVIDER>_FREE_ALLOWANCE` (authorized free units; decremented on success)
 
+### Model inventory layers (additive — XPN-001)
+
+| Layer | Field | Evidence rule |
+|-------|-------|---------------|
+| discovered | `models` / `discovered_models` | Provider probe list |
+| policy_eligible | `policy_eligible_models` | ADK routing under CREDIT_FIRST / external gates |
+| loaded | `loaded_models` + `*_status` + `*_provenance` | Local: LM Studio `/models`; remote: **UNKNOWN** |
+| selected | `selected_model` | Unchanged |
+| inference_verified | `inference_verified_models` + status/provenance | **UNKNOWN** unless concrete model success recorded |
+
+`provider_state_freshness` vs `discovery_freshness` are reported separately (`LIVE`/`STALE`/`UNKNOWN`).
+
+### Auth token expiry (additive — XPN-001)
+
+`POST /api/v1/auth/token` (and refresh/oauth): `expires_in` + `expires_at` derived from issued JWT `exp`/`iat`. No shared-libraries peer edit.
+
 ## Review response (backward compatible)
 
 Existing fields unchanged. Additive:
