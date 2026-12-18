@@ -2,10 +2,10 @@
 
 **API version:** `v1`  
 **ADK floor:** `main` includes merged PR #2 (`137af1e` dual E4B review) + `feat/credit-aware-multi-provider`  
-**Status:** **PUBLISHED on `main`** via PR #4 merge `2cfb122`  
+**Status:** **PUBLISHED on `main`** — PR #4 `2cfb122` + PR #5 `e536e1e` (auth expiry + model layers)  
 **shared-libraries:** `efa81f0` pin · `llm.contracts` v0.1.0 adopted in ADK discovery/errors  
-**XPN-001:** `docs/XPN-001-PR4-SVG-PCT.md` (SVG-PCT notify; no peer edits)  
-**Acceptance / merge:** `docs/PR4-PREMERGE-ACCEPTANCE.md` · `docs/PR4-MERGED.md`  
+**XPN-001:** `docs/XPN-001-SVG-PCT-AUTH-MODEL-METADATA.md` (auth/model metadata; no peer edits)  
+**Acceptance / merge:** `docs/PR5-MERGED.md` · operational freeze  
 
 **Base URL (dev):** `http://localhost:8002` → container `:8000`
 

@@ -4,7 +4,8 @@
 **To:** SVG-Project-Completion (PCT) consumer owners  
 **Date:** 2026-12-19  
 **Responds to:** SVG-PCT `docs/XPN-001-ADK-AUTH-TOKEN-METADATA.md` (checkpoint `3dd7da3` / PR #9)  
-**Action:** Notification only — **no peer-repo edits**, **no auto-merge**, **no gitlink bump**.
+**ADK status:** PR #5 **MERGED** as `e536e1e` — runtime `/health` reports that SHA; auth expiry verified live  
+**Action:** Notification only — **no peer-repo edits**, **no gitlink bump**. SVG-PCT may consume published contracts on `main`. Operational freeze on ADK.
 
 ## Intent (one paragraph)
 

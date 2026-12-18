@@ -154,3 +154,13 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | Notice | `docs/XPN-001-SVG-PCT-AUTH-MODEL-METADATA.md` |
 | Unit tests | `test_xpn001_auth_model_metadata` + platform/p0/env — **44 passed** (Docker) |
 | Live auth | `expires_in=3600` · `expires_at` ISO · `expiry_provenance=jwt_exp_claim` (token value not logged) |
+
+## E-2026-12-19b — PR #5 merged + operational freeze
+
+| Item | Value |
+|------|-------|
+| Merge | **`e536e1e`** on `main` |
+| Gates | Docker focused **31 passed** pre-merge |
+| Runtime | `/health` SHA match · auth expiry verified · status backward compatible |
+| XPN-001 | `docs/XPN-001-SVG-PCT-AUTH-MODEL-METADATA.md` post-merge notify |
+| Mode | **Operational freeze** |
