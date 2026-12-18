@@ -37,6 +37,10 @@ def _policy() -> RoutingPolicy:
 
 
 async def _build_status_response(db: AsyncSession) -> ProviderStatusResponse:
+    from datetime import datetime
+
+    from services.llm_platform.model_inventory import freshness_from_timestamp
+
     settings = get_settings()
     policy = _policy()
     router_impl = CreditAwareRouter(
@@ -44,7 +48,31 @@ async def _build_status_response(db: AsyncSession) -> ProviderStatusResponse:
         allow_external=bool(settings.review_allow_external),
     )
     discovery = await router_impl.refresh_discovery(db)
-    statuses = [status_store.row_as_dict(r) for r in await status_store.list_statuses(db)]
+    rows = await status_store.list_statuses(db)
+    statuses = [status_store.row_as_dict(r) for r in rows]
+
+    # Provider-state freshness: newest persisted updated_at
+    newest_state = None
+    for r in rows:
+        ts = getattr(r, "updated_at", None)
+        if ts is not None and (newest_state is None or ts > newest_state):
+            newest_state = ts
+    state_fresh = freshness_from_timestamp(newest_state)
+
+    # Discovery freshness: newest probed_at from live discovery payloads
+    newest_probe = None
+    for d in discovery:
+        raw = d.get("probed_at")
+        if not raw:
+            continue
+        try:
+            ts = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if newest_probe is None or ts > newest_probe:
+            newest_probe = ts
+    disc_fresh = freshness_from_timestamp(newest_probe)
+
     return ProviderStatusResponse(
         api_version=CONTRACT_API_VERSION,
         providers=statuses,
@@ -52,6 +80,10 @@ async def _build_status_response(db: AsyncSession) -> ProviderStatusResponse:
         credentials_present=credential_presence(),
         routing_policy=policy.value,
         review_allow_external=bool(settings.review_allow_external),
+        provider_state_freshness=state_fresh["freshness"],
+        discovery_freshness=disc_fresh["freshness"],
+        provider_state_observed_at=state_fresh["observed_at"],
+        discovery_observed_at=disc_fresh["observed_at"],
     )
 
 
@@ -126,13 +158,33 @@ async def resume_deferred(
 async def live_discovery(
     _: dict = Depends(policy_require("autonogada", "review")),
 ) -> dict:
+    from datetime import datetime
+
+    from services.llm_platform.model_inventory import freshness_from_timestamp
+
+    providers = [discovery_as_dict(d) for d in discover_all()]
+    newest = None
+    for d in providers:
+        raw = d.get("probed_at")
+        if not raw:
+            continue
+        try:
+            ts = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if newest is None or ts > newest:
+            newest = ts
+    disc_fresh = freshness_from_timestamp(newest)
     return {
         "api_version": CONTRACT_API_VERSION,
         "credentials_present": credential_presence(),
-        "providers": [discovery_as_dict(d) for d in discover_all()],
+        "providers": providers,
+        "discovery_freshness": disc_fresh["freshness"],
+        "discovery_observed_at": disc_fresh["observed_at"],
         "note": (
             "credit_balance is null unless a provider API returns it; "
-            "MANUAL_CHECK_REQUIRED / UNKNOWN is not proof of free availability"
+            "MANUAL_CHECK_REQUIRED / UNKNOWN is not proof of free availability. "
+            "loaded/inference layers use explicit provenance; UNKNOWN ≠ available."
         ),
     }
 

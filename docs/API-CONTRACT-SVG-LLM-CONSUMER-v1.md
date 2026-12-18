@@ -23,6 +23,18 @@
 
 Auth: Bearer via `POST /api/v1/auth/token`.
 
+### Auth token response (additive — XPN-001)
+
+| Field | Rule |
+|-------|------|
+| `access_token` | Unchanged |
+| `token_type` | `"bearer"` |
+| `expires_in` | Seconds — derived from issued JWT `exp−iat` (**not** invented) |
+| `expires_at` | ISO-8601 UTC from JWT `exp` |
+| `expiry_provenance` | `jwt_exp_claim` \| `UNKNOWN` |
+
+Existing consumers that ignore unknown fields remain compatible.
+
 ## `/api/v1/llm/v1/status` fields
 
 | Field | Rule |
@@ -31,14 +43,25 @@ Auth: Bearer via `POST /api/v1/auth/token`.
 | `credentials_present` | Booleans only — **never** secret values |
 | `providers[].status` | `available` \| `cooldown` \| `blocked` \| `unknown` |
 | `providers[].selected_model` | Concrete model id (E4B / gpt-… / gemini-…) |
+| `providers[].discovered_models` / `models` | Probe inventory |
+| `providers[].policy_eligible_models` | ADK may select under current policy/credit gates |
+| `providers[].loaded_models` | Only when status=`KNOWN`; else `[]` + provenance |
+| `providers[].loaded_models_status` | `KNOWN` \| `UNKNOWN` |
+| `providers[].loaded_models_provenance` | e.g. `lm_studio_models_list` \| `not_applicable_remote_api` |
+| `providers[].inference_verified_models` | Only when status=`KNOWN`; else `[]` |
+| `providers[].inference_verified_status` | `KNOWN` \| `UNKNOWN` |
+| `providers[].inference_verified_provenance` | Explicit evidence source or `no_inference_probe_this_session` |
 | `providers[].next_retry_at` | ISO timestamp or **null** (never invented) |
 | `providers[].reset_source` | `retry_after_header` \| `circuit_breaker_default` \| `operator_allowance` \| `probe` \| `none` |
 | `providers[].balance_source` | `LOCAL_UNLIMITED` \| `PROVIDER_API` \| `OPERATOR_ALLOWANCE` \| `UNKNOWN` \| `MANUAL_CHECK_REQUIRED` |
 | `providers[].credit_balance` | Numeric **only** when `balance_source=PROVIDER_API`; else null |
 | `providers[].blocked_reason` | `temporary_rate_limit` \| `daily_quota_exhausted` \| `spend_cap_reached` \| `credit_exhausted` \| `authentication_error` \| `service_outage` \| … |
 | `providers[].unknown_balance_is_not_free` | `true` when balance is UNKNOWN / MANUAL_CHECK_REQUIRED |
+| `provider_state_freshness` | `LIVE` \| `STALE` \| `UNKNOWN` (from persisted `updated_at`) |
+| `discovery_freshness` | `LIVE` \| `STALE` \| `UNKNOWN` (from live `probed_at`) |
 
-**Hard rule:** `UNKNOWN` or `MANUAL_CHECK_REQUIRED` is **not** proof of free credits.
+**Hard rule:** `UNKNOWN` or `MANUAL_CHECK_REQUIRED` is **not** proof of free credits.  
+**Hard rule:** `loaded_models_status=UNKNOWN` / `inference_verified_status=UNKNOWN` is **not** proof the model is available or verified.
 
 ## Routing policies
 

@@ -138,3 +138,19 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | Live NOT_RUN preserved | Gemini Flash/Pro inference · process restart · Actions billable minutes N/A |
 | CI audit | `docs/reports/PR4-GITHUB-ACTIONS-AUDIT.md` — **0** workflow runs; empty stubs not published |
 | Consumer | Final contracts published · XPN-001 updated |
+
+## E-2026-12-19 — XPN-001 auth expiry + model status metadata
+
+| Item | Value |
+|------|-------|
+| Branch | `feat/xpn001-auth-model-metadata` |
+| Stimulus | SVG-PCT PR #9 / main `3dd7da3` · `XPN-001-ADK-AUTH-TOKEN-METADATA.md` |
+| Auth | `expires_in`/`expires_at` from JWT claims (ADK `api/auth.py`; no peer edit) |
+| Model layers | discovered / policy_eligible / loaded / selected / inference_verified + provenance |
+| Freshness | `provider_state_freshness` ≠ `discovery_freshness` |
+| CREDIT_FIRST / UNKNOWN credit | Preserved |
+| Paid / GPU probes | **NOT_RUN** (forbidden by constraints) |
+| Docs depth | **FULL D1–D8** |
+| Notice | `docs/XPN-001-SVG-PCT-AUTH-MODEL-METADATA.md` |
+| Unit tests | `test_xpn001_auth_model_metadata` + platform/p0/env — **44 passed** (Docker) |
+| Live auth | `expires_in=3600` · `expires_at` ISO · `expiry_provenance=jwt_exp_claim` (token value not logged) |

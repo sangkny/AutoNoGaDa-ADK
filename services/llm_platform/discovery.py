@@ -327,14 +327,20 @@ def discover_all() -> list[ProviderDiscovery]:
     return [discover_local(), discover_openai(), discover_google()]
 
 
-def discovery_as_dict(d: ProviderDiscovery) -> dict[str, Any]:
+def discovery_as_dict(
+    d: ProviderDiscovery,
+    *,
+    last_success_at: datetime | None = None,
+    last_success_model: str | None = None,
+) -> dict[str, Any]:
     from services.llm_platform.contract_bridge import (
         fetch_shared_provider_status,
         shared_contract_version,
     )
+    from services.llm_platform.model_inventory import enrich_discovery_dict
 
     shared = fetch_shared_provider_status(d.provider)
-    return {
+    base = {
         "provider": d.provider,
         "configured": d.configured,
         "credential_present": d.credential_present,
@@ -366,3 +372,8 @@ def discovery_as_dict(d: ProviderDiscovery) -> dict[str, Any]:
         "shared_libraries_contract_version": shared_contract_version(),
         "shared_contract_status": shared,
     }
+    return enrich_discovery_dict(
+        base,
+        last_success_at=last_success_at,
+        last_success_model=last_success_model,
+    )

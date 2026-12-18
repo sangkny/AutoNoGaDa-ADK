@@ -161,11 +161,60 @@ async def list_statuses(db: AsyncSession) -> list[ProviderStatusRow]:
 
 
 def row_as_dict(row: ProviderStatusRow) -> dict[str, Any]:
+    from services.llm_platform.model_inventory import (
+        freshness_from_timestamp,
+        inference_verified_for_provider,
+        loaded_models_for_provider,
+        policy_eligible_models,
+    )
+
     balance_source = getattr(row, "balance_source", None) or "UNKNOWN"
+    selected = getattr(row, "selected_model", None)
+    # Persisted rows may not carry full model lists — keep empty rather than invent
+    discovered: list[str] = []
+    if selected:
+        discovered = [selected]
+    eligible, eligible_note = policy_eligible_models(
+        provider=row.provider,
+        discovered=discovered,
+        balance_source=balance_source,
+        free_allowance_remaining=row.free_allowance_remaining,
+        credit_balance=row.credit_balance,
+    )
+    loaded = loaded_models_for_provider(
+        provider=row.provider,
+        discovered=discovered if row.provider == "local" else [],
+    )
+    # For persisted local status without live list, loaded is UNKNOWN unless we
+    # have a models list on the row (we do not) — override local empty discovery
+    if row.provider == "local" and not discovered:
+        loaded = {
+            "loaded_models": [],
+            "loaded_models_status": "UNKNOWN",
+            "loaded_models_provenance": "persisted_row_without_live_models_list",
+        }
+    inferred = inference_verified_for_provider(
+        provider=row.provider,
+        selected_model=selected,
+        last_success_at=row.last_success_at,
+        last_success_model=None,  # model id not persisted on success yet
+    )
+    state_fresh = freshness_from_timestamp(row.updated_at)
     return {
         "provider": row.provider,
         "status": row.status,
-        "selected_model": getattr(row, "selected_model", None),
+        "selected_model": selected,
+        "models": discovered,
+        "discovered_models": discovered,
+        "policy_eligible_models": eligible,
+        "policy_eligible_note": eligible_note,
+        "loaded_models": loaded["loaded_models"],
+        "loaded_models_status": loaded["loaded_models_status"],
+        "loaded_models_provenance": loaded["loaded_models_provenance"],
+        "inference_verified_models": inferred["inference_verified_models"],
+        "inference_verified_status": inferred["inference_verified_status"],
+        "inference_verified_provenance": inferred["inference_verified_provenance"],
+        "inference_ok": inferred["inference_ok"],
         "blocked_reason": row.blocked_reason,
         "error_kind": row.error_kind,
         "next_retry_at": row.next_retry_at.isoformat() if row.next_retry_at else None,
@@ -185,6 +234,9 @@ def row_as_dict(row: ProviderStatusRow) -> dict[str, Any]:
         if row.last_success_at
         else None,
         "updated_at": row.updated_at.isoformat() if row.updated_at else None,
+        "provider_state_freshness": state_fresh["freshness"],
+        "provider_state_observed_at": state_fresh["observed_at"],
+        "provider_state_freshness_provenance": state_fresh["freshness_provenance"],
         "unknown_balance_is_not_free": balance_source
         in {"UNKNOWN", "MANUAL_CHECK_REQUIRED"},
     }
