@@ -1,29 +1,34 @@
 ﻿# AutoNoGaDa-ADK — Cursor Handover
 
-> Updated: 2026-12-19 · Host: MEDIIOT-SKLEE · Branch: `main` (**operational freeze**)
+> Updated: 2026-12-19 · Host: MEDIIOT-SKLEE · Branch: `feat/yaml-md-verdict-reliability`
 
 ## Checkpoint
 
 | Item | Value |
 |------|-------|
-| `main` tip | PR #5 merge **`e536e1e`** |
-| Feature floor | PR #4 `2cfb122` + PR #5 auth/model metadata |
+| `main` tip | PR #5 merge **`e536e1e`** + freeze docs `93273ea` |
+| This branch | YAML/Markdown VERDICT reliability (Owner-requested unfreeze) |
 | Shared-libraries | **`efa81f0`** pin (no peer edits) |
 | Portfolio | `PORTFOLIO-ARCH-2026-12-03.2` @ parent `2570cce` |
 | Astryx | `NOT_APPLICABLE` |
 | CI | `CI_DEFERRED` · Docker pytest preferred |
-| Mode | **Operational freeze** — no further feature work |
+| Mode | Feature PR open; **do not merge** until Owner approval |
 
-## Verified on runtime (no restart)
+## Verify
 
-- `/health` → `commit_sha=e536e1e…` · ok  
-- `POST /api/v1/auth/token` → `expires_in` / `expires_at` / `jwt_exp_claim`  
-- `/api/v1/llm/v1/status` → additive layers; CREDIT_FIRST; consumer-compatible  
+```text
+docker exec autonogada-api-dev pytest tests -q --tb=line
+python scripts/run_yaml_md_review_benchmark.py --phase after --repeats 3
+```
 
-## Docs depth for this sync
+Expect after pack: VERDICT parse ≥ 0.95, expected FAIL cases PASS = 0, `provider=local`.
 
-**LIGHT+** (merge acceptance): Roadmap · Handover · XPN-001 · PR5-MERGED · consumer contract status. FULL D1–D8 already completed on the feature PR.
+Golden report: `docs/benchmarks/yaml_md_review_report.md`.
+
+## Docs depth
+
+**FULL D1–D8** for this consumer-visible review behavior + additive `review_meta`.
 
 ## Next
 
-Frozen. Owner must explicitly unfreeze before new ADK features. SVG-PCT consumes published contracts; no peer edits from ADK.
+Open PR; wait for Owner merge. No peer-repo edits. No parent gitlink bump.

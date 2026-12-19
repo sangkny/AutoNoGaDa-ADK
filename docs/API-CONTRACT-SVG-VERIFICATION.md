@@ -68,6 +68,7 @@ Base URL (dev compose): `http://localhost:8002` → container `:8000`.
 | `deferred` | Additive: true when queued awaiting provider recovery |
 | `latency_ms` / `tokens_*` | Measured values; consumers must not invent `0` when absent |
 | `ontology_*` | Informational only — must not alone decide `passed` |
+| `review_meta` | Optional additive diagnostics (`language`, finish reasons, `verdict_requery`, truncation). Consumers may ignore. |
 
 ### Dual review (text vs json_schema)
 
@@ -143,7 +144,7 @@ Stops on `verifier_unavailable`, `repeated_code`, `timeout`, `token_budget`,
 1. Ambiguous / missing / trailing-text / conflicting dual verdicts → `passed=false` + `LLM_UNAVAILABLE:`.  
 2. Python syntax errors → fail before LLM; `static_errors` populated.  
 3. Wrong LM Studio URL / down / per-call deadline → never `passed=true`.  
-4. Instruction-echo text inside source is redacted for the LLM preview; verdict parse stays strict.  
+4. Instruction-echo text inside source is redacted for the LLM preview; verdict parse stays strict. YAML/Markdown previews also isolate the document and redact standalone source `VERDICT:` lines. One verdict-only requery may run if the text mode lacks a last VERDICT line; requery is recorded in `review_meta` and does not relax the parser.  
 5. `/correct` does **not** call Fixer after `LLM_UNAVAILABLE`.  
 6. Missing or mismatched `code_sha256` / `artifact_hash` → stop (`hash_missing` / `hash_mismatch`).
 

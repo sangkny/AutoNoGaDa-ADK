@@ -515,8 +515,10 @@ class PipelineRunner:
             normalize_source_for_hash,
         )
         from services.review_static import (
+            DOC_REVIEW_MAX_TOKENS_FLOOR,
             REVIEW_FINAL_LINE_INSTRUCTION,
             assess_llm_completion,
+            normalize_review_language,
             sanitize_code_for_llm_review,
             static_check,
         )
@@ -551,6 +553,7 @@ class PipelineRunner:
             "routing_policy": None,
             "route_attempts": [],
             "deferred": False,
+            "review_meta": None,
         }
         try:
             if expected_sha256 is not None and str(expected_sha256).strip():
@@ -565,12 +568,21 @@ class PipelineRunner:
 
             static = static_check(code, language)
             out["static_errors"] = list(static.errors)
-            code_for_llm, sanitize_notes = sanitize_code_for_llm_review(code)
+            review_kind = normalize_review_language(language)
+            code_for_llm, sanitize_notes = sanitize_code_for_llm_review(
+                code, language
+            )
             out["sanitize_notes"] = list(sanitize_notes)
 
-            base_hint = context or (
-                "제공된 코드의 품질·보안·파이썬 관례를 검토하세요."
-            )
+            if context:
+                base_hint = context
+            elif review_kind in {"yaml", "markdown", "document"}:
+                base_hint = (
+                    "제공된 YAML/Markdown 문서의 완전성·문법·필수 항목을 검토하세요. "
+                    "파이썬 관례를 적용하지 마세요."
+                )
+            else:
+                base_hint = "제공된 코드의 품질·보안·파이썬 관례를 검토하세요."
             hint = f"{base_hint}\n\n{REVIEW_FINAL_LINE_INSTRUCTION}"
             tokens_est = estimate_tokens(code, hint)
             out["tokens_estimated"] = tokens_est
@@ -600,10 +612,14 @@ class PipelineRunner:
                 from services.review_llm import routed_dual_review
 
                 try:
+                    max_tokens = int(settings.review_response_max_tokens)
+                    if review_kind in {"yaml", "markdown", "document"}:
+                        max_tokens = max(max_tokens, DOC_REVIEW_MAX_TOKENS_FLOOR)
                     dual = await routed_dual_review(
                         code_for_llm,
                         context=base_hint,
-                        max_tokens=int(settings.review_response_max_tokens),
+                        language=language,
+                        max_tokens=max_tokens,
                         timeout_ms=int(settings.review_call_timeout_ms),
                         db=db,
                         policy=getattr(settings, "routing_policy", "CREDIT_FIRST"),
@@ -630,6 +646,7 @@ class PipelineRunner:
                 out["routing_policy"] = dual.routing_policy
                 out["route_attempts"] = list(dual.route_attempts or [])
                 out["deferred"] = bool(dual.deferred)
+                out["review_meta"] = dict(dual.review_meta or {})
                 if dual.tokens_input is not None:
                     out["tokens_input"] = dual.tokens_input
                 if dual.tokens_output is not None:

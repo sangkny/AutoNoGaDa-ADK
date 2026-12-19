@@ -164,3 +164,17 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | Runtime | `/health` SHA match · auth expiry verified · status backward compatible |
 | XPN-001 | `docs/XPN-001-SVG-PCT-AUTH-MODEL-METADATA.md` post-merge notify |
 | Mode | **Operational freeze** |
+
+## E-2026-12-19c — YAML/Markdown VERDICT reliability
+
+| Item | Value |
+|------|-------|
+| Branch | `feat/yaml-md-verdict-reliability` |
+| Pack | `golden_yaml_md_review_v1` · 22×3 = 66 · local E4B only |
+| Baseline parse / label / length | 0.9697 / 0.6061 / 0.0000 · FAIL→PASS 0 |
+| After parse / label / length | **1.0000 / 0.9697 / 0.0000** · FAIL→PASS **0** |
+| After provider | 66/66 `local` |
+| Report | `docs/benchmarks/yaml_md_review_report.md` |
+| Docker pytest | **250 passed** (full `tests/`) |
+| Paid LLM | **NOT_RUN** |
+| Docs depth | **FULL D1–D8** |
