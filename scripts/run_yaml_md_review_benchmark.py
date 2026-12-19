@@ -79,6 +79,8 @@ def classify_cause(body: dict | None, parsed: str | None) -> str:
     llm = str(body.get("llm_review") or "")
     meta = body.get("review_meta") or {}
     fr = str(meta.get("text_finish_reason") or meta.get("finish_reason") or "")
+    if "CONTEXT_EXCEEDED" in fb or "Context size has been exceeded" in fb:
+        return "context_exceeded"
     if "finish_reason=length" in fb or fr.lower() == "length":
         return "truncated_length"
     if parsed is None:
@@ -95,6 +97,12 @@ def summarize(rows: list[dict]) -> dict:
     parsed_n = sum(1 for r in rows if r["verdict_parsed"])
     match_n = sum(1 for r in rows if r["label_match"])
     length_n = sum(1 for r in rows if r["cause"] == "truncated_length")
+    ctx_n = sum(
+        1
+        for r in rows
+        if r["cause"] == "context_exceeded"
+        or "CONTEXT_EXCEEDED" in str((r.get("review_meta") or {}))
+    )
     fail_pass = [
         r
         for r in rows
@@ -108,6 +116,7 @@ def summarize(rows: list[dict]) -> dict:
         "verdict_parse_success_rate": round(parsed_n / n, 4) if n else None,
         "label_match_rate": round(match_n / n, 4) if n else None,
         "finish_reason_length_rate": round(length_n / n, 4) if n else None,
+        "context_exceeded_count": ctx_n,
         "fail_cases_with_pass": len(fail_pass),
         "causes": causes,
     }
@@ -122,9 +131,18 @@ def main() -> int:
         default="",
         help="Output JSON path (default docs/benchmarks/yaml_md_review_<phase>.json)",
     )
+    ap.add_argument(
+        "--case-id",
+        action="append",
+        default=[],
+        help="Optional case id filter (repeatable)",
+    )
     args = ap.parse_args()
     pack = json.loads(PACK.read_text(encoding="utf-8"))
     cases = pack["cases"]
+    if args.case_id:
+        wanted = set(args.case_id)
+        cases = [c for c in cases if c["id"] in wanted]
     tok = _token()
     rows: list[dict] = []
     for rep in range(1, args.repeats + 1):

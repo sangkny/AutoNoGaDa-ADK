@@ -16,9 +16,16 @@ from typing import Any  # noqa: F401 — used by routed_dual_review db/payload t
 
 import httpx
 
+from services.review_context import (
+    estimate_review_tokens,
+    input_token_budget,
+    is_context_exceeded_error,
+    merge_chunk_verdicts,
+    plan_review_chunks,
+    resolve_review_context_tokens,
+)
 from services.review_static import (
     DOC_CONTEXT_MAX_CHARS,
-    DOC_INPUT_MAX_CHARS,
     REVIEW_FINAL_LINE_INSTRUCTION,
     clip_review_text,
     isolate_document_for_review,
@@ -163,9 +170,7 @@ def _prepare_review_payload(
     body = code or ""
     hint = context
     if _is_document_kind(kind):
-        body, meta["input_truncated"] = clip_review_text(
-            body, DOC_INPUT_MAX_CHARS, "DOCUMENT"
-        )
+        # Long documents are split by token budget instead of silently truncated.
         if hint:
             hint, meta["context_truncated"] = clip_review_text(
                 hint, DOC_CONTEXT_MAX_CHARS, "CONTEXT"
@@ -319,9 +324,12 @@ async def _chat_completion(
             )
         latency_ms = int((time.perf_counter() - t0) * 1000.0)
         if r.status_code >= 400:
+            err = f"HTTP {r.status_code}: {r.text[:240]}"
+            if is_context_exceeded_error(r.text) or is_context_exceeded_error(err):
+                err = "CONTEXT_EXCEEDED"
             return ModeResult(
                 mode=mode,
-                error=f"HTTP {r.status_code}: {r.text[:240]}",
+                error=err,
                 latency_ms=latency_ms,
             )
         data = r.json()
@@ -352,9 +360,12 @@ async def _chat_completion(
             latency_ms=int((time.perf_counter() - t0) * 1000.0),
         )
     except Exception as exc:
+        err = f"{type(exc).__name__}: {exc}"
+        if is_context_exceeded_error(err):
+            err = "CONTEXT_EXCEEDED"
         return ModeResult(
             mode=mode,
-            error=f"{type(exc).__name__}: {exc}",
+            error=err,
             latency_ms=int((time.perf_counter() - t0) * 1000.0),
         )
 
@@ -367,6 +378,229 @@ def _sum_tokens(*vals: int | None) -> int | None:
 
 
 async def dual_review_code(
+    code: str,
+    *,
+    context: str | None = None,
+    language: str | None = None,
+    model: str = E4B_MODEL,
+    max_tokens: int = 1024,
+    timeout_ms: int = 90_000,
+    temperature: float = 0.1,
+) -> DualReviewResult:
+    """Run dual review, splitting first when the loaded context would be exceeded."""
+    ctx_limit, ctx_source = resolve_review_context_tokens(
+        model, base_url=_local_base_url()
+    )
+    estimated = estimate_review_tokens(code) + estimate_review_tokens(context)
+    if ctx_limit:
+        budget = input_token_budget(ctx_limit, max_tokens)
+        if estimated > budget:
+            chunks = plan_review_chunks(
+                code,
+                language=language,
+                context=context,
+                budget_tokens=budget,
+            )
+            if len(chunks) > 1:
+                return await _dual_review_chunks(
+                    chunks,
+                    context=context,
+                    language=language,
+                    model=model,
+                    max_tokens=max_tokens,
+                    timeout_ms=timeout_ms,
+                    temperature=temperature,
+                    context_limit=ctx_limit,
+                    context_source=ctx_source,
+                    estimated_tokens=estimated,
+                )
+    out = await _dual_review_once(
+        code,
+        context=context,
+        language=language,
+        model=model,
+        max_tokens=max_tokens,
+        timeout_ms=timeout_ms,
+        temperature=temperature,
+    )
+    overflow = (
+        is_context_exceeded_error(out.unavailable_reason)
+        or is_context_exceeded_error(out.text.error)
+        or is_context_exceeded_error(out.json_mode.error)
+        or out.text.error == "CONTEXT_EXCEEDED"
+        or out.json_mode.error == "CONTEXT_EXCEEDED"
+    )
+    if overflow and ctx_limit:
+        budget = input_token_budget(ctx_limit, max_tokens)
+        chunks = plan_review_chunks(
+            code,
+            language=language,
+            context=context,
+            budget_tokens=budget,
+        )
+        if len(chunks) == 1:
+            # Force a section/window split after a confirmed overflow.
+            chunks = plan_review_chunks(
+                code,
+                language=language,
+                context=context,
+                budget_tokens=max(256, budget // 2),
+            )
+        if len(chunks) > 1:
+            return await _dual_review_chunks(
+                chunks,
+                context=context,
+                language=language,
+                model=model,
+                max_tokens=max_tokens,
+                timeout_ms=timeout_ms,
+                temperature=temperature,
+                context_limit=ctx_limit,
+                context_source=ctx_source,
+                estimated_tokens=estimated,
+            )
+    meta = dict(out.review_meta or {})
+    meta.update(
+        {
+            "context_tokens": ctx_limit,
+            "context_source": ctx_source,
+            "input_tokens_estimated": estimated,
+            "chunk_count": 1,
+            "chunks": [
+                {
+                    "id": "document",
+                    "verdict": out.verdict,
+                    "unavailable": bool(out.unavailable_reason),
+                }
+            ],
+            "split": "none",
+        }
+    )
+    out.review_meta = meta
+    if overflow:
+        out.unavailable_reason = "LLM_UNAVAILABLE: CONTEXT_EXCEEDED"
+        out.feedback = out.unavailable_reason
+        out.verdict = None
+    return out
+
+
+async def _dual_review_chunks(
+    chunks: list[dict[str, Any]],
+    *,
+    context: str | None,
+    language: str | None,
+    model: str,
+    max_tokens: int,
+    timeout_ms: int,
+    temperature: float,
+    context_limit: int,
+    context_source: str,
+    estimated_tokens: int,
+) -> DualReviewResult:
+    t0 = time.perf_counter()
+    rows: list[dict[str, Any]] = []
+    parts: list[str] = []
+    tokens_in = 0
+    tokens_out = 0
+    llm_used = False
+    last: DualReviewResult | None = None
+    n = len(chunks)
+    for i, chunk in enumerate(chunks, start=1):
+        chunk_hint = (
+            f"{context or ''}\n\n"
+            f"This is chunk {i}/{n} ({chunk['id']}) of a larger artifact. "
+            "Judge only this fragment's well-formedness and local completeness. "
+            "Do not FAIL solely because document-level keys live in another chunk."
+        ).strip()
+        one = await _dual_review_once(
+            chunk["text"],
+            context=chunk_hint,
+            language=chunk.get("language") or language,
+            model=model,
+            max_tokens=max_tokens,
+            timeout_ms=timeout_ms,
+            temperature=temperature,
+        )
+        last = one
+        llm_used = llm_used or one.llm_used
+        if one.tokens_input:
+            tokens_in += int(one.tokens_input)
+        if one.tokens_output:
+            tokens_out += int(one.tokens_output)
+        unavailable = bool(one.unavailable_reason) or one.verdict not in {
+            "PASS",
+            "FAIL",
+        }
+        if one.unavailable_reason and (
+            "CONTEXT_EXCEEDED" in (one.unavailable_reason or "")
+            or one.text.error == "CONTEXT_EXCEEDED"
+            or one.json_mode.error == "CONTEXT_EXCEEDED"
+        ):
+            unavailable = True
+        rows.append(
+            {
+                "id": chunk["id"],
+                "verdict": None if unavailable else one.verdict,
+                "unavailable": unavailable,
+                "verdict_source": one.reconcile_note,
+            }
+        )
+        if one.llm_review.strip():
+            parts.append(f"[chunk {i}/{n} {chunk['id']}]\n{one.llm_review.strip()}")
+    verdict, unavailable_reason, note = merge_chunk_verdicts(rows)
+    if any(
+        r.get("unavailable")
+        and last is not None
+        and (
+            last.text.error == "CONTEXT_EXCEEDED"
+            or last.json_mode.error == "CONTEXT_EXCEEDED"
+        )
+        for r in rows
+    ):
+        unavailable_reason = "LLM_UNAVAILABLE: CONTEXT_EXCEEDED"
+        verdict = None
+        note = "chunk_context_exceeded"
+    llm_review = "\n\n".join(parts)
+    if verdict in {"PASS", "FAIL"}:
+        llm_review = (llm_review + f"\nVERDICT: {verdict}").strip()
+    feedback = (
+        unavailable_reason
+        if unavailable_reason
+        else ("LLM verdict PASS" if verdict == "PASS" else "LLM verdict FAIL")
+    )
+    meta = {
+        "language": normalize_review_language(language),
+        "context_tokens": context_limit,
+        "context_source": context_source,
+        "input_tokens_estimated": estimated_tokens,
+        "chunk_count": n,
+        "chunks": rows,
+        "split": chunks[0].get("split") if chunks else "none",
+        "max_tokens": max_tokens,
+        "verdict_requery": False,
+    }
+    return DualReviewResult(
+        verdict=verdict,
+        unavailable_reason=unavailable_reason,
+        llm_review=llm_review,
+        feedback=feedback or "",
+        llm_used=llm_used,
+        model=model,
+        text=last.text if last else ModeResult("text"),
+        json_mode=last.json_mode if last else ModeResult("json_schema"),
+        reconcile_note=note,
+        tokens_input=tokens_in or None,
+        tokens_output=tokens_out or None,
+        tokens_estimated=estimated_tokens,
+        tokens_source="provider" if tokens_in or tokens_out else "estimated",
+        latency_ms=int((time.perf_counter() - t0) * 1000.0),
+        runtime_base_url=_local_base_url(),
+        provider="local",
+        review_meta=meta,
+    )
+
+
+async def _dual_review_once(
     code: str,
     *,
     context: str | None = None,
@@ -438,6 +672,7 @@ async def dual_review_code(
         _is_document_kind(kind)
         and text_res.verdict is None
         and text_res.error != "timeout"
+        and text_res.error != "CONTEXT_EXCEEDED"
     ):
         requery = await _chat_completion(
             messages=_verdict_requery_messages(text_res.content, language),

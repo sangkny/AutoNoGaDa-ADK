@@ -17,7 +17,7 @@
 
 | Item | Status |
 |------|--------|
-| YAML/Markdown review VERDICT reliability | Feature branch `feat/yaml-md-verdict-reliability` — PR pending Owner merge |
+| YAML/Markdown review VERDICT + context split | Feature branch `feat/yaml-md-verdict-reliability` — PR pending Owner merge |
 
 ## Operational freeze (active for unrelated features)
 

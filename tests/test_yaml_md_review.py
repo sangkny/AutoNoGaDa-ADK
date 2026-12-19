@@ -200,3 +200,106 @@ async def test_pipeline_review_meta_optional_field() -> None:
     assert out["passed"] is False
     assert out["review_meta"]["verdict_requery"] is True
     assert "code_sha256" in out
+
+
+def test_merge_chunk_verdicts_fail_closed() -> None:
+    from services.review_context import merge_chunk_verdicts
+
+    v, unavail, note = merge_chunk_verdicts(
+        [{"verdict": "PASS"}, {"verdict": "PASS"}]
+    )
+    assert v == "PASS" and unavail is None and note == "chunk_all_pass"
+    v, unavail, note = merge_chunk_verdicts(
+        [{"verdict": "PASS"}, {"verdict": "FAIL"}]
+    )
+    assert v == "FAIL" and unavail is None
+    v, unavail, note = merge_chunk_verdicts(
+        [{"verdict": "PASS"}, {"verdict": None, "unavailable": True}]
+    )
+    assert v is None and unavail and unavail.startswith("LLM_UNAVAILABLE:")
+
+
+def test_plan_splits_file_markers_then_sections() -> None:
+    from services.review_context import plan_review_chunks
+
+    code = (
+        "# --- file: openapi.yaml ---\n"
+        "openapi: 3.0.3\ninfo:\n  title: T\n  version: 1.0.0\npaths:\n"
+        + "".join(
+            f"  /r/{i}:\n    get:\n      responses:\n        '200':\n          description: OK\n"
+            for i in range(40)
+        )
+        + "\n# --- file: architecture.md ---\n# 아키텍처\n\n## 구성\n\n본문\n"
+    )
+    chunks = plan_review_chunks(
+        code, language="yaml, markdown", context=None, budget_tokens=80
+    )
+    assert len(chunks) >= 2
+    assert chunks[0]["split"] in {"file", "file+section", "section"}
+
+
+def test_unknown_context_is_not_guessed(monkeypatch) -> None:
+    from services.review_context import resolve_review_context_tokens
+
+    monkeypatch.setattr(
+        "services.review_context.probe_loaded_context_length",
+        lambda *a, **k: (None, "unknown"),
+    )
+    monkeypatch.delenv("LOCAL_LLM_REVIEW_CONTEXT_TOKENS", raising=False)
+    monkeypatch.setattr(
+        "services.review_context.config_review_context_tokens", lambda: None
+    )
+    n, src = resolve_review_context_tokens("google/gemma-4-e4b")
+    assert n is None and src == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_split_path_records_chunk_meta() -> None:
+    async def fake_chat(**kwargs):
+        if kwargs.get("response_format"):
+            return ModeResult(
+                "json_schema",
+                content='{"verdict":"PASS","feedback":"ok"}',
+                finish_reason="stop",
+            )
+        return ModeResult(
+            "text",
+            content="Fragment looks complete.\nVERDICT: PASS\n",
+            finish_reason="stop",
+        )
+
+    long_yaml = (
+        "openapi: 3.0.3\ninfo:\n  title: Long\n  version: 1.0.0\npaths:\n"
+        + "".join(
+            f"  /routes/{i}:\n    get:\n      summary: Route {i} details\n"
+            "      responses:\n        '200':\n          description: OK\n"
+            for i in range(80)
+        )
+    )
+    with patch(
+        "services.review_llm.resolve_review_context_tokens",
+        return_value=(1200, "config"),
+    ), patch("services.review_llm._chat_completion", side_effect=fake_chat):
+        out = await dual_review_code(long_yaml, language="yaml", max_tokens=256)
+    assert out.review_meta["chunk_count"] >= 2
+    assert out.review_meta["split"] != "none"
+    assert out.verdict == "PASS"
+    assert out.llm_review.strip().endswith("VERDICT: PASS")
+
+
+@pytest.mark.asyncio
+async def test_context_exceeded_classified_when_unsplit() -> None:
+    async def fake_chat(**kwargs):
+        return ModeResult(
+            "text" if not kwargs.get("response_format") else "json_schema",
+            error="CONTEXT_EXCEEDED",
+        )
+
+    with patch(
+        "services.review_llm.resolve_review_context_tokens",
+        return_value=(None, "unknown"),
+    ), patch("services.review_llm._chat_completion", side_effect=fake_chat):
+        out = await dual_review_code(YAML_OK, language="yaml")
+    assert out.verdict is None
+    assert out.unavailable_reason == "LLM_UNAVAILABLE: CONTEXT_EXCEEDED"
+    assert out.review_meta["context_source"] == "unknown"

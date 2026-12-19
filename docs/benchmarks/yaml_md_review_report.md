@@ -1,65 +1,76 @@
-# YAML/Markdown review VERDICT reliability
+# YAML/Markdown review VERDICT + context reliability
 
 **Date:** 2026-12-19  
 **Branch:** `feat/yaml-md-verdict-reliability`  
-**Pack:** `fixtures/golden_yaml_md_review_v1.json` (22 cases × 3 repeats = 66)  
 **Runtime:** host `http://127.0.0.1:8002` → local LM Studio `google/gemma-4-e4b` only  
-**Provider check (after):** 66/66 `provider=local` · model `google/gemma-4-e4b`  
-**Paid providers:** NOT_RUN (CREDIT_FIRST skipped unknown/manual credit)
+**Loaded context (confirmed):** `GET /api/v0/models` · `google/gemma-4-e4b` · `state=loaded` · `loaded_context_length=32768`  
+**Paid providers:** NOT_RUN
 
-Parser is unchanged (`_VERDICT_LINE_RE`). PASS still requires dual agree. Conflict stays fail-closed.
+Parser `_VERDICT_LINE_RE` is unchanged. PASS still requires dual agree on each chunk. Chunk merge: all PASS → PASS; any FAIL → FAIL; any undecidable → `LLM_UNAVAILABLE`.
 
-## Before / after
+## VERDICT golden (22 cases × 3)
 
-| Metric | Baseline | After |
-|--------|----------|-------|
-| VERDICT parse success | 0.9697 (64/66) | **1.0000 (66/66)** |
-| Label match (decisive API verdict == expect) | 0.6061 (40/66) | **0.9697 (64/66)** |
+| Metric | Baseline | After (first fix) |
+|--------|----------|-------------------|
+| VERDICT parse success | 0.9697 (64/66) | 1.0000 (66/66) |
+| Label match | 0.6061 (40/66) | 0.9697 (64/66) |
 | `finish_reason=length` | 0.0000 | 0.0000 |
-| Expected FAIL cases with API PASS | 0 | **0** |
-| `LLM_UNAVAILABLE` | 9/66 | 2/66 |
-| Expected PASS cases with API PASS | 0/24 | 24/24 |
+| Expected FAIL cases with API PASS | 0 | 0 |
 
-Baseline parse already cleared 95%, but YAML/Markdown documents were reviewed with Python prompts (` ```python ` fence + Python policy). Valid OpenAPI/architecture artifacts never received `passed=true`. Two reviews lacked a parsable last VERDICT line (`dual_none`).
+Baseline causes: missing final VERDICT line (2); Python prompts on YAML/MD (valid docs never PASSed); dual_conflict (7). Length truncation was 0. Body VERDICT traps did not produce API PASS.
 
-## Cause classification
+## Long-document / context baseline (before split)
 
-| Cause | Baseline | After |
-|-------|----------|-------|
-| missing_final_verdict_line | 2 | 0 |
+Current clip-to-16k path on the new long cases, 3×3 = 9 reviews. Artifact: `docs/benchmarks/yaml_md_review_context_baseline.json`.
+
+| Metric | Pre-split long baseline |
+|--------|-------------------------|
+| VERDICT parse success | 1.0000 (9/9) |
+| Label match | 0.3333 (3/9) |
+| `finish_reason=length` | 0.0000 |
+| `CONTEXT_EXCEEDED` | 0 (clip hid overflow by dropping the middle) |
+| `yaml_openapi_long_900` | FAIL/unavailable 3/3 (`input_truncated=true`, dual_conflict) |
+| `md_architecture_ko_300` | PASS 3/3 but `input_truncated=true` |
+| `doc_combined_long_yaml_md` | not PASS 3/3 (`input_truncated=true`) |
+
+The 2026-12-19 T-001 incident (970-line YAML + 308-line Markdown → LM Studio `Context size has been exceeded.` → toolkit NOT_RUN) is the overflow class this split path addresses. Pre-split ADK avoided that error only by truncating, which made long OpenAPI look incomplete.
+
+## After split (25 cases × 3 = 75)
+
+Artifact: `docs/benchmarks/yaml_md_review_after.json`. Provider 75/75 `local`.
+
+| Metric | After |
+|--------|-------|
+| VERDICT parse success | **1.0000 (75/75)** |
+| Label match | **0.9867 (74/75)** |
+| `finish_reason=length` | 0.0000 |
+| `CONTEXT_EXCEEDED` | **0** |
+| Expected FAIL cases with API PASS | **0** |
+| Long YAML 1446 lines | PASS 3/3 · `chunk_count=1` (fits loaded 32768) |
+| Korean Markdown 881 lines | PASS 3/3 · `chunk_count=1` (fits loaded 32768) |
+| Combined YAML+MD toolkit markers | PASS 3/3 · `chunk_count=2` · `split=file` |
+
+One label miss: `yaml_syntax_bad_indent` repeat 2 — dual_conflict → `LLM_UNAVAILABLE`, not PASS.
+
+Section split is covered by unit tests with a forced small budget. Live 32k context did not require section split for the single long YAML/MD files.
+
+Docker pytest after this revision: **255 passed**.
+
+## Cause classification (this revision)
+
+| Cause | Pre-split long / original baseline | After |
+|-------|-------------------------------------|-------|
+| missing_final_verdict_line | 2 / 66 original | 0 / 75 |
 | truncated_length | 0 | 0 |
-| fence_or_markdown_broke_final_line | 0 observed | 0 |
-| language prompt absence (Python policy on YAML/MD) | dominant: 0 PASS on valid docs; 7 dual_conflict | prompts/language isolation applied |
-| body VERDICT string treated as review verdict | not observed as API PASS on trap docs | source standalone VERDICT lines redacted + document markers |
-| dual_conflict (fail-closed, not PASS) | 7 | 2 (`md_unclosed_fence` repeats 1 and 3) |
-| dual_none | 2 | 0 |
-
-Baseline parse misses: `yaml_openapi_ok` repeat 1, `yaml_valid_with_verdict_in_comment` repeat 1.
-
-After label misses: `md_unclosed_fence` repeats 1 and 3 — text/json conflict → `LLM_UNAVAILABLE` (not PASS). Repeat 2 was decisive FAIL and matched.
-
-`verdict_requery` was unused on the after pack (every first text completion already had a parsable VERDICT line). The one-shot requery path remains for missing last lines.
-
-## What changed
-
-- YAML/Markdown-specific review instructions and document markers (not a Python fence).
-- Document `max_tokens` floor 2048; long document/context clipped head+tail.
-- One verdict-only requery when the text mode lacks a last VERDICT line; recorded in optional `review_meta`.
-- YAML/Markdown LLM preview redacts standalone `VERDICT: PASS|FAIL` source lines.
-- `_VERDICT_LINE_RE` not relaxed. Missing VERDICT is not default PASS. Source body is not parsed as the review verdict. Text/json conflict is not resolved as PASS.
-
-## Measurement notes
-
-- Baseline artifact: `docs/benchmarks/yaml_md_review_baseline.json`
-- After artifact: `docs/benchmarks/yaml_md_review_after.json`
-- Script: `scripts/run_yaml_md_review_benchmark.py`
-- An earlier after attempt overlapped full Docker pytest and produced HTTP 500s plus one stochastic FAIL→PASS on `yaml_syntax_bad_indent`. That contaminated file was discarded and the after pack was re-run alone. Official after numbers are the isolated re-run above.
-- Docker pytest after the code + prompt tighten: **250 passed** (full `tests/`).
+| silent input clip on long docs | 9 / 9 long baseline | 0 (split or full send) |
+| CONTEXT_EXCEEDED | 0 after clip; T-001 live overflow | 0 |
+| language prompt absence | original YAML/MD PASS 0 | document prompts |
+| body VERDICT confusion | trap FAIL PASS 0 | isolation + redaction |
+| dual_conflict | original 7; long YAML 3 | 1 (`yaml_syntax_bad_indent` r2) |
 
 ## Remaining risk
 
-- Dual-mode conflict on borderline Markdown (unclosed fence) can still yield `LLM_UNAVAILABLE` instead of FAIL.
-- JSON mode can still disagree with text on malformed YAML; reconcile stays fail-closed.
-- Toolkit recovery from prose is a consumer behavior; ADK still does not invent PASS.
-- Stochastic E4B outputs; 3× pack is evidence, not a proof for every document.
-- `adk_deferred_llm_jobs` missing-table recovery tick is a pre-existing runtime limitation (NOT_RUN for this change).
+- Token estimate can still undershoot; overflow then falls back to split when loaded context is known, else `LLM_UNAVAILABLE: CONTEXT_EXCEEDED`.
+- Dual conflict on malformed YAML stays fail-closed.
+- Unknown context length is not guessed; without `LOCAL_LLM_REVIEW_CONTEXT_TOKENS` the request is sent once.
+- Stochastic E4B output; 3× pack is evidence, not a proof for every artifact.

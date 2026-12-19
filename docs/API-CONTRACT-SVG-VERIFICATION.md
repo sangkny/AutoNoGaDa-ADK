@@ -68,7 +68,8 @@ Base URL (dev compose): `http://localhost:8002` → container `:8000`.
 | `deferred` | Additive: true when queued awaiting provider recovery |
 | `latency_ms` / `tokens_*` | Measured values; consumers must not invent `0` when absent |
 | `ontology_*` | Informational only — must not alone decide `passed` |
-| `review_meta` | Optional additive diagnostics (`language`, finish reasons, `verdict_requery`, truncation). Consumers may ignore. |
+| `review_meta` | Optional additive diagnostics (`language`, finish reasons, `verdict_requery`, `chunk_count`, per-chunk verdicts, context source). Consumers may ignore. |
+| Context overflow | `feedback` is `LLM_UNAVAILABLE: CONTEXT_EXCEEDED` when the provider reports context overflow and a decisive split review is not possible. |
 
 ### Dual review (text vs json_schema)
 

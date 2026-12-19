@@ -178,3 +178,15 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | Docker pytest | **250 passed** (full `tests/`) |
 | Paid LLM | **NOT_RUN** |
 | Docs depth | **FULL D1–D8** |
+
+## E-2026-12-19d — Long-document context split
+
+| Item | Value |
+|------|-------|
+| Loaded context | LM Studio `/api/v0/models` E4B `loaded_context_length=32768` |
+| Long baseline (clip path) | 3 cases × 3 · parse 1.0 · label 0.3333 · CONTEXT_EXCEEDED 0 because truncated |
+| After pack | 25×3 = 75 · parse **1.0000** · label **0.9867** · length 0 · CONTEXT_EXCEEDED **0** · FAIL→PASS **0** |
+| Combined split | `doc_combined_long_yaml_md` · `chunk_count=2` · `split=file` · PASS 3/3 |
+| Provider | 75/75 `local` |
+| Docker pytest | **255 passed** |
+| Report | `docs/benchmarks/yaml_md_review_report.md` |
