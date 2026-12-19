@@ -73,7 +73,9 @@ External review requires `ADK_REVIEW_ALLOW_EXTERNAL=1`. Confidential/clinical da
 
 ## Review response (backward compatible with PR #2)
 
-Additive fields: `provider`, `routing_policy`, `route_attempts`, `deferred`, `tokens_source`, `verdict_source`.
+Additive fields: `provider`, `routing_policy`, `route_attempts`, `deferred`, `tokens_source`, `verdict_source`, `review_meta`.
+
+YAML/Markdown reviews use document-specific instructions. Long inputs may be split by file/section; `review_meta.chunk_count` and per-chunk verdicts are additive. Required request/response fields are unchanged. Fail-closed dual reconcile is unchanged. Overflow without a decisive split is `LLM_UNAVAILABLE: CONTEXT_EXCEEDED`.
 
 Fail-closed, SHA binding (`code_sha256` / `artifact_hash`), and dual text/`json_schema` reconcile remain mandatory.
 

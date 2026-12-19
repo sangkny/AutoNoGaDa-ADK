@@ -13,9 +13,15 @@
 | Credit-aware multi-provider | PR #4 merge `2cfb122` | consumer v1 + CREDIT_FIRST |
 | Auth expiry + model status layers | PR #5 merge `e536e1e` | SVG-PCT XPN-001; **operational freeze** |
 
-## Operational freeze (active)
+## In progress (Owner-requested)
 
-No further ADK feature development until Owner unfreezes. CI remains `CI_DEFERRED`. Optional backlog (not in progress):
+| Item | Status |
+|------|--------|
+| YAML/Markdown review VERDICT + context split | Feature branch `feat/yaml-md-verdict-reliability` — PR pending Owner merge |
+
+## Operational freeze (active for unrelated features)
+
+Owner unfroze this YAML/Markdown reliability fix only. CI remains `CI_DEFERRED`. Optional backlog (not in progress):
 
 1. Persist `last_success_model` so `inference_verified` can leave UNKNOWN without new probes  
 2. **CI workflow** — non-empty Actions only with secrets policy  

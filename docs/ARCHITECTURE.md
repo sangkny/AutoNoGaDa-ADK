@@ -61,6 +61,8 @@ Host port **8002** → container **8000** (`projects/docker-compose.dev.yml`).
 
 - Pipeline generate / review / fix / **correct** (bounded review→fix→re-review) with SOFTWARE ontology gates
 - Fail-closed review: explicit final `VERDICT:` line; `code_sha256` / `artifact_hash` binding; token/latency fields
+- YAML/Markdown review: language-specific instructions, document isolation, optional `review_meta` (additive). Parser and dual-agree PASS policy unchanged.
+- Long review inputs: estimate tokens against LM Studio `loaded_context_length` (or `LOCAL_LLM_REVIEW_CONTEXT_TOKENS`); split by file then section; merge fail-closed. Unknown context is not guessed. Overflow is `LLM_UNAVAILABLE: CONTEXT_EXCEEDED`.
 - SVG-Project-Completion adapter contract: `API-CONTRACT-SVG-VERIFICATION.md`
 - Auth token responses (ADK `api/auth.py`, no shared-libraries edit): additive `expires_in` / `expires_at` from JWT claims
 - LLM status/discovery: model layers `discovered` / `policy_eligible` / `loaded` / `selected` / `inference_verified` with explicit UNKNOWN provenance; separate `provider_state_freshness` vs `discovery_freshness`

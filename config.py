@@ -306,6 +306,17 @@ class Settings(BaseSettings):
             "local_llm_max_concurrent",
         ),
     )
+    local_llm_review_context_tokens: int | None = Field(
+        default=None,
+        validation_alias=AliasChoices(
+            "LOCAL_LLM_REVIEW_CONTEXT_TOKENS",
+            "local_llm_review_context_tokens",
+        ),
+        description=(
+            "Fallback review context length when LM Studio does not report "
+            "loaded_context_length. Leave unset to avoid guessing."
+        ),
+    )
 
     @property
     def is_development(self) -> bool:

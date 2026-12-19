@@ -151,6 +151,13 @@ class PipelineReviewResponse(BaseModel):
         default=False,
         description="True when work was deferred awaiting provider recovery",
     )
+    review_meta: dict[str, Any] | None = Field(
+        default=None,
+        description=(
+            "Optional additive review diagnostics: language, finish_reason, "
+            "verdict_requery, input truncation. Consumers may ignore."
+        ),
+    )
 
 
 class PipelineFixRequest(BaseModel):
