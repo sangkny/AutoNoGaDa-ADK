@@ -515,10 +515,10 @@ class PipelineRunner:
             normalize_source_for_hash,
         )
         from services.review_static import (
-            DOC_REVIEW_MAX_TOKENS_FLOOR,
             REVIEW_FINAL_LINE_INSTRUCTION,
             assess_llm_completion,
             normalize_review_language,
+            review_response_max_tokens,
             sanitize_code_for_llm_review,
             static_check,
         )
@@ -612,9 +612,11 @@ class PipelineRunner:
                 from services.review_llm import routed_dual_review
 
                 try:
-                    max_tokens = int(settings.review_response_max_tokens)
-                    if review_kind in {"yaml", "markdown", "document"}:
-                        max_tokens = max(max_tokens, DOC_REVIEW_MAX_TOKENS_FLOOR)
+                    max_tokens = review_response_max_tokens(
+                        int(settings.review_response_max_tokens),
+                        language,
+                        code_for_llm,
+                    )
                     dual = await routed_dual_review(
                         code_for_llm,
                         context=base_hint,
