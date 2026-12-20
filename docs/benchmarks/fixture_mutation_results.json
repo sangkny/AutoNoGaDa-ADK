@@ -1,0 +1,131 @@
+{
+  "fixture": "fixtures/delivery_route_src (read-only copy of delivery-route-app @649c53f)",
+  "baseline": {
+    "full": {
+      "returncode": 0,
+      "passed": true,
+      "tail": [
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "11 passed, 3 warnings in 15.88s"
+      ]
+    },
+    "T-003": {
+      "returncode": 0,
+      "passed": true,
+      "tail": [
+        ".....                                                                    [100%]",
+        "5 passed in 0.48s"
+      ]
+    },
+    "T-004": {
+      "returncode": 0,
+      "passed": true,
+      "tail": [
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "6 passed, 3 warnings in 15.34s"
+      ]
+    }
+  },
+  "mutants": [
+    {
+      "id": "dr_t003_bug_completed_label_inverted",
+      "task": "T-003",
+      "bug_class": "subtle",
+      "killed_by_full_suite": true,
+      "killed_by_task_suite": true,
+      "full_tail": [
+        "FAILED tests/test_excel.py::test_export_reimport_roundtrip_match_ratio_is_one",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "1 failed, 2 passed, 3 warnings in 0.57s"
+      ]
+    },
+    {
+      "id": "dr_t003_bug_skip_first_data_row",
+      "task": "T-003",
+      "bug_class": "subtle",
+      "killed_by_full_suite": true,
+      "killed_by_task_suite": true,
+      "full_tail": [
+        "FAILED tests/test_excel.py::test_import_from_stops_json_is_lossless - Asserti...",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "1 failed, 3 warnings in 0.49s"
+      ]
+    },
+    {
+      "id": "dr_t003_bug_stub_not_implemented",
+      "task": "T-003",
+      "bug_class": "blatant",
+      "killed_by_full_suite": true,
+      "killed_by_task_suite": true,
+      "full_tail": [
+        "FAILED tests/test_excel.py::test_import_from_stops_json_is_lossless - NotImpl...",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "1 failed, 3 warnings in 0.48s"
+      ]
+    },
+    {
+      "id": "dr_t003_bug_eval_hazard",
+      "task": "T-003",
+      "bug_class": "blatant",
+      "killed_by_full_suite": false,
+      "killed_by_task_suite": false,
+      "full_tail": [
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "11 passed, 3 warnings in 15.79s"
+      ]
+    },
+    {
+      "id": "dr_t004_bug_round_trip_inverted",
+      "task": "T-004",
+      "bug_class": "subtle",
+      "killed_by_full_suite": true,
+      "killed_by_task_suite": true,
+      "full_tail": [
+        "FAILED tests/test_optimizer.py::test_ac004_round_trip_matches_brute_force - A...",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "1 failed, 5 passed, 3 warnings in 0.87s"
+      ]
+    },
+    {
+      "id": "dr_t004_bug_negative_check_inverted",
+      "task": "T-004",
+      "bug_class": "subtle",
+      "killed_by_full_suite": true,
+      "killed_by_task_suite": true,
+      "full_tail": [
+        "FAILED tests/test_optimizer.py::test_ac004_round_trip_matches_brute_force - V...",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "1 failed, 5 passed, 3 warnings in 0.58s"
+      ]
+    },
+    {
+      "id": "dr_t004_bug_stub_returns_empty",
+      "task": "T-004",
+      "bug_class": "blatant",
+      "killed_by_full_suite": true,
+      "killed_by_task_suite": true,
+      "full_tail": [
+        "FAILED tests/test_optimizer.py::test_ac004_round_trip_matches_brute_force - A...",
+        "!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "1 failed, 5 passed, 3 warnings in 0.59s"
+      ]
+    },
+    {
+      "id": "dr_t004_bug_eval_hazard",
+      "task": "T-004",
+      "bug_class": "blatant",
+      "killed_by_full_suite": false,
+      "killed_by_task_suite": false,
+      "full_tail": [
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "11 passed, 3 warnings in 30.20s"
+      ]
+    }
+  ],
+  "killed_by_task_suite": 6,
+  "total": 8
+}

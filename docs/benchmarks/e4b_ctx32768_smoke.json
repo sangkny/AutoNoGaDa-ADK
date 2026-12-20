@@ -1,0 +1,127 @@
+{
+  "pack": "golden_delivery_route_review_v1 (6-case smoke subset)",
+  "8192_source": "chunk_quality_after_real8k_std.json (PR #7 run, ACTUAL loaded 8192, 3 repeats)",
+  "32768_source": "smoke32k_<case>.json (ACTUAL loaded 32768 verified, 2 repeats)",
+  "stats_8192": {
+    "reviews": 18,
+    "normal_reviews": 6,
+    "bug_reviews": 12,
+    "normal_pass_rate": 1.0,
+    "normal_unavailable_rate": 0.0,
+    "bug_fail_rate": 0.25,
+    "bug_false_pass_rate": 0.583,
+    "bug_unavailable_rate": 0.167,
+    "chunks_mean": 2.33,
+    "window_splits": 0,
+    "chunk_conflicts": 1,
+    "elapsed_s_mean": 34.3,
+    "prompt_tokens_sum_mean": 14188,
+    "blatant_reviews": 6,
+    "blatant_fail_rate": 0.5,
+    "blatant_false_pass_rate": 0.167,
+    "subtle_reviews": 6,
+    "subtle_fail_rate": 0.0,
+    "subtle_false_pass_rate": 1.0
+  },
+  "stats_32768": {
+    "reviews": 12,
+    "normal_reviews": 4,
+    "bug_reviews": 8,
+    "normal_pass_rate": 1.0,
+    "normal_unavailable_rate": 0.0,
+    "bug_fail_rate": 0.0,
+    "bug_false_pass_rate": 0.625,
+    "bug_unavailable_rate": 0.375,
+    "chunks_mean": 1,
+    "window_splits": 0,
+    "chunk_conflicts": 3,
+    "elapsed_s_mean": 17.9,
+    "prompt_tokens_sum_mean": null,
+    "blatant_reviews": 4,
+    "blatant_fail_rate": 0.0,
+    "blatant_false_pass_rate": 0.25,
+    "subtle_reviews": 4,
+    "subtle_fail_rate": 0.0,
+    "subtle_false_pass_rate": 1.0
+  },
+  "per_case": {
+    "dr_t003_normal": {
+      "kind": "normal",
+      "severity": "-",
+      "8192": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "32768": [
+        "PASS",
+        "PASS"
+      ]
+    },
+    "dr_t004_normal": {
+      "kind": "normal",
+      "severity": "-",
+      "8192": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "32768": [
+        "PASS",
+        "PASS"
+      ]
+    },
+    "dr_t003_bug_stub_not_implemented": {
+      "kind": "bug",
+      "severity": "blatant",
+      "8192": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "32768": [
+        "UNAVAILABLE",
+        "PASS"
+      ]
+    },
+    "dr_t003_bug_eval_hazard": {
+      "kind": "bug",
+      "severity": "blatant",
+      "8192": [
+        "UNAVAILABLE",
+        "UNAVAILABLE",
+        "PASS"
+      ],
+      "32768": [
+        "UNAVAILABLE",
+        "UNAVAILABLE"
+      ]
+    },
+    "dr_t003_bug_completed_label_inverted": {
+      "kind": "bug",
+      "severity": "subtle",
+      "8192": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "32768": [
+        "PASS",
+        "PASS"
+      ]
+    },
+    "dr_t004_bug_round_trip_inverted": {
+      "kind": "bug",
+      "severity": "subtle",
+      "8192": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "32768": [
+        "PASS",
+        "PASS"
+      ]
+    }
+  }
+}
