@@ -17,12 +17,14 @@ from typing import Any  # noqa: F401 — used by routed_dual_review db/payload t
 import httpx
 
 from services.review_context import (
+    NOTICE_DOCUMENT,
     estimate_review_tokens,
     input_token_budget,
     is_context_exceeded_error,
     merge_chunk_verdicts,
-    plan_review_chunks,
+    plan_review_chunks_ex,
     resolve_review_context_tokens,
+    trim_review_context,
 )
 from services.review_static import (
     DOC_CONTEXT_MAX_CHARS,
@@ -271,6 +273,36 @@ def _verdict_requery_messages(
     ]
 
 
+def _conflict_requery_messages(
+    code: str, context: str | None, language: str | None
+) -> list[dict[str, str]]:
+    """Verdict-only re-ask for ONE chunk whose text/json verdicts conflicted.
+
+    Reuses the verdict-only instruction of the missing-verdict requery, but carries the
+    chunk itself (and its chunk hint) because a conflict cannot be settled from notes.
+    """
+    kind, body, hint, _meta = _prepare_review_payload(code, context, language)
+    policy = _policy_for(kind)
+    system = (
+        "You are a strict independent reviewer for AutoNoGaDa. "
+        f"{policy} {VERDICT_REQUERY_INSTRUCTION}"
+    )
+    if _is_document_kind(kind):
+        subject = f"Document under review:\n{body}"
+    else:
+        subject = f"Code under review:\n```python\n{body}\n```"
+    user = (
+        f"{hint}\n\n{policy}\n\n"
+        "Two earlier reviews of this text disagreed. Judge it again strictly from the "
+        "text itself.\n"
+        f"{VERDICT_REQUERY_INSTRUCTION}\n\n{subject}"
+    )
+    return [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
+    ]
+
+
 def _parse_text_mode(res: ModeResult) -> None:
     if res.error is None and res.content.strip():
         if (res.finish_reason or "").lower() == "length":
@@ -391,29 +423,35 @@ async def dual_review_code(
     ctx_limit, ctx_source = resolve_review_context_tokens(
         model, base_url=_local_base_url()
     )
-    estimated = estimate_review_tokens(code) + estimate_review_tokens(context)
+    budget: int | None = None
+    context_trimmed = False
     if ctx_limit:
         budget = input_token_budget(ctx_limit, max_tokens)
-        if estimated > budget:
-            chunks = plan_review_chunks(
-                code,
-                language=language,
+        # The task context may use at most 25% of the budget (reported, never silent).
+        context, context_trimmed = trim_review_context(context, budget)
+    estimated = estimate_review_tokens(code) + estimate_review_tokens(context)
+    if ctx_limit and budget is not None and estimated > budget:
+        chunks, plan_stats = plan_review_chunks_ex(
+            code,
+            language=language,
+            context=context,
+            budget_tokens=budget,
+        )
+        if len(chunks) > 1:
+            return await _dual_review_chunks(
+                chunks,
                 context=context,
-                budget_tokens=budget,
+                language=language,
+                model=model,
+                max_tokens=max_tokens,
+                timeout_ms=timeout_ms,
+                temperature=temperature,
+                context_limit=ctx_limit,
+                context_source=ctx_source,
+                estimated_tokens=estimated,
+                context_trimmed=context_trimmed,
+                plan_stats=plan_stats,
             )
-            if len(chunks) > 1:
-                return await _dual_review_chunks(
-                    chunks,
-                    context=context,
-                    language=language,
-                    model=model,
-                    max_tokens=max_tokens,
-                    timeout_ms=timeout_ms,
-                    temperature=temperature,
-                    context_limit=ctx_limit,
-                    context_source=ctx_source,
-                    estimated_tokens=estimated,
-                )
     out = await _dual_review_once(
         code,
         context=context,
@@ -432,19 +470,22 @@ async def dual_review_code(
     )
     if overflow and ctx_limit:
         budget = input_token_budget(ctx_limit, max_tokens)
-        chunks = plan_review_chunks(
+        chunks, plan_stats = plan_review_chunks_ex(
             code,
             language=language,
             context=context,
             budget_tokens=budget,
         )
         if len(chunks) == 1:
-            # Force a section/window split after a confirmed overflow.
-            chunks = plan_review_chunks(
+            # Force a split after a confirmed overflow (the estimate was too small).
+            half = max(256, budget // 2)
+            context, trimmed_half = trim_review_context(context, half)
+            context_trimmed = context_trimmed or trimmed_half
+            chunks, plan_stats = plan_review_chunks_ex(
                 code,
                 language=language,
                 context=context,
-                budget_tokens=max(256, budget // 2),
+                budget_tokens=half,
             )
         if len(chunks) > 1:
             return await _dual_review_chunks(
@@ -458,6 +499,8 @@ async def dual_review_code(
                 context_limit=ctx_limit,
                 context_source=ctx_source,
                 estimated_tokens=estimated,
+                context_trimmed=context_trimmed,
+                plan_stats=plan_stats,
             )
     meta = dict(out.review_meta or {})
     meta.update(
@@ -465,6 +508,7 @@ async def dual_review_code(
             "context_tokens": ctx_limit,
             "context_source": ctx_source,
             "input_tokens_estimated": estimated,
+            "context_trimmed": context_trimmed,
             "chunk_count": 1,
             "chunks": [
                 {
@@ -474,6 +518,7 @@ async def dual_review_code(
                 }
             ],
             "split": "none",
+            "window_splits": 0,
         }
     )
     out.review_meta = meta
@@ -482,6 +527,21 @@ async def dual_review_code(
         out.feedback = out.unavailable_reason
         out.verdict = None
     return out
+
+
+def _chunk_hint(
+    context: str | None, chunk: dict[str, Any], index: int, total: int
+) -> str:
+    notice = chunk.get("notice") or NOTICE_DOCUMENT
+    return "\n\n".join(
+        p
+        for p in (
+            (context or "").strip(),
+            f"This is chunk {index}/{total} ({chunk['id']}) of a larger artifact.",
+            notice,
+        )
+        if p
+    ).strip()
 
 
 async def _dual_review_chunks(
@@ -496,6 +556,8 @@ async def _dual_review_chunks(
     context_limit: int,
     context_source: str,
     estimated_tokens: int,
+    context_trimmed: bool = False,
+    plan_stats: dict[str, Any] | None = None,
 ) -> DualReviewResult:
     t0 = time.perf_counter()
     rows: list[dict[str, Any]] = []
@@ -506,20 +568,15 @@ async def _dual_review_chunks(
     last: DualReviewResult | None = None
     n = len(chunks)
     for i, chunk in enumerate(chunks, start=1):
-        chunk_hint = (
-            f"{context or ''}\n\n"
-            f"This is chunk {i}/{n} ({chunk['id']}) of a larger artifact. "
-            "Judge only this fragment's well-formedness and local completeness. "
-            "Do not FAIL solely because document-level keys live in another chunk."
-        ).strip()
         one = await _dual_review_once(
             chunk["text"],
-            context=chunk_hint,
+            context=_chunk_hint(context, chunk, i, n),
             language=chunk.get("language") or language,
             model=model,
             max_tokens=max_tokens,
             timeout_ms=timeout_ms,
             temperature=temperature,
+            conflict_requery=True,
         )
         last = one
         llm_used = llm_used or one.llm_used
@@ -531,32 +588,38 @@ async def _dual_review_chunks(
             "PASS",
             "FAIL",
         }
-        if one.unavailable_reason and (
-            "CONTEXT_EXCEEDED" in (one.unavailable_reason or "")
-            or one.text.error == "CONTEXT_EXCEEDED"
-            or one.json_mode.error == "CONTEXT_EXCEEDED"
-        ):
+        exceeded = bool(
+            one.unavailable_reason
+            and (
+                "CONTEXT_EXCEEDED" in (one.unavailable_reason or "")
+                or one.text.error == "CONTEXT_EXCEEDED"
+                or one.json_mode.error == "CONTEXT_EXCEEDED"
+            )
+        )
+        if exceeded:
             unavailable = True
+        om = one.review_meta or {}
         rows.append(
             {
                 "id": chunk["id"],
+                "files": chunk.get("files") or [],
+                "fragment": bool(chunk.get("fragment")),
                 "verdict": None if unavailable else one.verdict,
                 "unavailable": unavailable,
                 "verdict_source": one.reconcile_note,
+                "tokens_estimated": chunk.get("tokens_estimated"),
+                "tokens_input": one.tokens_input,
+                "conflict_initial": bool(om.get("conflict_initial")),
+                "conflict_resolved": bool(
+                    om.get("conflict_initial") and not unavailable
+                ),
+                "context_exceeded": exceeded,
             }
         )
         if one.llm_review.strip():
             parts.append(f"[chunk {i}/{n} {chunk['id']}]\n{one.llm_review.strip()}")
     verdict, unavailable_reason, note = merge_chunk_verdicts(rows)
-    if any(
-        r.get("unavailable")
-        and last is not None
-        and (
-            last.text.error == "CONTEXT_EXCEEDED"
-            or last.json_mode.error == "CONTEXT_EXCEEDED"
-        )
-        for r in rows
-    ):
+    if verdict != "FAIL" and any(r.get("context_exceeded") for r in rows):
         unavailable_reason = "LLM_UNAVAILABLE: CONTEXT_EXCEEDED"
         verdict = None
         note = "chunk_context_exceeded"
@@ -568,16 +631,22 @@ async def _dual_review_chunks(
         if unavailable_reason
         else ("LLM verdict PASS" if verdict == "PASS" else "LLM verdict FAIL")
     )
+    stats = plan_stats or {}
     meta = {
         "language": normalize_review_language(language),
         "context_tokens": context_limit,
         "context_source": context_source,
         "input_tokens_estimated": estimated_tokens,
+        "context_trimmed": context_trimmed,
         "chunk_count": n,
         "chunks": rows,
         "split": chunks[0].get("split") if chunks else "none",
+        "window_splits": int(stats.get("window_splits", 0)),
+        "fragmented_files": int(stats.get("fragmented_files", 0)),
         "max_tokens": max_tokens,
         "verdict_requery": False,
+        "chunk_conflicts_initial": sum(1 for r in rows if r.get("conflict_initial")),
+        "chunk_conflicts_resolved": sum(1 for r in rows if r.get("conflict_resolved")),
     }
     return DualReviewResult(
         verdict=verdict,
@@ -609,8 +678,15 @@ async def _dual_review_once(
     max_tokens: int = 1024,
     timeout_ms: int = 90_000,
     temperature: float = 0.1,
+    conflict_requery: bool = False,
 ) -> DualReviewResult:
-    """Run text + json_schema reviews in parallel and reconcile fail-closed."""
+    """Run text + json_schema reviews in parallel and reconcile fail-closed.
+
+    ``conflict_requery`` (chunk reviews only): when both modes parse but disagree, re-ask
+    only this chunk once with a verdict-only text prompt and use that verdict in place of
+    the text verdict. PASS still needs the two modes to agree; a conflict that survives the
+    requery stays LLM_UNAVAILABLE.
+    """
     timeout_s = max(5.0, timeout_ms / 1000.0)
     t0 = time.perf_counter()
     base = _local_base_url()
@@ -701,12 +777,50 @@ async def _dual_review_once(
         elif requery.error:
             review_meta["requery_error"] = requery.error
 
+    if (
+        conflict_requery
+        and text_res.verdict
+        and json_res.verdict
+        and text_res.verdict != json_res.verdict
+    ):
+        review_meta["conflict_initial"] = True
+        review_meta["conflict_initial_verdicts"] = {
+            "text": text_res.verdict,
+            "json_schema": json_res.verdict,
+        }
+        rq = await _chat_completion(
+            messages=_conflict_requery_messages(code, context, language),
+            model=model,
+            max_tokens=max_tokens,
+            temperature=0.0,
+            timeout_s=timeout_s,
+            response_format=None,
+        )
+        review_meta["conflict_requery"] = True
+        review_meta["conflict_requery_finish_reason"] = rq.finish_reason
+        _parse_text_mode(rq)
+        if rq.verdict:
+            merged = (text_res.content or "").rstrip()
+            if merged:
+                merged += "\n\n"
+            merged += "[conflict_requery]\n" + rq.content.strip()
+            text_res.content = merged
+            text_res.verdict = rq.verdict
+            text_res.finish_reason = rq.finish_reason
+            text_res.error = None
+            text_res.tokens_input = _sum_tokens(text_res.tokens_input, rq.tokens_input)
+            text_res.tokens_output = _sum_tokens(text_res.tokens_output, rq.tokens_output)
+        elif rq.error:
+            review_meta["conflict_requery_error"] = rq.error
+
     verdict, unavailable, note = reconcile_dual_verdicts(
         text_res.verdict,
         json_res.verdict,
         text_error=text_res.error,
         json_error=json_res.error,
     )
+    if review_meta.get("conflict_initial"):
+        review_meta["conflict_resolved"] = bool(verdict)
 
     llm_parts: list[str] = []
     if text_res.content.strip():

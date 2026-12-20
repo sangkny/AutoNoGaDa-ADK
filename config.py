@@ -317,6 +317,21 @@ class Settings(BaseSettings):
             "loaded_context_length. Leave unset to avoid guessing."
         ),
     )
+    local_llm_review_token_estimate_scale: float = Field(
+        default=1.0,
+        ge=0.5,
+        le=3.0,
+        validation_alias=AliasChoices(
+            "LOCAL_LLM_REVIEW_TOKEN_ESTIMATE_SCALE",
+            "local_llm_review_token_estimate_scale",
+        ),
+        description=(
+            "Multiplier for the review token estimator (1.0 = uncalibrated). "
+            "Measured est/actual vs LM Studio prompt_tokens is 1.0-1.38x, so the "
+            "default is unchanged; change only with new measurements "
+            "(scripts/measure_token_estimate.py)."
+        ),
+    )
 
     @property
     def is_development(self) -> bool:
