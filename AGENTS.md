@@ -56,3 +56,10 @@ Complete **D1–D8** before claiming done:
 | D8 | Limitations | Explicit UNKNOWN / NOT_RUN / non-goals |
 
 **Forbidden in both modes:** fabricating execution evidence · peer-repo edits · automatic gitlink updates · logging secrets.
+
+
+## Local review model policy (E4B)
+
+- Local `google/gemma-4-e4b` review is **not** an acceptance gate: it detects injected bugs poorly (0/8 at actual 32768, 3/12 at actual 8192) and a `PASS` must never release a task (`docs/benchmarks/e4b_ctx32768_qualification.md`).
+- Allowed roles: advisory block-only pre-screen (`FAIL`/`UNAVAILABLE` hold; `PASS` no credit) and YAML/Markdown/OpenAPI consistency review (LIMITED_SCOPE). Deterministic local gates are the authority.
+- Always verify the ACTUAL `loaded_context_length` from `/api/v0/models` before any benchmark; never present simulated or offline context as measured evidence. Reload only E4B (never peers) and prefer the LM Studio REST API (`lms` CLI is unreliable here).

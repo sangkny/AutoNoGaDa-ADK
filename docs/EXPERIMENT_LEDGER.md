@@ -209,3 +209,19 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | Paid LLM / A4B | **NOT_RUN** |
 | Report | `docs/benchmarks/chunk_quality_report.md` |
 | Docs depth | **LIGHT** + `docs/XPN-001-CHUNK-QUALITY.md` |
+## E-2026-12-21a — E4B qualification at ACTUAL loaded 32768
+
+| Item | Value |
+|------|-------|
+| Branch / base | `docs/e4b-32768-qualification` on PR #7 branch `fix/review-chunk-quality` (966b785) |
+| Preflight | Start 8192; E4B-only reload via REST `/api/v1/models/{unload,load}`; `loaded_context_length=32768` verified + 20,655-token request OK; peers untouched; VRAM 6.5 -> 6.7-6.9 GB of 24 GB |
+| Smoke (6 cases) | 32768: clean 4/4 PASS; bugs 0/8 FAIL, 5/8 false PASS, 3/8 UNAVAILABLE; latency 17.9 s (8192: 34.3 s); chunks 1.0 (8192: 2.33) |
+| ACTUAL 8192 (same cases) | clean 6/6 PASS; bugs 3/12 FAIL, 7/12 false PASS, 2/12 UNAVAILABLE |
+| Full 10x3 at 32768 | **NOT_RUN** (stopped: unacceptable false PASS) |
+| YAML/MD pack at 32768 | **NOT_RUN** |
+| Mutation test (no LLM) | app baseline 11 passed; 6/8 mutants killed; both `eval` mutants survive |
+| Tokens per review | **NOT_MEASURED** |
+| Docker pytest | **283 passed** |
+| Decision | clean sign-off LIMITED_SCOPE · block-only LIMITED_SCOPE · doc review LIMITED_SCOPE · logic/blatant bug detection UNQUALIFIED · acceptance gate UNQUALIFIED |
+| Report | `docs/benchmarks/e4b_ctx32768_qualification.md` |
+| Docs depth | **LIGHT** + `docs/XPN-001-E4B-QUALIFICATION.md` (no API change) |

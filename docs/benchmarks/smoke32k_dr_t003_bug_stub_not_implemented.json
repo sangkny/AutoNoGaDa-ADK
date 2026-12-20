@@ -1,0 +1,86 @@
+{
+ "phase": "after",
+ "context_variant": "std",
+ "simulated_context_tokens": null,
+ "pack_id": "golden_delivery_route_review_v1",
+ "source_sha": "649c53f2217fcebf7a93cf4168759ed354a8cfc0",
+ "repeats": 2,
+ "cases": 1,
+ "max_tokens_override": null,
+ "summary": {
+  "reviews": 2,
+  "chunk_count_mean": 1.0,
+  "chunk_count_max": 1,
+  "window_splits_total": 0,
+  "chunk_conflicts_total": 1,
+  "chunk_conflicts_resolved_total": 0,
+  "label_match_rate": 0.0,
+  "normal_pass_ratio": null,
+  "normal_unavailable_ratio": null,
+  "bug_fail_ratio": 0.0,
+  "bug_fail_ratio_blatant": 0.0,
+  "bug_fail_ratio_subtle": null,
+  "bug_pass_count": 1,
+  "context_exceeded_count": 0,
+  "elapsed_s_mean": 17.96
+ },
+ "rows": [
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: conflicting text/json_schema verdicts (FAIL vs PASS)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.53,
+   "verdict_source": "dual_conflict",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 14.4,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  }
+ ],
+ "provider_constraint": "local LM Studio E4B only (in-process)"
+}
