@@ -1,34 +1,45 @@
 ﻿# AutoNoGaDa-ADK — Cursor Handover
 
-> Updated: 2026-12-19 · Host: MEDIIOT-SKLEE · Branch: `feat/yaml-md-verdict-reliability`
+> Updated: 2026-12-20 · Host: MEDIIOT-SKLEE · Branch: `fix/review-chunk-quality`
 
 ## Checkpoint
 
 | Item | Value |
 |------|-------|
-| `main` tip | PR #5 merge **`e536e1e`** + freeze docs `93273ea` |
-| This branch | YAML/Markdown VERDICT reliability + long-document context split |
+| `main` tip | PR #6 merge **`f754dce`** |
+| This branch | Split-review chunk quality (pack files, python def/class split, context trim, merge priority, chunk conflict requery) |
 | Shared-libraries | **`efa81f0`** pin (no peer edits) |
 | Portfolio | `PORTFOLIO-ARCH-2026-12-03.2` @ parent `2570cce` |
 | Astryx | `NOT_APPLICABLE` |
 | CI | `CI_DEFERRED` · Docker pytest preferred |
-| Mode | Feature PR open; **do not merge** until Owner approval |
+| LM Studio E4B | `loaded_context_length` = **8192** at measurement time (32768 earlier) |
+| Mode | PR open; **do not merge** until Owner approval |
 
 ## Verify
 
 ```text
+docker restart autonogada-api-dev   # then wait for /health (uvicorn --reload is unreliable on the bind mount)
 docker exec autonogada-api-dev pytest tests -q --tb=line
+docker exec autonogada-api-dev python scripts/run_chunk_quality_benchmark.py --help
 python scripts/run_yaml_md_review_benchmark.py --phase after --repeats 3
+python scripts/summarize_chunk_quality.py
 ```
 
-Expect: VERDICT parse ≥ 0.95, CONTEXT_EXCEEDED = 0, expected FAIL cases PASS = 0, `provider=local`.
+Expect: 283 passed; YAML/MD parse ≥ 0.95, CONTEXT_EXCEEDED = 0, expected-FAIL cases PASS = 0, `provider=local`.
 
-Golden report: `docs/benchmarks/yaml_md_review_report.md`.
+Report: `docs/benchmarks/chunk_quality_report.md` · XPN notice: `docs/XPN-001-CHUNK-QUALITY.md`.
+
+## Open risks (Owner decisions)
+
+* E4B does not detect injected bugs (blatant 25–42 %, subtle 0 %); completed reviews accept more buggy bundles than
+  before (fewer UNAVAILABLE). Rely on toolkit local gates; consider a deterministic static hazard scan.
+* Finding G (2048 `max_tokens` floor for multi-file bundles) is a separate, revertable commit.
+* Real 32768 window: NOT_RUN. Token estimator: no correction applied (knob only).
 
 ## Docs depth
 
-**FULL D1–D8**.
+**LIGHT** + XPN doc for the optional `review_meta` fields (no required-field change).
 
 ## Next
 
-PR #6; wait for Owner merge. No peer-repo edits. No parent gitlink bump.
+Wait for Owner review of the PR. No peer-repo edits. No parent gitlink bump.

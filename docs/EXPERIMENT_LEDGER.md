@@ -190,3 +190,22 @@ Discovery: local credential_ok; openai/google unconfigured → `credit_balance=n
 | Provider | 75/75 `local` |
 | Docker pytest | **255 passed** |
 | Report | `docs/benchmarks/yaml_md_review_report.md` |
+
+## E-2026-12-20a — Split-review chunk quality
+
+| Item | Value |
+|------|-------|
+| Branch / base | `fix/review-chunk-quality` / `main` `f754dce` |
+| Runtime | E4B `loaded_context_length=8192` (real); 32768 simulated + offline planner only (**NOT_RUN** real) |
+| Pack | `golden_delivery_route_review_v1` 10 cases x 3 (T-003/T-004 normal + 8 bug variants) |
+| Chunks / review (8192, short ctx) | 10.0 -> **2.5** · line-window splits 15 -> **0** · chunk conflicts 30 -> 3 |
+| Chunks / review (8192, 38 KB ctx) | 63.1 -> **3.5** · CONTEXT_EXCEEDED 30/30 -> **0/30** |
+| Offline 32768 plan | T-003 / T-004 -> **1 chunk each**, 0 window splits |
+| Normal PASS ratio | 0.0-0.17 -> **1.0** (after fix G, 2048 floor) |
+| Bug FAIL ratio | blatant 0.08-0.25 -> 0.25-0.42, subtle 0 -> 0 · bug accepted as PASS 3 -> 17 (**requirement NOT met**, model limit) |
+| Token estimate | est/actual 1.06 (py) · 1.30 (yaml) · 1.26 (ko md, min 0.94) -> **no correction**; knob `LOCAL_LLM_REVIEW_TOKEN_ESTIMATE_SCALE` |
+| YAML/MD regression | parse **1.0** · label **0.9867** · CONTEXT_EXCEEDED 0 · FAIL->PASS **0** |
+| Docker pytest | **283 passed** (full `tests/`) |
+| Paid LLM / A4B | **NOT_RUN** |
+| Report | `docs/benchmarks/chunk_quality_report.md` |
+| Docs depth | **LIGHT** + `docs/XPN-001-CHUNK-QUALITY.md` |

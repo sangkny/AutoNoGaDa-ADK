@@ -1,0 +1,477 @@
+{
+ "phase": "before",
+ "context_variant": "std",
+ "simulated_context_tokens": 32768,
+ "pack_id": "golden_delivery_route_review_v1",
+ "source_sha": "649c53f2217fcebf7a93cf4168759ed354a8cfc0",
+ "repeats": 3,
+ "cases": 6,
+ "max_tokens": 1024,
+ "summary": {
+  "reviews": 18,
+  "chunk_count_mean": 1.0,
+  "chunk_count_max": 1,
+  "window_splits_total": 0,
+  "chunk_conflicts_total": 1,
+  "label_match_rate": 0.0556,
+  "normal_pass_ratio": 0.1667,
+  "normal_unavailable_ratio": 0.8333,
+  "bug_fail_ratio": 0.0,
+  "bug_pass_count": 2,
+  "context_exceeded_count": 0,
+  "elapsed_s_mean": 22.21
+ },
+ "rows": [
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "repeat": 1,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 25.27,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 22.31,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 23.03,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "repeat": 1,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 20.42,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.05,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.51,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "repeat": 2,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 22.87,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: text:empty content; json_schema:empty content",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 26.33,
+   "verdict_source": "dual_none",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: conflicting text/json_schema verdicts (PASS vs FAIL)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 23.45,
+   "verdict_source": "dual_conflict",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "repeat": 2,
+   "expect_verdict": "PASS",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 22.36,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: text-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 22.31,
+   "verdict_source": "text_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 20.65,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "repeat": 3,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 25.45,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: text:finish_reason=length; json_schema:empty content",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 24.56,
+   "verdict_source": "dual_none",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 20.53,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "repeat": 3,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 20.16,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 19.09,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 18.36,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  }
+ ],
+ "provider_constraint": "local LM Studio E4B only (in-process)"
+}

@@ -1,0 +1,142 @@
+{
+ "model": "google/gemma-4-e4b",
+ "method": "usage.prompt_tokens(sample) - usage.prompt_tokens(empty body), max_tokens=1",
+ "samples": [
+  {
+   "id": "delivery_route/excel_io.py#1",
+   "class": "python_ko_comments",
+   "chars": 9387,
+   "ascii_chars": 9228,
+   "nonascii_chars": 159,
+   "estimated": 3235,
+   "actual_content_tokens": 2953,
+   "prompt_tokens_total": 3331,
+   "ratio_est_over_actual": 1.095
+  },
+  {
+   "id": "delivery_route/optimizer.py#1",
+   "class": "python_ko_comments",
+   "chars": 10401,
+   "ascii_chars": 9783,
+   "nonascii_chars": 618,
+   "estimated": 3879,
+   "actual_content_tokens": 3658,
+   "prompt_tokens_total": 4036,
+   "ratio_est_over_actual": 1.06
+  },
+  {
+   "id": "tests/test_excel.py#1",
+   "class": "python_ko_comments",
+   "chars": 8458,
+   "ascii_chars": 8342,
+   "nonascii_chars": 116,
+   "estimated": 2897,
+   "actual_content_tokens": 2733,
+   "prompt_tokens_total": 3111,
+   "ratio_est_over_actual": 1.06
+  },
+  {
+   "id": "tests/test_optimizer.py#1",
+   "class": "python_ko_comments",
+   "chars": 4030,
+   "ascii_chars": 3990,
+   "nonascii_chars": 40,
+   "estimated": 1370,
+   "actual_content_tokens": 1370,
+   "prompt_tokens_total": 1748,
+   "ratio_est_over_actual": 1.0
+  },
+  {
+   "id": "api/openapi.yaml#1",
+   "class": "yaml_ascii",
+   "chars": 15205,
+   "ascii_chars": 15013,
+   "nonascii_chars": 192,
+   "estimated": 5197,
+   "actual_content_tokens": 3985,
+   "prompt_tokens_total": 4412,
+   "ratio_est_over_actual": 1.304
+  },
+  {
+   "id": "api/openapi.yaml#2",
+   "class": "yaml_ascii",
+   "chars": 11075,
+   "ascii_chars": 11063,
+   "nonascii_chars": 12,
+   "estimated": 3700,
+   "actual_content_tokens": 2771,
+   "prompt_tokens_total": 3198,
+   "ratio_est_over_actual": 1.335
+  },
+  {
+   "id": "docs/architecture.md#1",
+   "class": "markdown_ko",
+   "chars": 9937,
+   "ascii_chars": 7117,
+   "nonascii_chars": 2820,
+   "estimated": 5193,
+   "actual_content_tokens": 4270,
+   "prompt_tokens_total": 4635,
+   "ratio_est_over_actual": 1.216
+  },
+  {
+   "id": "docs/architecture.md#2",
+   "class": "markdown_ko",
+   "chars": 1632,
+   "ascii_chars": 1296,
+   "nonascii_chars": 336,
+   "estimated": 768,
+   "actual_content_tokens": 820,
+   "prompt_tokens_total": 1185,
+   "ratio_est_over_actual": 0.937
+  },
+  {
+   "id": "golden:yaml_openapi_long_900#1",
+   "class": "yaml_ascii",
+   "chars": 15578,
+   "ascii_chars": 15578,
+   "nonascii_chars": 0,
+   "estimated": 5193,
+   "actual_content_tokens": 4092,
+   "prompt_tokens_total": 4519,
+   "ratio_est_over_actual": 1.269
+  },
+  {
+   "id": "golden:md_architecture_ko_300#1",
+   "class": "markdown_ko",
+   "chars": 6857,
+   "ascii_chars": 2510,
+   "nonascii_chars": 4347,
+   "estimated": 5184,
+   "actual_content_tokens": 3747,
+   "prompt_tokens_total": 4112,
+   "ratio_est_over_actual": 1.384
+  }
+ ],
+ "summary_by_class": {
+  "python_ko_comments": {
+   "samples": 4,
+   "ratio_total": 1.062,
+   "ratio_min": 1.0,
+   "ratio_max": 1.095
+  },
+  "yaml_ascii": {
+   "samples": 3,
+   "ratio_total": 1.299,
+   "ratio_min": 1.269,
+   "ratio_max": 1.335
+  },
+  "markdown_ko": {
+   "samples": 3,
+   "ratio_total": 1.261,
+   "ratio_min": 0.937,
+   "ratio_max": 1.384
+  }
+ },
+ "least_squares_fit": {
+  "tokens_per_ascii_char": 0.2776,
+  "tokens_per_nonascii_char": 0.7494,
+  "ascii_chars_per_token": 3.603
+ },
+ "current_estimator": "ascii (n+2)//3 + 1 per non-ascii char"
+}

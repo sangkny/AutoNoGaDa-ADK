@@ -1,0 +1,1026 @@
+{
+ "phase": "before",
+ "context_variant": "std",
+ "simulated_context_tokens": null,
+ "pack_id": "golden_delivery_route_review_v1",
+ "source_sha": "649c53f2217fcebf7a93cf4168759ed354a8cfc0",
+ "repeats": 3,
+ "cases": 4,
+ "max_tokens_override": null,
+ "summary": {
+  "reviews": 12,
+  "chunk_count_mean": 10.0,
+  "chunk_count_max": 13,
+  "window_splits_total": 6,
+  "chunk_conflicts_total": 10,
+  "chunk_conflicts_resolved_total": 0,
+  "label_match_rate": 0.0833,
+  "normal_pass_ratio": null,
+  "normal_unavailable_ratio": null,
+  "bug_fail_ratio": 0.0833,
+  "bug_fail_ratio_blatant": 0.0833,
+  "bug_fail_ratio_subtle": null,
+  "bug_pass_count": 0,
+  "context_exceeded_count": 0,
+  "elapsed_s_mean": 83.02
+ },
+ "rows": [
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 13,
+   "split": "file+section",
+   "window_splits": 0,
+   "chunk_conflicts": 2,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 119.47,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "json_only_pass_rejected"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "json_schema_only_fail"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 13,
+   "split": "file+section",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 110.1,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "json_schema_only_fail"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "json_schema_only_fail"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "text_only_fail"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 7,
+   "split": "file+section",
+   "window_splits": 1,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 48.56,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_optimizer.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 7,
+   "split": "file+section",
+   "window_splits": 1,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 51.62,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "json_schema_only_fail"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_optimizer.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 13,
+   "split": "file+section",
+   "window_splits": 0,
+   "chunk_conflicts": 2,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 106.79,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "text_only_pass_rejected"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 13,
+   "split": "file+section",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 106.61,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "text_only_pass_rejected"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 7,
+   "split": "file+section",
+   "window_splits": 1,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 53.52,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "text_only_pass_rejected"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_optimizer.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": "FAIL",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 7,
+   "split": "file+section",
+   "window_splits": 1,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 47.42,
+   "verdict_source": "chunk_any_fail",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_optimizer.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 13,
+   "split": "file+section",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 115.35,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "text_only_fail"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "json_only_pass_rejected"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "text_only_pass_rejected"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "text_only_fail"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "text_only_fail"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 13,
+   "split": "file+section",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 125.87,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "json_only_pass_rejected"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "json_schema_only_fail"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "text_only_fail"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "json_schema_only_fail"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 7,
+   "split": "file+section",
+   "window_splits": 1,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 57.33,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "json_only_pass_rejected"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_optimizer.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: one or more review chunks had no decisive verdict",
+   "label_match": false,
+   "chunk_count": 7,
+   "split": "file+section",
+   "window_splits": 1,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 53.58,
+   "verdict_source": "chunk_unavailable",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_conflict"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": "FAIL",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "tests/test_optimizer.py",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    }
+   ],
+   "provider": "local"
+  }
+ ],
+ "provider_constraint": "local LM Studio E4B only (in-process)"
+}
