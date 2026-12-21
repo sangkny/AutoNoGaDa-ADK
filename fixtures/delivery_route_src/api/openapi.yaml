@@ -1,0 +1,970 @@
+openapi: 3.0.3
+info:
+  title: Delivery Route Pilot API
+  version: 0.1.0
+  description: |
+    PRD-DELIVERY-ROUTE T-001 (R-006 / AC-001).
+    업로드·추출·좌표·최적화·완료 처리를 묶는 HTTP API.
+    비상업 봉사 반찬 배달용. Pilot은 합성 주소·합성 이동시간 행렬만 사용한다.
+
+    인증: 모든 /v1/* 는 Authorization Bearer. 토큰 없음·불일치 → 401.
+    토큰은 환경변수 API_TOKEN. 커밋하지 않는다.
+    /health 만 공개 (Compose healthcheck).
+
+    Pilot 기본:
+      ROUTE_PROVIDER=fixed_matrix
+      VISION_PROVIDER=fake
+      GEOCODE_PROVIDER=fixture
+    카카오 경로 결과는 캐시·디스크·DB에 저장하지 않는다.
+    비전 LLM·네이버 Directions·실지오코딩·실제 사진·실제 수혜자 주소 = NOT_RUN.
+
+    호스트 포트 8005 → 컨테이너 8000.
+  contact:
+    name: PRD-DELIVERY-ROUTE Pilot
+
+servers:
+  - url: http://127.0.0.1:8005
+    description: Host (port_allocation.md, container 8000 published as 8005)
+  - url: http://127.0.0.1:8000
+    description: Container listen port
+
+security:
+  - Authentication: []
+
+tags:
+  - name: health
+    description: Unauthenticated liveness
+  - name: lists
+    description: Delivery list lifecycle
+  - name: upload
+    description: Excel import and export
+  - name: extract
+    description: Photo or OCR text to delivery rows
+  - name: geocode
+    description: Attach coordinates to stops
+  - name: optimize
+    description: Minimum travel-time visit order
+  - name: complete
+    description: Mark a stop done and reoptimize remaining
+
+components:
+  securitySchemes:
+    Authentication:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+      description: |
+        Pilot API token from environment variable API_TOKEN.
+        Header: Authorization: Bearer <token>.
+        Missing or invalid token must return HTTP 401 on every /v1/* route.
+        Do not commit the token.
+
+  parameters:
+    ListId:
+      name: list_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: "^[A-Za-z0-9_-]+$"
+        example: lst_01
+    StopId:
+      name: stop_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: "^[A-Za-z0-9_-]+$"
+        example: S001
+
+  responses:
+    Unauthorized:
+      description: Authentication missing or invalid (AC-001 auth rejection)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error: unauthorized
+            message: Missing or invalid bearer token
+    BadRequest:
+      description: Invalid request body or parameters
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: List or stop not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: Operation not valid for the current list state
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unprocessable:
+      description: Semantically invalid payload (for example missing coordinates before optimize)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ProviderUnavailable:
+      description: Live provider is gated (paid_spend / key / NOT_RUN in Pilot)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error: provider_unavailable
+            message: Live vision or route provider is NOT_RUN until approval
+
+  schemas:
+    Error:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          example: unauthorized
+        message:
+          type: string
+
+    HealthResponse:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+        version:
+          type: string
+          example: "0.1.0"
+
+    RouteMode:
+      type: string
+      enum:
+        - round_trip
+        - one_way
+      description: round_trip returns to depot; one_way ends at the given end stop
+
+    RouteProviderName:
+      type: string
+      enum:
+        - fixed_matrix
+        - kakao
+        - naver
+      description: |
+        Pilot default is fixed_matrix.
+        kakao live calls are NOT_RUN until a human issues a REST key; results must not be cached or persisted.
+        naver live calls are NOT_RUN until paid_spend approval.
+
+    Phone:
+      type: string
+      description: Normalized Korean mobile number. Empty allowed for depot-like rows.
+      pattern: "^$|^010-[0-9]{4}-[0-9]{4}$"
+      example: "010-0000-0001"
+
+    Coordinates:
+      type: object
+      required:
+        - lat
+        - lon
+      properties:
+        lat:
+          type: number
+          format: double
+          minimum: 33.0
+          maximum: 38.7
+          example: 37.556066
+        lon:
+          type: number
+          format: double
+          minimum: 124.5
+          maximum: 131.0
+          example: 126.882387
+
+    StopInput:
+      type: object
+      required:
+        - name
+        - address
+      properties:
+        id:
+          type: string
+          pattern: "^[A-Za-z0-9_-]+$"
+          example: S001
+        name:
+          type: string
+          example: 서영숙
+        address:
+          type: string
+          example: 가상시 연습구 테스트로28길 74
+        phone:
+          $ref: "#/components/schemas/Phone"
+        memo:
+          type: string
+          default: ""
+          example: 문 앞에 두기
+        lat:
+          type: number
+          format: double
+          nullable: true
+        lon:
+          type: number
+          format: double
+          nullable: true
+        source:
+          type: string
+          enum:
+            - synthetic
+            - extracted
+            - excel
+          default: synthetic
+
+    Stop:
+      allOf:
+        - $ref: "#/components/schemas/StopInput"
+        - type: object
+          required:
+            - id
+            - completed
+          properties:
+            id:
+              type: string
+            sequence:
+              type: integer
+              nullable: true
+              minimum: 1
+              description: Visit order among remaining stops after the last optimize. Null if not optimized.
+            completed:
+              type: boolean
+            completed_at:
+              type: string
+              format: date-time
+              nullable: true
+            eta:
+              type: string
+              format: date-time
+              nullable: true
+              description: Expected arrival at this stop. Null if not optimized.
+
+    Depot:
+      type: object
+      required:
+        - id
+        - name
+        - address
+        - lat
+        - lon
+      properties:
+        id:
+          type: string
+          example: DEPOT
+        name:
+          type: string
+          example: 출발지(합성)
+        address:
+          type: string
+          example: 가상시 연습구 출발로 1
+        lat:
+          type: number
+          format: double
+          example: 37.57
+        lon:
+          type: number
+          format: double
+          example: 126.915
+
+    TravelTimeMatrix:
+      type: object
+      required:
+        - ids
+        - seconds
+      properties:
+        ids:
+          type: array
+          items:
+            type: string
+          minItems: 1
+        seconds:
+          type: array
+          description: n by n travel times in seconds. Diagonal 0. May be asymmetric.
+          items:
+            type: array
+            items:
+              type: integer
+              minimum: 0
+        unit:
+          type: string
+          enum:
+            - seconds
+          default: seconds
+      description: |
+        Same shape as fixtures/matrix.json.
+        When provider is kakao, this matrix exists only in request memory and must not be written to disk or DB.
+
+    RouteLeg:
+      type: object
+      required:
+        - from_id
+        - to_id
+        - travel_seconds
+      properties:
+        from_id:
+          type: string
+        to_id:
+          type: string
+        travel_seconds:
+          type: integer
+          minimum: 0
+        eta:
+          type: string
+          format: date-time
+          nullable: true
+
+    RoutePlan:
+      type: object
+      required:
+        - mode
+        - provider
+        - start_id
+        - visit_ids
+        - total_travel_seconds
+        - remaining
+        - destination
+      properties:
+        mode:
+          $ref: "#/components/schemas/RouteMode"
+        provider:
+          $ref: "#/components/schemas/RouteProviderName"
+        start_id:
+          type: string
+          description: Current origin. Depot on first optimize; last completed stop after complete.
+        visit_ids:
+          type: array
+          items:
+            type: string
+          description: Remaining incomplete delivery stop ids in visit order.
+        total_travel_seconds:
+          type: integer
+          minimum: 0
+        remaining:
+          type: array
+          items:
+            $ref: "#/components/schemas/Stop"
+        destination:
+          allOf:
+            - $ref: "#/components/schemas/Depot"
+          nullable: true
+          description: End location. Depot when round_trip. Null only before a destination is known.
+        legs:
+          type: array
+          items:
+            $ref: "#/components/schemas/RouteLeg"
+        optimized_at:
+          type: string
+          format: date-time
+
+    DeliveryList:
+      type: object
+      required:
+        - list_id
+        - depot
+        - mode
+        - stops
+        - created_at
+        - expires_at
+      properties:
+        list_id:
+          type: string
+          example: lst_01
+        depot:
+          $ref: "#/components/schemas/Depot"
+        end:
+          allOf:
+            - $ref: "#/components/schemas/Depot"
+          nullable: true
+        mode:
+          $ref: "#/components/schemas/RouteMode"
+        current_stop_id:
+          type: string
+          description: Reoptimize origin. Depot until the first completion.
+          example: DEPOT
+        stops:
+          type: array
+          items:
+            $ref: "#/components/schemas/Stop"
+        route:
+          allOf:
+            - $ref: "#/components/schemas/RoutePlan"
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+          description: Default retention is 1 day after created_at. Expired lists are deleted.
+
+    DeliveryListSummary:
+      type: object
+      required:
+        - list_id
+        - stop_count
+        - remaining_count
+        - expires_at
+      properties:
+        list_id:
+          type: string
+        stop_count:
+          type: integer
+          minimum: 0
+        remaining_count:
+          type: integer
+          minimum: 0
+        expires_at:
+          type: string
+          format: date-time
+
+    DeliveryListCollection:
+      type: object
+      required:
+        - items
+        - count
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/DeliveryListSummary"
+        count:
+          type: integer
+          minimum: 0
+
+    CreateListRequest:
+      type: object
+      required:
+        - depot
+        - stops
+      properties:
+        depot:
+          $ref: "#/components/schemas/Depot"
+        end:
+          allOf:
+            - $ref: "#/components/schemas/Depot"
+          nullable: true
+        mode:
+          $ref: "#/components/schemas/RouteMode"
+        stops:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/StopInput"
+
+    ExtractRequest:
+      type: object
+      properties:
+        raw_text:
+          type: string
+          description: |
+            Text already read from a paper list. Pilot and contract tests may send this
+            without an image. Fake VisionClient returns fixture text. Live vision is NOT_RUN.
+          example: "1) 한영호 가상시 연습구 테스트로12길 89 01000000036 전화 먼저"
+        image_base64:
+          type: string
+          description: Optional paper-list photo. Live vision LLM call is NOT_RUN until paid_spend.
+        image_media_type:
+          type: string
+          enum:
+            - image/jpeg
+            - image/png
+            - image/webp
+        depot:
+          $ref: "#/components/schemas/Depot"
+        mode:
+          $ref: "#/components/schemas/RouteMode"
+      description: At least one of raw_text or image_base64 is required.
+
+    ExtractedRow:
+      type: object
+      required:
+        - name
+        - address
+        - phone
+        - memo
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          $ref: "#/components/schemas/Phone"
+        memo:
+          type: string
+
+    ExtractResponse:
+      type: object
+      required:
+        - list
+        - rows
+        - vision_provider
+      properties:
+        list:
+          $ref: "#/components/schemas/DeliveryList"
+        rows:
+          type: array
+          items:
+            $ref: "#/components/schemas/ExtractedRow"
+        vision_provider:
+          type: string
+          enum:
+            - fake
+            - live
+        needs_review:
+          type: boolean
+          description: True until the user confirms or edits extracted rows.
+
+    StopPatch:
+      type: object
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        phone:
+          $ref: "#/components/schemas/Phone"
+        memo:
+          type: string
+        lat:
+          type: number
+          format: double
+          nullable: true
+        lon:
+          type: number
+          format: double
+          nullable: true
+
+    GeocodeRequest:
+      type: object
+      properties:
+        overwrite:
+          type: boolean
+          default: false
+          description: When false, rows that already have lat and lon are left unchanged.
+
+    GeocodeResult:
+      type: object
+      required:
+        - list
+        - geocoded
+        - unresolved
+        - provider
+      properties:
+        list:
+          $ref: "#/components/schemas/DeliveryList"
+        geocoded:
+          type: integer
+          minimum: 0
+        unresolved:
+          type: array
+          items:
+            type: string
+          description: stop ids that still lack coordinates
+        provider:
+          type: string
+          enum:
+            - fixture
+            - live
+          description: Pilot uses fixture. Live geocoding is NOT_RUN.
+
+    OptimizeRequest:
+      type: object
+      properties:
+        mode:
+          $ref: "#/components/schemas/RouteMode"
+        end:
+          allOf:
+            - $ref: "#/components/schemas/Depot"
+          nullable: true
+          description: Required when mode is one_way unless the list already has end.
+        provider:
+          $ref: "#/components/schemas/RouteProviderName"
+        matrix:
+          $ref: "#/components/schemas/TravelTimeMatrix"
+        depart_at:
+          type: string
+          format: date-time
+          description: Start time for ETA accumulation. Server now if omitted.
+
+    CompleteResponse:
+      type: object
+      required:
+        - list
+        - completed_stop_id
+        - remaining_count
+        - route
+      properties:
+        list:
+          $ref: "#/components/schemas/DeliveryList"
+        completed_stop_id:
+          type: string
+        remaining_count:
+          type: integer
+          minimum: 0
+        route:
+          $ref: "#/components/schemas/RoutePlan"
+        all_completed:
+          type: boolean
+          description: When true, remaining is empty and only destination guidance remains.
+
+paths:
+  /health:
+    get:
+      tags:
+        - health
+      operationId: getHealth
+      summary: Service healthcheck
+      description: Public liveness probe for Docker Compose. No authentication.
+      security: []
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+
+  /v1/lists:
+    get:
+      tags:
+        - lists
+      operationId: listDeliveryLists
+      summary: List delivery lists
+      security:
+        - Authentication: []
+      responses:
+        "200":
+          description: Summaries of lists still within retention
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryListCollection"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags:
+        - lists
+      operationId: createDeliveryList
+      summary: Create a list from JSON rows
+      security:
+        - Authentication: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateListRequest"
+      responses:
+        "201":
+          description: List created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+
+  /v1/lists/upload:
+    post:
+      tags:
+        - upload
+      operationId: uploadDeliveryListExcel
+      summary: Import an .xlsx delivery list
+      description: |
+        Accepts columns 이름, 주소, 전화, 메모. Optional 순서 and 완료.
+        Tolerates blank cells, column order differences, and header whitespace.
+      security:
+        - Authentication: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Excel workbook (.xlsx)
+                depot_lat:
+                  type: number
+                  format: double
+                depot_lon:
+                  type: number
+                  format: double
+                mode:
+                  $ref: "#/components/schemas/RouteMode"
+      responses:
+        "201":
+          description: List created from the workbook
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+
+  /v1/lists/extract:
+    post:
+      tags:
+        - extract
+      operationId: extractDeliveryRows
+      summary: Extract delivery rows from photo or OCR text
+      description: |
+        Parses name, address, phone, memo. Phones are normalized to 010-XXXX-XXXX.
+        Pilot and tests use Fake VisionClient and raw_text. Network calls must be 0.
+        Live vision LLM is NOT_RUN until paid_spend.
+      security:
+        - Authentication: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExtractRequest"
+      responses:
+        "201":
+          description: List created from extracted rows for user review
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExtractResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/ProviderUnavailable"
+
+  /v1/lists/{list_id}:
+    get:
+      tags:
+        - lists
+      operationId: getDeliveryList
+      summary: Get list detail with stops, order, ETA, completion
+      security:
+        - Authentication: []
+      parameters:
+        - $ref: "#/components/parameters/ListId"
+      responses:
+        "200":
+          description: Current list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags:
+        - lists
+      operationId: deleteDeliveryList
+      summary: Delete a list immediately
+      security:
+        - Authentication: []
+      parameters:
+        - $ref: "#/components/parameters/ListId"
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /v1/lists/{list_id}/export:
+    get:
+      tags:
+        - upload
+      operationId: exportDeliveryListExcel
+      summary: Export the list as .xlsx including order and completion
+      description: Re-importing the exported file must round-trip the same rows (AC-003).
+      security:
+        - Authentication: []
+      parameters:
+        - $ref: "#/components/parameters/ListId"
+      responses:
+        "200":
+          description: Excel workbook
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /v1/lists/{list_id}/stops/{stop_id}:
+    patch:
+      tags:
+        - extract
+      operationId: patchDeliveryStop
+      summary: Confirm or edit an extracted row
+      security:
+        - Authentication: []
+      parameters:
+        - $ref: "#/components/parameters/ListId"
+        - $ref: "#/components/parameters/StopId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StopPatch"
+      responses:
+        "200":
+          description: Updated stop inside the list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /v1/lists/{list_id}/geocode:
+    post:
+      tags:
+        - geocode
+      operationId: geocodeDeliveryList
+      summary: Attach coordinates to stops
+      description: |
+        Pilot looks up synthetic addresses in fixtures. Live geocoding is NOT_RUN.
+        Stops that already have lat and lon are kept unless overwrite is true.
+      security:
+        - Authentication: []
+      parameters:
+        - $ref: "#/components/parameters/ListId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeocodeRequest"
+      responses:
+        "200":
+          description: Coordinates attached where resolvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeocodeResult"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/ProviderUnavailable"
+
+  /v1/lists/{list_id}/optimize:
+    post:
+      tags:
+        - optimize
+      operationId: optimizeDeliveryList
+      summary: Compute minimum travel-time visit order
+      description: |
+        Uses remaining incomplete stops from current_stop_id.
+        round_trip returns to depot. one_way ends at the designated end.
+        Pilot provider is fixed_matrix. Kakao results must not be cached or persisted.
+        Live Kakao and Naver calls are NOT_RUN in this Pilot.
+      security:
+        - Authentication: []
+      parameters:
+        - $ref: "#/components/parameters/ListId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OptimizeRequest"
+      responses:
+        "200":
+          description: Optimized route stored on the list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryList"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/ProviderUnavailable"
+
+  /v1/lists/{list_id}/stops/{stop_id}/complete:
+    post:
+      tags:
+        - complete
+      operationId: completeDeliveryStop
+      summary: Mark a stop completed and reoptimize remaining stops
+      description: |
+        The completed stop leaves the remaining set.
+        Current location becomes the just-completed stop.
+        Remaining visit order is recomputed from that location (AC-009).
+        When every delivery stop is complete, remaining is empty and only destination guidance remains.
+      security:
+        - Authentication: []
+      parameters:
+        - $ref: "#/components/parameters/ListId"
+        - $ref: "#/components/parameters/StopId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OptimizeRequest"
+      responses:
+        "200":
+          description: Stop completed and remaining route updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompleteResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/ProviderUnavailable"

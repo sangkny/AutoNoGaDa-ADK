@@ -1,0 +1,366 @@
+{
+ "phase": "before",
+ "context_variant": "std",
+ "simulated_context_tokens": 32768,
+ "pack_id": "golden_delivery_route_review_v1",
+ "source_sha": "649c53f2217fcebf7a93cf4168759ed354a8cfc0",
+ "repeats": 3,
+ "cases": 4,
+ "max_tokens_override": null,
+ "summary": {
+  "reviews": 12,
+  "chunk_count_mean": 1.0,
+  "chunk_count_max": 1,
+  "window_splits_total": 0,
+  "chunk_conflicts_total": 1,
+  "chunk_conflicts_resolved_total": 0,
+  "label_match_rate": 0.25,
+  "normal_pass_ratio": null,
+  "normal_unavailable_ratio": null,
+  "bug_fail_ratio": 0.25,
+  "bug_fail_ratio_blatant": 0.25,
+  "bug_fail_ratio_subtle": null,
+  "bug_pass_count": 1,
+  "context_exceeded_count": 0,
+  "elapsed_s_mean": 21.62
+ },
+ "rows": [
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "FAIL",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 25.92,
+   "verdict_source": "json_schema_only_fail",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "FAIL",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "FAIL",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.49,
+   "verdict_source": "json_schema_only_fail",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "FAIL",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 18.3,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: text:empty content; json_schema:empty content",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 23.66,
+   "verdict_source": "dual_none",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: conflicting text/json_schema verdicts (FAIL vs PASS)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 19.42,
+   "verdict_source": "dual_conflict",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 20.46,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 22.89,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: text:finish_reason=length; json_schema:empty content",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 23.67,
+   "verdict_source": "dual_none",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 17.17,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "FAIL",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.64,
+   "verdict_source": "json_schema_only_fail",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "FAIL",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: json_schema-only PASS rejected (dual agree required)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 20.8,
+   "verdict_source": "json_only_pass_rejected",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: text:finish_reason=length; json_schema:empty content",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 1024,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 23.97,
+   "verdict_source": "dual_none",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  }
+ ],
+ "provider_constraint": "local LM Studio E4B only (in-process)"
+}

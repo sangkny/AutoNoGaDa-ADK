@@ -1,0 +1,7191 @@
+{
+ "phase": "before",
+ "context_variant": "long",
+ "simulated_context_tokens": null,
+ "pack_id": "golden_delivery_route_review_v1",
+ "source_sha": "649c53f2217fcebf7a93cf4168759ed354a8cfc0",
+ "repeats": 3,
+ "cases": 6,
+ "max_tokens": 1024,
+ "summary": {
+  "reviews": 18,
+  "chunk_count_mean": 63.0,
+  "chunk_count_max": 81,
+  "window_splits_total": 351,
+  "chunk_conflicts_total": 0,
+  "label_match_rate": 0.0,
+  "normal_pass_ratio": 0.0,
+  "normal_unavailable_ratio": 1.0,
+  "bug_fail_ratio": 0.0,
+  "bug_pass_count": 0,
+  "context_exceeded_count": 18,
+  "elapsed_s_mean": 9.7
+ },
+ "rows": [
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "repeat": 1,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 7.17,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 4.39,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 4.33,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "repeat": 1,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 16.6,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 14.59,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 14.21,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "repeat": 2,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 4.32,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 4.34,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 4.31,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "repeat": 2,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 14.93,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 14.34,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 14.35,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "repeat": 3,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 4.34,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 4.33,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 81,
+   "split": "file+section",
+   "window_splits": 29,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 4.36,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#34",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#35",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#36",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#37",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#38",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#39",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#40",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#41",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#42",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#43",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#44",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/excel_io.py#45",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "pytest.ini",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/conftest.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#25",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#26",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#27",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#28",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#29",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#30",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#31",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#32",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_excel.py#33",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "repeat": 3,
+   "expect_verdict": "PASS",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 15.83,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 13.69,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: CONTEXT_EXCEEDED",
+   "label_match": false,
+   "chunk_count": 45,
+   "split": "file+section",
+   "window_splits": 10,
+   "chunk_conflicts": 0,
+   "context_exceeded": true,
+   "context_trimmed": false,
+   "elapsed_s": 14.16,
+   "verdict_source": "chunk_context_exceeded",
+   "chunk_rows": [
+    {
+     "id": "BLOCKED.md#1",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "BLOCKED.md#2",
+     "verdict": "PASS",
+     "unavailable": false,
+     "verdict_source": "dual_agree"
+    },
+    {
+     "id": "delivery_route/__init__.py",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "delivery_route/optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "requirements.txt",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#1",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#2",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#3",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#4",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#5",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#6",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#7",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#8",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#9",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#10",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#11",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#12",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#13",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#14",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#15",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#16",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#17",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#18",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#19",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#20",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#21",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#22",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#23",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    },
+    {
+     "id": "tests/test_optimizer.py#24",
+     "verdict": null,
+     "unavailable": true,
+     "verdict_source": "dual_none"
+    }
+   ],
+   "provider": "local"
+  }
+ ],
+ "provider_constraint": "local LM Studio E4B only (in-process)"
+}

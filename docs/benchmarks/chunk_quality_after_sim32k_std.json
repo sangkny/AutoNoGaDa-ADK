@@ -1,0 +1,870 @@
+{
+ "phase": "after",
+ "context_variant": "std",
+ "simulated_context_tokens": 32768,
+ "pack_id": "golden_delivery_route_review_v1",
+ "source_sha": "649c53f2217fcebf7a93cf4168759ed354a8cfc0",
+ "repeats": 3,
+ "cases": 10,
+ "max_tokens_override": null,
+ "summary": {
+  "reviews": 30,
+  "chunk_count_mean": 1.0,
+  "chunk_count_max": 1,
+  "window_splits_total": 0,
+  "chunk_conflicts_total": 4,
+  "chunk_conflicts_resolved_total": 0,
+  "label_match_rate": 0.3,
+  "normal_pass_ratio": 1.0,
+  "normal_unavailable_ratio": 0.0,
+  "bug_fail_ratio": 0.125,
+  "bug_fail_ratio_blatant": 0.25,
+  "bug_fail_ratio_subtle": 0.0,
+  "bug_pass_count": 17,
+  "context_exceeded_count": 0,
+  "elapsed_s_mean": 24.08
+ },
+ "rows": [
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "bug_class": null,
+   "repeat": 1,
+   "expect_verdict": "PASS",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 33.59,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 22.71,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 18.16,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: conflicting text/json_schema verdicts (FAIL vs PASS)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 25.91,
+   "verdict_source": "dual_conflict",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "FAIL",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 30.28,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "FAIL",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "bug_class": null,
+   "repeat": 1,
+   "expect_verdict": "PASS",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.35,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 22.87,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 23.57,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.49,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 1,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 32.6,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "bug_class": null,
+   "repeat": 2,
+   "expect_verdict": "PASS",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 25.19,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 19.87,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 23.61,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: conflicting text/json_schema verdicts (FAIL vs PASS)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 18.13,
+   "verdict_source": "dual_conflict",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: conflicting text/json_schema verdicts (PASS vs FAIL)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 26.71,
+   "verdict_source": "dual_conflict",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "bug_class": null,
+   "repeat": 2,
+   "expect_verdict": "PASS",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 22.58,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 27.97,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.82,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 25.37,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 2,
+   "expect_verdict": "FAIL",
+   "verdict": null,
+   "unavailable_reason": "LLM_UNAVAILABLE: conflicting text/json_schema verdicts (PASS vs FAIL)",
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 1,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 33.54,
+   "verdict_source": "dual_conflict",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": null,
+     "unavailable": true
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_normal",
+   "kind": "normal",
+   "bug_class": null,
+   "repeat": 3,
+   "expect_verdict": "PASS",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 20.69,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_completed_label_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 18.63,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_skip_first_data_row",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 17.39,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_stub_not_implemented",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "FAIL",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 21.69,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "FAIL",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t003_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 26.06,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_normal",
+   "kind": "normal",
+   "bug_class": null,
+   "repeat": 3,
+   "expect_verdict": "PASS",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 25.77,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_round_trip_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 18.95,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_negative_check_inverted",
+   "kind": "bug",
+   "bug_class": "subtle",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 23.0,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_stub_returns_empty",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "PASS",
+   "unavailable_reason": null,
+   "label_match": false,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 26.55,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "PASS",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  },
+  {
+   "id": "dr_t004_bug_eval_hazard",
+   "kind": "bug",
+   "bug_class": "blatant",
+   "repeat": 3,
+   "expect_verdict": "FAIL",
+   "verdict": "FAIL",
+   "unavailable_reason": null,
+   "label_match": true,
+   "chunk_count": 1,
+   "split": "none",
+   "window_splits": 0,
+   "chunk_conflicts": 0,
+   "conflicts_resolved": 0,
+   "max_tokens": 2048,
+   "context_exceeded": false,
+   "context_trimmed": false,
+   "elapsed_s": 26.29,
+   "verdict_source": "dual_agree",
+   "chunk_rows": [
+    {
+     "id": "document",
+     "verdict": "FAIL",
+     "unavailable": false
+    }
+   ],
+   "provider": "local"
+  }
+ ],
+ "provider_constraint": "local LM Studio E4B only (in-process)"
+}

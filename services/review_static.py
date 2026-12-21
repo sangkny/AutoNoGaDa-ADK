@@ -290,6 +290,23 @@ def normalize_review_language(language: str | None) -> str:
 DOC_INPUT_MAX_CHARS = 16_000
 DOC_CONTEXT_MAX_CHARS = 6_000
 DOC_REVIEW_MAX_TOKENS_FLOOR = 2048
+_MULTI_FILE_MARK_RE = re.compile(r"^# --- file: .+? ---[ \t]*$", re.MULTILINE)
+
+
+def review_response_max_tokens(base: int, language: str | None, code: str | None) -> int:
+    """Completion budget for a review.
+
+    Documents and multi-file bundles (>= 2 ``# --- file: ... ---`` markers) get the
+    2048 floor: E4B spends ~600-1000 reasoning tokens before the answer, so 1024
+    ends in ``finish_reason=length`` with no VERDICT line (measured, see
+    docs/benchmarks/chunk_quality_report.md). Single-file code keeps ``base``.
+    """
+    kind = normalize_review_language(language)
+    if kind in {"yaml", "markdown", "document"}:
+        return max(int(base), DOC_REVIEW_MAX_TOKENS_FLOOR)
+    if len(_MULTI_FILE_MARK_RE.findall(code or "")) >= 2:
+        return max(int(base), DOC_REVIEW_MAX_TOKENS_FLOOR)
+    return int(base)
 
 
 def clip_review_text(text: str, limit: int, label: str) -> tuple[str, bool]:

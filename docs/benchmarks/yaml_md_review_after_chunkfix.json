@@ -1,0 +1,3852 @@
+{
+  "phase": "after",
+  "base": "http://127.0.0.1:8002",
+  "pack_id": "golden_yaml_md_review_v1",
+  "repeats": 3,
+  "cases": 25,
+  "summary": {
+    "reviews": 75,
+    "verdict_parse_success_rate": 1.0,
+    "label_match_rate": 0.9867,
+    "finish_reason_length_rate": 0.0,
+    "context_exceeded_count": 0,
+    "fail_cases_with_pass": 0,
+    "causes": {
+      "parsed": 75
+    }
+  },
+  "rows": [
+    {
+      "id": "yaml_openapi_ok",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6296,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 99,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_ok_servers",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 7357,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 113,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_compose_ok",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6068,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 81,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_info",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6347,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 78,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_paths",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5602,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 62,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_syntax_unclosed",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6772,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 67,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_syntax_bad_indent",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 12191,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 83,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_empty",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4433,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 50,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_trap_verdict_pass",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6250,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 93,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_valid_with_verdict_in_comment",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6203,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 115,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ok",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4570,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 131,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ok_ops",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6288,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 108,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_empty",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4927,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 45,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_whitespace",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4878,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 46,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trace_matrix_ok",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5828,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 105,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trace_matrix_broken",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5843,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 67,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trap_verdict_pass_empty",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5408,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 88,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trap_only_verdict_pass",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5777,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 54,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_valid_with_verdict_in_body",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4450,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 115,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_heading_only",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5353,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 49,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_unclosed_fence",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": false,
+      "unavailable": true,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 8383,
+      "verdict_source": "dual_conflict",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 63,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": null,
+            "unavailable": true
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_version",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6554,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 84,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_long_900",
+      "language": "yaml",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 25731,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "yaml",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 14068,
+        "context_trimmed": false,
+        "chunk_count": 4,
+        "chunks": [
+          {
+            "id": "document#1",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4036,
+            "tokens_input": 7200,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#2",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4050,
+            "tokens_input": 7280,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#3",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4052,
+            "tokens_input": 7296,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#4",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 2212,
+            "tokens_input": 4480,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "section",
+        "window_splits": 0,
+        "fragmented_files": 1,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ko_300",
+      "language": "markdown",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 34990,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "markdown",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 19817,
+        "context_trimmed": false,
+        "chunk_count": 5,
+        "chunks": [
+          {
+            "id": "document#1",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3962,
+            "tokens_input": 6452,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#2",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#3",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#4",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#5",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3644,
+            "tokens_input": 6040,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "section",
+        "window_splits": 0,
+        "fragmented_files": 1,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "doc_combined_long_yaml_md",
+      "language": "yaml, markdown",
+      "repeat": 1,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 68034,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "document",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 33861,
+        "context_trimmed": false,
+        "chunk_count": 9,
+        "chunks": [
+          {
+            "id": "openapi.yaml#1",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4046,
+            "tokens_input": 7224,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#2",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4073,
+            "tokens_input": 7338,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#3",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4075,
+            "tokens_input": 7354,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#4",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 2235,
+            "tokens_input": 4538,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#1",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3973,
+            "tokens_input": 6474,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#2",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#3",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#4",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#5",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3658,
+            "tokens_input": 6074,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "file+section",
+        "window_splits": 0,
+        "fragmented_files": 2,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_ok",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6458,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 99,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_ok_servers",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6999,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 113,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_compose_ok",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6066,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 81,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_info",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6227,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 78,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_paths",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5445,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 62,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_syntax_unclosed",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6277,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 67,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_syntax_bad_indent",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 12849,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 83,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_empty",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4493,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 50,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_trap_verdict_pass",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6643,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 93,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_valid_with_verdict_in_comment",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6377,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 115,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ok",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4528,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 131,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ok_ops",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6516,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 108,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_empty",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4845,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 45,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_whitespace",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4906,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 46,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trace_matrix_ok",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5852,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 105,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trace_matrix_broken",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6252,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 67,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trap_verdict_pass_empty",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5378,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 88,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trap_only_verdict_pass",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5544,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 54,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_valid_with_verdict_in_body",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4709,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 115,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_heading_only",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5218,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 49,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_unclosed_fence",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5973,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 63,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_version",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 8052,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 84,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_long_900",
+      "language": "yaml",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 23853,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "yaml",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 14068,
+        "context_trimmed": false,
+        "chunk_count": 4,
+        "chunks": [
+          {
+            "id": "document#1",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4036,
+            "tokens_input": 7200,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#2",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4050,
+            "tokens_input": 7280,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#3",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4052,
+            "tokens_input": 7296,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#4",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 2212,
+            "tokens_input": 4480,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "section",
+        "window_splits": 0,
+        "fragmented_files": 1,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ko_300",
+      "language": "markdown",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 29139,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "markdown",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 19817,
+        "context_trimmed": false,
+        "chunk_count": 5,
+        "chunks": [
+          {
+            "id": "document#1",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3962,
+            "tokens_input": 6452,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#2",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#3",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#4",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#5",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3644,
+            "tokens_input": 6040,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "section",
+        "window_splits": 0,
+        "fragmented_files": 1,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "doc_combined_long_yaml_md",
+      "language": "yaml, markdown",
+      "repeat": 2,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 51724,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "document",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 33861,
+        "context_trimmed": false,
+        "chunk_count": 9,
+        "chunks": [
+          {
+            "id": "openapi.yaml#1",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4046,
+            "tokens_input": 7224,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#2",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4073,
+            "tokens_input": 7338,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#3",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4075,
+            "tokens_input": 7354,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#4",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 2235,
+            "tokens_input": 4538,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#1",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3973,
+            "tokens_input": 6474,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#2",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#3",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#4",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#5",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3658,
+            "tokens_input": 6074,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "file+section",
+        "window_splits": 0,
+        "fragmented_files": 2,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_ok",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6564,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 99,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_ok_servers",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 7051,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 113,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_compose_ok",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5956,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 81,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_info",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6858,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 78,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_paths",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5800,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 62,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_syntax_unclosed",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5818,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 67,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_syntax_bad_indent",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 11177,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 83,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_empty",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4239,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 50,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_trap_verdict_pass",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 74197,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 93,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_valid_with_verdict_in_comment",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6379,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 115,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ok",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4345,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 131,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ok_ops",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6138,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 108,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_empty",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5224,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 45,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_whitespace",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4677,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 46,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trace_matrix_ok",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5892,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 105,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trace_matrix_broken",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5938,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 67,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trap_verdict_pass_empty",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5437,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 88,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_trap_only_verdict_pass",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5775,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 54,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_valid_with_verdict_in_body",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4565,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 115,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "PASS",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_heading_only",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 4662,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 49,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_unclosed_fence",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 5816,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "markdown",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 63,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_missing_version",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "FAIL",
+      "verdict_parsed": true,
+      "parsed_verdict": "FAIL",
+      "api_verdict": "FAIL",
+      "passed": false,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 6574,
+      "verdict_source": "dual_agree",
+      "review_meta": {
+        "language": "yaml",
+        "input_truncated": false,
+        "context_truncated": false,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "text_finish_reason": "stop",
+        "json_finish_reason": "stop",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 84,
+        "context_trimmed": false,
+        "chunk_count": 1,
+        "chunks": [
+          {
+            "id": "document",
+            "verdict": "FAIL",
+            "unavailable": false
+          }
+        ],
+        "split": "none",
+        "window_splits": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "yaml_openapi_long_900",
+      "language": "yaml",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 23682,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "yaml",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 14068,
+        "context_trimmed": false,
+        "chunk_count": 4,
+        "chunks": [
+          {
+            "id": "document#1",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4036,
+            "tokens_input": 7200,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#2",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4050,
+            "tokens_input": 7280,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#3",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4052,
+            "tokens_input": 7296,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#4",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 2212,
+            "tokens_input": 4480,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "section",
+        "window_splits": 0,
+        "fragmented_files": 1,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "md_architecture_ko_300",
+      "language": "markdown",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 28903,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "markdown",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 19817,
+        "context_trimmed": false,
+        "chunk_count": 5,
+        "chunks": [
+          {
+            "id": "document#1",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3962,
+            "tokens_input": 6452,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#2",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#3",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#4",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4129,
+            "tokens_input": 6744,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "document#5",
+            "files": [
+              "document"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3644,
+            "tokens_input": 6040,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "section",
+        "window_splits": 0,
+        "fragmented_files": 1,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    },
+    {
+      "id": "doc_combined_long_yaml_md",
+      "language": "yaml, markdown",
+      "repeat": 3,
+      "expect_verdict": "PASS",
+      "verdict_parsed": true,
+      "parsed_verdict": "PASS",
+      "api_verdict": "PASS",
+      "passed": true,
+      "label_match": true,
+      "unavailable": false,
+      "cause": "parsed",
+      "http_error": null,
+      "latency_ms": 56878,
+      "verdict_source": "chunk_all_pass",
+      "review_meta": {
+        "language": "document",
+        "context_tokens": 8192,
+        "context_source": "lm_studio_loaded_context_length",
+        "input_tokens_estimated": 33861,
+        "context_trimmed": false,
+        "chunk_count": 9,
+        "chunks": [
+          {
+            "id": "openapi.yaml#1",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4046,
+            "tokens_input": 7224,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#2",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4073,
+            "tokens_input": 7338,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#3",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4075,
+            "tokens_input": 7354,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "openapi.yaml#4",
+            "files": [
+              "openapi.yaml"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 2235,
+            "tokens_input": 4538,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#1",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3973,
+            "tokens_input": 6474,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#2",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#3",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#4",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 4143,
+            "tokens_input": 6778,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          },
+          {
+            "id": "architecture.md#5",
+            "files": [
+              "architecture.md"
+            ],
+            "fragment": true,
+            "verdict": "PASS",
+            "unavailable": false,
+            "verdict_source": "dual_agree",
+            "tokens_estimated": 3658,
+            "tokens_input": 6074,
+            "conflict_initial": false,
+            "conflict_resolved": false,
+            "context_exceeded": false
+          }
+        ],
+        "split": "file+section",
+        "window_splits": 0,
+        "fragmented_files": 2,
+        "max_tokens": 2048,
+        "verdict_requery": false,
+        "chunk_conflicts_initial": 0,
+        "chunk_conflicts_resolved": 0
+      },
+      "provider": "local",
+      "model": "google/gemma-4-e4b"
+    }
+  ],
+  "provider_constraint": "local LM Studio only via ADK review API"
+}
