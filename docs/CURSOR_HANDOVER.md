@@ -43,3 +43,9 @@ Report: `docs/benchmarks/chunk_quality_report.md` · XPN notice: `docs/XPN-001-C
 ## Next
 
 Wait for Owner review of the PR. No peer-repo edits. No parent gitlink bump.
+
+## Checkpoint 2026-12-21 — E4B at ACTUAL 32768 (branch `docs/e4b-32768-qualification`)
+
+- LM Studio E4B reloaded at 32768 (REST API), verified; left loaded. Smoke: 0/8 bugs detected, 5/8 false PASS -> full benchmark not run; PR #7 remains open/unmerged.
+- Verify: `python scripts/compare_context_windows.py`; mutation check `python scripts/run_fixture_mutations.py --out docs/benchmarks/fixture_mutation_results.json` (venv with ortools/openpyxl/pytest, `PYTHONUTF8=1`); `docker exec autonogada-api-dev pytest tests -q` (283 passed).
+- Decision table and SVG-PCT routing: `docs/benchmarks/e4b_ctx32768_qualification.md`, `docs/XPN-001-E4B-QUALIFICATION.md`. Depth LIGHT + XPN.
